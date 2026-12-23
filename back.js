@@ -17,7 +17,7 @@ var from='';try{from=new URL(document.referrer)}catch(e){}
 var inside=practice||(from&&from.origin===location.origin&&norm(from.pathname)!==here&&history.length>1);
 if(inside&&!framed)root.classList.add('c-canback');
 function out(steps,href){if(steps&&history.length>steps)history.go(-steps);else location.href=href}
-document.addEventListener('click',function(e){
+if(!/(^| )sf-in-walk( |$)/.test(root.className))document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(a.closest('.shot')){e.preventDefault();return}
  if(a.closest('.stage'))return;
@@ -26,7 +26,7 @@ document.addEventListener('click',function(e){
  if(a.closest('.ifs')){e.preventDefault();if(depth())save({to:here,d:depth()});location.replace(a.href);return}
  var u=new URL(a.href),p=norm(u.pathname);if(u.origin!==location.origin||a.id==='play')return;
  if(p===here&&!framed){e.preventDefault();var t=u.hash&&document.getElementById(u.hash.slice(1));
-  if(t){t.scrollIntoView();t.tabIndex=-1;t.style.outline='0';t.focus({preventScroll:true})}else scrollTo(0,0);
+  if(t){if(window.sfOpen)sfOpen(t);t.scrollIntoView();t.tabIndex=-1;t.style.outline='0';t.focus({preventScroll:true})}else scrollTo(0,0);
   if(u.hash)history.replaceState(history.state,'',u.hash);return}
  if(/\/try\/(?!user-guide)[^/]+$/.test(p))save({to:p,d:practice&&!framed?(depth()?depth()+1:0):1});
 },true);
