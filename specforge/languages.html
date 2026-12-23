@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The languages: Specforge</title><meta name="description" content="Six small languages for describing a product, with a few real lines of each."><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><nav aria-label="Site"><a class="name" href="index.html">Specforge</a><a href="index.html#try">Try it</a><a href="mocks.html">The app</a><a href="try/user-guide.html">Guide</a><a href="documents/index.html">Documents</a><a href="languages.html" aria-current="page">Languages</a><a href="how-it-is-checked.html">How it is checked</a></nav></header>
+<main>
+<h1>Six small languages, one job each</h1>
+<p class="lead">A product's description has different kinds of facts in it. Each kind gets its own small language, so a colour can never change a rule and a page layout can never hide one.</p>
+<p>The lines below come from the demo garden rota and its trials, except where it says otherwise. Codes such as <code>BR-watering.two-a-week</code> are the product's own names for its rules, pages and requests.</p>
+<p><b>In use:</b> SpecL. <b>Designs under trial:</b> the other five. Each has been tried out, and its form may still change.</p>
+
+<section class="lang"><div><h3>SpecL</h3><span class="tag use">In use, still growing</span><p>What the product does, and what it refuses.</p><p><b>Made from it:</b> a check that the rules agree with the written examples, and a stand-in for the product that follows the rules.</p><p class="note">It cannot say every rule yet. What it cannot say stays in English.</p></div>
+<div><pre>refuse BR-watering.two-a-week~4 on CMD-watering-turn.take
+  when asker.turns-in-week &gt;= 2 and now &lt; give-back-until
+  with ERR-watering-turn.two-this-week
+
+derive BR-watering.give-back-until~4 for watering-turn as t:
+  now &lt; t.give-back-until
+refuse R-watering-rota.ring~4 on CMD-watering-turn.give-back
+  when status = taken and now &gt;= give-back-until
+  with ERR-watering-turn.too-late</pre><p class="note">In English: nobody may take a third turn in a week until six the evening before, and from then on a turn cannot be given back.</p></div></section>
+
+<section class="lang"><div><h3>PageL</h3><span class="tag trial">Design under trial</span><p>How the pages are arranged. One product can have several designs.</p><p><b>Made from it:</b> the pages in the <a href="mocks.html">mocks</a>.</p></div>
+<div><pre>design board 'Dashboard first'
+  pages as one-at-a-time, normal, list-first
+  navigation as bar at top
+    when narrow at bottom
+    when not-allowed as greyed
+  list as cards
+    when empty as notice
+  refusal at control
+  answer at top</pre><p class="note">In English: cards, a menu bar that moves to the bottom on a phone, and a refusal shown beside the button that was pressed. Part of a longer file.</p></div></section>
+
+<section class="lang"><div><h3>BrandL</h3><span class="tag trial">Design under trial</span><p>How it looks: colours, type, corners.</p><p><b>Made from it:</b> the look of any design, and a warning when words would be too faint to read.</p></div>
+<div><pre>brand green-shed 'Green Shed'
+  role page #1d2a1f on #f3f5ee
+  role quiet #4f5d4c on #ffffff, line #c9d2c0
+  role main #ffffff on #2f6b3a
+  role refusal #8f2a1c on #f8e6e1
+  role answer #1f5f46 on #e2f2ea
+  corner 3px
+  button corner 3px, line 2px</pre><p class="note">In English: the main button is white on green, and a refusal is dark red on pale red. A few lines are left out.</p></div></section>
+
+<section class="lang"><div><h3>NeedsL</h3><span class="tag trial">Design under trial</span><p>What the product needs in order to run, without naming any technology.</p><p><b>Made from it:</b> a plain list of needs, and the questions still to be answered.</p></div>
+<div><pre>need mail~1:
+  'The sign-in link and the few emails of the rota really reach people.'
+
+need load~1 (people-at-once &gt;= 25 guess, answer-time &lt;= 2 seconds guess):
+  'It stays quick when everybody looks at the rota together.'
+
+outside payments because 'nobody pays for anything in the garden'</pre><p class="note">“Guess” marks a number nobody has confirmed yet, so it is never mistaken for a decision. A few lines are left out.</p></div></section>
+
+<section class="lang"><div><h3>BlueprintL</h3><span class="tag trial">Design under trial</span><p>How one chosen technology provides those needs, and where it falls short.</p><p><b>Made from it:</b> a picture of the parts, and a list of what is met, partly met or missing.</p></div>
+<div><pre>part store: 'Keeps the records'
+  is 'PostgreSQL 17'
+
+meets records~1 by store
+meets clock~1 by timers
+partly mail~1 by mailer
+  leaving 'emails are written to a log and never sent'
+not-provided backup~2</pre><p class="note">In the full file each line also points at the evidence for it. Those parts are left out here.</p></div></section>
+
+<section class="lang"><div><h3>HistoryL</h3><span class="tag trial">Design under trial</span><p>How the product got here: what was decided, by which words, and what it replaced.</p><p><b>Made from it:</b> a page of what stands now and what no longer does.</p></div>
+<div><pre>decision paper-list: 'The rota stays on paper'
+  about rota
+  asked 'Paper on the shed door, or a page on a phone?'
+  yes 2027-02-01 10:00 "Paper is fine for now."
+
+decision phone-rota: 'The rota moves to a page people open on a phone'
+  about rota
+  asked 'The rain washed the names off again. Move the rota?'
+  yes 2027-03-14 18:30 "Yes. Anything that survives the rain."
+  replaces paper-list
+  why
+    Two people came on Tuesday and nobody came on Wednesday.</pre><p class="note">This example is invented for a made-up garden. In the real form, an answer is kept word for word.</p></div></section>
+</main>
+</body></html>
