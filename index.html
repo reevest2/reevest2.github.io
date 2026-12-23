@@ -4,10 +4,16 @@
 <header class="c-bar"><div class="c-bar-in"><a class="c-brand" href="index.html"><i class="c-mark"></i>Specforge</a><nav class="c-tabs" aria-label="The five places"><a href="index.html" aria-current="page">Home</a><a href="how-it-works.html">How it works</a><a href="examples.html">Example apps</a><a href="try/index.html">Try it</a><a href="why.html">Why it matters</a></nav></div></header>
 <div class="c-trail"><span class="c-back c-off">You are at the start</span><a class="c-back c-late" href="index.html">‹ Back</a><nav class="c-crumbs" aria-label="Where you are"><b>Home</b></nav></div>
 <main id="main" class="c-page c-folds">
-<section class="c-sec c-intro"><div class="c-sec-in"><div class="c-sec-b"><div class="hero"><div><p class="c-eyebrow">A proof of concept · 23 December 2026</p>
-<h1>Describe a product once. Everything else is made from it.</h1>
-<p class="c-lead">You write down exactly what an app should do. A program then draws its pages, writes its guide and lists what to check, so all of them say the same thing. A program made this site too, and its two example apps are invented.</p>
-<p class="c-actions"><a class="c-btn c-main" href="tour.html">Take the tour: six short steps</a> <a class="c-link" href="examples.html">See the example apps</a></p></div>
+<section class="c-sec c-intro"><div class="c-sec-in"><div class="c-sec-b"><div class="hero"><div><p class="c-eyebrow">Here’s what I’ve been working on</p>
+<h1>Specforge: write a product’s spec once, in a form a program can read. Everything else is generated from it.</h1>
+<p class="c-lead">AI agents write code well. What they can’t do is decide what the product should be. Leave a spec vague and the agent fills the gap with a guess, and two runs guess differently.</p>
+<p>So the spec is the source. Rules are written in a small notation:</p>
+<pre style="overflow-x:auto;font-size:13px;line-height:1.5"><code>refuse BR-watering.two-a-week on CMD-watering-turn.take
+  when asker.turns-in-week &gt;= 2 and now &lt; give-back-until
+  with ERR-watering-turn.two-this-week</code></pre>
+<p>From that, <b>with no AI in the loop</b>, a program draws clickable mocks, writes the user guide, and plays every task step by step. An AI builds the real app, and hand-written examples check it.</p>
+<p class="c-actions"><a class="c-btn c-main" href="tour.html">Take the tour: six short steps</a> <a class="c-link" href="behind-the-scenes.html">See real lines, behind the scenes</a></p>
+<p><small>Early work, one person. Three example apps. What it can’t do yet is listed <a href="#today">further down</a>.</small></p></div>
 <figure><svg class="pic wide" viewBox="0 0 1040 440" role="img" aria-label="One description on the left. Lines run from it to five things made from it: a guide in plain English, pictures and maps, mocks you can press, a test list, and the app, which an AI builds.">
 <g fill="none" stroke="var(--s-teal)" stroke-width="3"><path d="M352 220C450 220 470 46 580 46"/><path d="M352 220C450 220 480 133 580 133"/><path d="M352 220H580"/><path d="M352 220C450 220 480 307 580 307"/><path d="M352 220C450 220 470 394 580 394"/></g>
 <rect x="12" y="76" width="340" height="288" rx="14" fill="var(--s-card)" stroke="var(--s-teal)" stroke-width="3"/>
