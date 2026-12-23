@@ -305,3 +305,11 @@ body.practice{display:block;height:auto;overflow:visible;background:var(--c-text
   .c-do>.card{top:104px!important}
   .chips{top:104px!important}
 }
+
+/* On a phone the practice window and the tour window are large: the page scrolls, not a small box inside it. */
+@media (max-width:820px){
+  .c-do>.stage{height:auto!important;min-height:70vh!important;max-height:none!important;overflow:visible!important}
+  .c-do>.c-stage,.c-stage{height:80vh!important;min-height:480px!important}
+  .c-do>.card,.c-do>.c-guide{max-height:none!important}
+  .c-guide .c-where,.c-do .where{font-size:15px!important}
+}
