@@ -1,4 +1,5 @@
-/* Going back. One press of Back always leaves the page you are on and returns you to the place you came from. */
+/* Going back. One press of Back always leaves the page you are on and returns you to the place you came from. When you
+   came from nowhere on this site, it takes you to the page this one stands under. */
 (function(){
 var K='sf-from',framed=self!==top,here=norm(location.pathname),practice=/\/try\/(?!user-guide)[^/]+$/.test(here),root=document.documentElement;
 function norm(p){return p.replace(/\/$/,'/index.html')}
@@ -14,13 +15,13 @@ if(practice&&!framed){
 }
 var from='';try{from=new URL(document.referrer)}catch(e){}
 var inside=practice||(from&&from.origin===location.origin&&norm(from.pathname)!==here&&history.length>1);
-if(inside&&!framed)root.classList.add('sf-canback');
+if(inside&&!framed)root.classList.add('c-canback');
 function out(steps,href){if(steps&&history.length>steps)history.go(-steps);else location.href=href}
 document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  if(a.closest('.shot')){e.preventDefault();return}
  if(a.closest('.stage'))return;
- if(a.classList.contains('sf-back')){e.preventDefault();practice?out(depth()?1:0,a.href):history.back();return}
+ if(a.classList.contains('c-back')){e.preventDefault();practice?out(depth()?1:0,a.href):inside?history.back():location.href=a.href;return}
  if(a.classList.contains('leave')){e.preventDefault();out(depth(),a.href);return}
  if(a.closest('.ifs')){e.preventDefault();if(depth())save({to:here,d:depth()});location.replace(a.href);return}
  var u=new URL(a.href),p=norm(u.pathname);if(u.origin!==location.origin||a.id==='play')return;

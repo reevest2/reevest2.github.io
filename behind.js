@@ -11,7 +11,7 @@ var R=JSON.parse(data.textContent),box=document.getElementById('behind'),btn=doc
 function add(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;box.append(e)}
 function draw(){var at=card.dataset.at;if(!at||at===last)return;last=at;var a=at.split(','),c=R[a[0]][a[1]],k=a[2],many=c.r.length>1;
  box.textContent='';box.scrollTop=0;
- add('p','head',k==='start'?'Coming up':k==='end'?(c.no?'This rule said no':(c.free?'What this step wrote down':many?'None of these rules said no, so it was done':'The rule allowed it')):k==='look'?'This rule says no here':/request|yes/.test(k)?(c.free?'What this step writes down':c.no?'This rule will say no':many?'Your press will be held against these rules':'Your press will be held against this rule'):'This step only gets you ready. The rules come with the last press');
+ add('p','head',k==='start'?"Coming up":k==='end'?(c.no?"This rule said no":(c.free?"What this step wrote down":many?"None of these rules said no, so it was done":"The rule allowed it")):k==='look'?"This rule says no here":/request|yes/.test(k)?(c.free?"What this step writes down":c.no?"This rule will say no":many?"Your press will be held against these rules":"Your press will be held against this rule"):"This step only gets you ready. The rules come with the last press");
  c.r.forEach(function(x){add('p','',x[1]);if(x[2])add('p','by',x[2]);add('pre','',x[0])})}
 function open(on){box.hidden=!on;btn.setAttribute('aria-expanded',on);document.body.classList.toggle('sf-open',on);if(on){last='';draw()}dispatchEvent(new Event('resize'))}
 btn.addEventListener('click',function(){open(box.hidden)});
