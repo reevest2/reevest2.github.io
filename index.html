@@ -7,10 +7,11 @@
 <meta name="description" content="An attempt to write a product's rules once, in a form a program can read, and make the rest from them.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="index.html" aria-current="page">Specforge</a><a href="try-it.html">Try it</a><a href="how-it-works.html">How it works</a><a href="where-it-stands.html">Where it stands</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="index.html" aria-current="page">Specforge</a><a href="try-it.html">Try it</a><a href="documents.html">Documents</a><a href="how-it-works.html">How it works</a></nav></header>
 <main id="main">
 <section class="sec" id="what"><div class="in side"><div>
 <p class="eyebrow">Here's what I've been working on</p>
@@ -20,45 +21,46 @@
 <div class="btns"><a class="btn" href="try-it.html">Try it</a><a class="quiet" href="how-it-works.html#steps">Take the tour</a></div>
 <p class="small">Early work, one person, 23 December 2026. The example apps are invented. This site was written by hand for now.</p>
 </div><div>
-<p class="label">A real rule from Garden Rota, an example app</p>
-<div class="code"><span>refuse BR-watering.two-a-week~7 on CMD-watering-turn.take</span><span class="i">when asker.turns-in-week &gt;= 2 and now &lt; give-back-until</span><span class="i">with ERR-watering-turn.two-this-week</span></div>
-<p class="says">In plain English: if you already have two turns that week, you cannot take a third. That holds until the last moment for giving the turn back. After that, this rule no longer stops you.</p>
+<p class="label">A real rule for DogTrainer, an example app</p>
+<div class="code"><span>always INV-enrollment.within-seats~2 for each class as c:</span><span class="i">c.seats is none</span><span class="i">or count(enrollments of c as e where e.status = enrolled) &lt;= c.seats</span><span class="i">else ERR-enrollment.class-full</span></div>
+<p class="small">From a trial, not in the main project yet.</p>
+<p class="says">In plain English: at all times, for every class, either no number of seats is set, or no more pets are enrolled than there are seats. Anything that would break this is refused, because the class is full.</p>
 </div></div></section>
 
 <section class="sec" id="problem"><div class="in">
 <h2>The problem</h2>
-<p>When a spec is vague, an AI building from it has to guess, and two runs can guess differently. Take “gardeners can sign up for turns”:</p>
-<div class="cards c2 pair"><div class="card"><p class="label">One guess</p><p>Anybody can take as many as they like.</p></div><div class="card"><p class="label">Another guess</p><p>One each, and the rest wait.</p></div></div>
+<p>When a spec is vague, an AI building from it has to guess, and two runs can guess differently. Take “dogs can join a class until it is full”:</p>
+<div class="cards c2 pair"><div class="card"><p class="label">One guess</p><p>A dog on the waitlist takes up a seat.</p></div><div class="card"><p class="label">Another guess</p><p>Only enrolled dogs count.</p></div></div>
 </div></section>
 
 <section class="sec" id="one-rule"><div class="in">
 <h2>One rule, several things</h2>
-<p>In a trial on Garden Rota, one rule was changed. The picture and the sentences made from it followed. A number that a person had typed stayed wrong.</p>
-<div class="cards c2"><div class="card"><p class="label">Part of a drawn page before the change, trimmed by hand</p><div class="frame"><div class="app"><div class="row"><div class="first">Sat 12 Jun</div><div>Evening, 6 to 8 o'clock</div><div><span class="none">Nobody yet</span></div><p class="why" data-name="reason">You already have two turns that week. If nobody has it by 6 o'clock in the evening on Friday 11 June, you can take it then.</p></div></div></div></div>
-<div class="card"><p class="label">A sentence in the guide</p><p>“…the product refuses if the number of turns the person asking already has that week is 2 or more…”</p></div></div>
+<p>In a trial, a program with no AI in it drew DogTrainer pages from its rules, a page file, a design and a brand. In another trial, a program with no AI made part of its guides. An AI had written the guides' set phrases once, beforehand.</p>
+<div class="cards c2"><div class="card"><p class="label">Part of a drawn page, trimmed by hand</p><div class="shot dog bit"><div class="app"><div class="list w-rows n-rows"><div class="rows"><div class="row"><div class="cell first"><span class="lab unsaid">Pet</span><span class="val">Mochi</span></div><div class="cell"><span class="lab unsaid">Household</span><span class="val">Chen</span></div><div class="cell"><span class="lab unsaid">Status</span><span class="val"><span class="pill st-waitlisted">On the waitlist</span></span></div><div class="acts"><div class="greyed in-place"><p class="why">The class is full. Cancel an enrollment first.</p></div></div></div></div></div></div></div></div>
+<div class="card"><p class="label">What the staff guide says</p><p class="guideline">Where “Give a seat” would stand, the page says: “The class is full. Cancel an enrollment first.”</p></div></div>
+<p>What happens when a rule changes was tried on a second, simpler example app, Garden Rota. <a class="tap" href="how-it-works.html#changed">See what followed</a></p>
 </div></section>
 
 <section class="sec" id="who"><div class="in">
 <h2>Who does what</h2>
-<dl class="who"><div><dt>A person, with an AI</dt><dd>writes the spec. Garden Rota's is in English, with its rules beside it.</dd></div>
-<div><dt>A program, with no AI in it</dt><dd>drew Garden Rota's pages, in one trial. In another, a program made Garden Rota's guide. An AI wrote that guide's set phrases once, beforehand.</dd></div>
+<dl class="who"><div><dt>The spec</dt><dd>The aim: a person, with an AI, writes the spec.</dd></div>
+<div><dt>A program, with no AI in it</dt><dd>drew some of DogTrainer's pages, in one trial. In another, a program made part of its guides. An AI wrote the guides' set phrases once, beforehand.</dd></div>
 <div><dt>An AI, then checks</dt><dd>AIs built DogTrainer from its English spec. Checks decided whether each build passed.</dd></div></dl>
 <p>These were shown separately, not as one chain.</p>
 </div></section>
 
 <section class="sec" id="why"><div class="in">
 <h2>Why it could help</h2>
-<div class="cards c3"><div class="card"><p class="tag aim">The aim</p><h3>Gaps become questions</h3><p>Writing a rule exactly makes you decide what you left out.</p></div>
-<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Guides keep up</h3><p>Change the rule, make the guide again. <a class="tap" href="how-it-works.html#changed">See what followed</a></p></div>
-<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Pages before the app</h3><p>Press drawn pages early. <a class="tap" href="try-it.html">Press one</a></p></div></div>
+<details><summary>Three reasons: one is an aim, two are from trials</summary><div class="cards c3"><div class="card"><p class="tag aim">The aim</p><h3>Gaps become questions</h3><p>Writing a rule exactly makes you decide what you left out.</p></div>
+<div class="card"><p class="tag">Trial, DogTrainer</p><h3>Pages before the app</h3><p>Press drawn pages early. <a class="tap" href="try-it.html">Press one</a></p></div>
+<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Guides keep up</h3><p>Change the rule, make the guide again. <a class="tap" href="how-it-works.html#changed">See what followed</a></p></div></div></details>
 </div></section>
 
 <section class="sec" id="examples"><div class="in">
-<h2>The examples</h2>
-<div class="cards c3 shots"><div class="card"><img src="media/app-garden-rota.webp" width="1000" height="640" loading="lazy" alt="A drawn page of Garden Rota: the week's watering turns, and who has each."><div><h3><a class="tap" href="try-it.html">Garden Rota</a></h3><p>Who waters a community garden, and when.</p></div></div>
-<div class="card"><img src="media/app-dogtrainer.webp" width="1000" height="640" loading="lazy" alt="A drawn page of DogTrainer: the pets in a class, and who is on the waitlist."><div><h3><a class="tap" href="where-it-stands.html#dogtrainer">DogTrainer</a></h3><p>Who has a place in a dog school's classes.</p></div></div>
+<h2>The example</h2>
+<div class="cards c2 shots"><div class="card"><img src="media/app-dogtrainer.webp" width="1000" height="640" loading="lazy" alt="A drawn page of DogTrainer: the pets in a class, and who is on the waitlist."><div><h3>DogTrainer</h3><p>Who has a place in a dog school's classes. <a class="tap" href="try-it.html">Try it</a> <a class="tap" href="documents.html">Read its documents</a></p></div></div>
 <div class="card"><h3><a class="tap" href="how-it-works.html#made">This site</a></h3><p>Hand-written today.</p></div></div>
-<p class="small">Garden Rota's picture is a drawn page from a trial, not the built app. DogTrainer's is too.</p>
+<p class="small">The picture is a drawn page from a trial, not the built app.</p>
 </div></section>
 
 <section class="sec" id="not-yet"><div class="in">
@@ -66,17 +68,17 @@
 <ul><li>No product's spec has been fully moved into rules a program can read.</li>
 <li>No app has been shown to come from the same rules as its guide and pictures.</li>
 <li>No build has been judged by the current checks.</li></ul>
-<p>The first two of four steps are under way; neither is finished. <a class="tap" href="where-it-stands.html#roadmap">See the roadmap</a></p>
+<p>The first two of four steps are under way; neither is finished. <a class="tap" href="how-it-works.html#where-it-stands">See where it stands</a></p>
 <div class="btns"><a class="btn" href="try-it.html">Next: Try it</a></div>
 </div></section>
 </main>
 <footer class="foot">
-<p>This site was written by hand for now, with an AI's help. It is early work by one person. The two example apps, Garden Rota and DogTrainer, are invented, and so are the people in them. 23 December 2026.</p>
+<p>This site was written by hand for now, with an AI's help. It is early work by one person. The example apps, and the people in them, are invented. 23 December 2026.</p>
 <nav class="map" aria-label="Everything on this site">
-<div><a class="p" href="index.html" aria-current="page">Home</a><ul><li><a href="index.html#what">What this is</a></li><li><a href="index.html#problem">The problem</a></li><li><a href="index.html#one-rule">One rule, several things</a></li><li><a href="index.html#who">Who does what</a></li><li><a href="index.html#why">Why it could help</a></li><li><a href="index.html#examples">The examples</a></li><li><a href="index.html#not-yet">Not yet</a></li></ul></div>
-<div><a class="p" href="try-it.html">Try it</a><ul><li><a href="try-it.html#practice-here">Take a turn</a></li><li><a href="try-it.html#guide">The guide</a></li><li><a href="try-it.html#chart">The flow chart</a></li><li><a href="try-it.html#no">When the answer is no</a></li></ul></div>
-<div><a class="p" href="how-it-works.html">How it works</a><ul><li><a href="how-it-works.html#steps">Six steps</a></li><li><a href="how-it-works.html#lines">The real lines</a></li><li><a href="how-it-works.html#changed">One rule changed</a></li><li><a href="how-it-works.html#looks">One page, two looks</a></li><li><a href="how-it-works.html#idea">Why I am doing this</a></li><li><a href="how-it-works.html#made">How this site was made</a></li></ul></div>
-<div><a class="p" href="where-it-stands.html">Where it stands</a><ul><li><a href="where-it-stands.html#shown">What was shown</a></li><li><a href="where-it-stands.html#not-yet">Not yet</a></li><li><a href="where-it-stands.html#ai">What is AI, and what is not</a></li><li><a href="where-it-stands.html#others">Other tools</a></li><li><a href="where-it-stands.html#roadmap">Roadmap</a></li><li><a href="where-it-stands.html#time">Why this takes time</a></li></ul></div>
+<div><a class="p" href="index.html" aria-current="page">Home</a><ul><li><a href="index.html#what">What this is</a></li><li><a href="index.html#problem">The problem</a></li><li><a href="index.html#one-rule">One rule, several things</a></li><li><a href="index.html#who">Who does what</a></li><li><a href="index.html#why">Why it could help</a></li><li><a href="index.html#examples">The example</a></li><li><a href="index.html#not-yet">Not yet</a></li></ul></div>
+<div><a class="p" href="try-it.html">Try it</a><ul><li><a href="try-it.html#practice-here">Give a dog a seat</a></li><li><a href="try-it.html#after">What you just used</a></li></ul></div>
+<div><a class="p" href="documents.html">Documents</a><ul><li><a href="dogtrainer-owners-guide.html">Guide for dog owners</a></li><li><a href="dogtrainer-staff-guide.html">Guide for staff</a></li><li><a href="dogtrainer-staff-guide.html#wrong">If it says no</a></li><li><a href="dogtrainer-staff-guide.html#give-a-seat-chart">Flow chart: Give a seat</a></li><li><a href="dogtrainer-enrollment-life.html">The life of an enrollment</a></li><li><a href="dogtrainer-story.html">A place in a full class</a></li><li><a href="dogtrainer-maps.html">Three maps</a></li><li><a href="dogtrainer-checklist.html">Testing checklist</a></li><li><a href="site-documents.html">This site's own documents</a></li></ul></div>
+<div><a class="p" href="how-it-works.html">How it works</a><ul><li><a href="how-it-works.html#steps">Six steps</a></li><li><a href="how-it-works.html#changed">One rule changed</a></li><li><a href="how-it-works.html#lines">More real lines</a></li><li><a href="how-it-works.html#idea">Why I am doing this</a></li><li><a href="how-it-works.html#made">How this site was made</a></li><li><a href="how-it-works.html#where-it-stands">Where it stands</a></li><li><a href="how-it-works.html#roadmap">Roadmap</a></li><li><a href="how-it-works.html#time">Why this takes time</a></li></ul></div>
 </nav>
 </footer>
 </body>
