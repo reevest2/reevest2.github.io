@@ -1,72 +1,83 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Specforge: describe a product once</title><meta name="description" content="An experiment: describe a software product once, and a program makes its pages, its guide and its checks from that description."><meta property="og:type" content="website"><meta property="og:title" content="Specforge: describe a product once"><meta property="og:description" content="An experiment: describe a software product once, and a program makes its pages, its guide and its checks from that description."><meta property="og:image" content="https://reevest2.github.io/media/card.png"><meta property="og:image:alt" content="Two invented example apps, a garden rota and a dog school"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:,"><link rel="stylesheet" id="c-brand" href="brand-blueprint.css"><link rel="stylesheet" href="site.css?v=4"><script src="look.js"></script><script src="inside.js"></script><script src="back.js"></script></head><body>
-<a class="c-skip" href="#main">Skip to the page</a>
-<header class="c-bar"><div class="c-bar-in"><a class="c-brand" href="index.html"><i class="c-mark"></i>Specforge</a><nav class="c-tabs" aria-label="The five places"><a href="index.html" aria-current="page">Home</a><a href="how-it-works.html">How it works</a><a href="examples.html">Example apps</a><a href="try/index.html">Try it</a><a href="why.html">Why it matters</a></nav></div></header>
-<div class="c-trail"><span class="c-back c-off">You are at the start</span><a class="c-back c-late" href="index.html">‹ Back</a><nav class="c-crumbs" aria-label="Where you are"><b>Home</b></nav></div>
-<main id="main" class="c-page c-folds">
-<section class="c-sec c-intro"><div class="c-sec-in"><div class="c-sec-b"><div class="hero"><div><p class="c-eyebrow">Here’s what I’ve been working on</p>
-<h1>Specforge: write a product’s spec once, in a form a program can read. Everything else is generated from it.</h1>
-<p class="c-lead">AI agents write code well. What they can’t do is decide what the product should be. Leave a spec vague and the agent fills the gap with a guess, and two runs guess differently.</p>
-<p>So the spec is the source. Rules are written in a small notation:</p>
-<pre style="overflow-x:auto;font-size:13px;line-height:1.5"><code>refuse BR-watering.two-a-week on CMD-watering-turn.take
-  when asker.turns-in-week &gt;= 2 and now &lt; give-back-until
-  with ERR-watering-turn.two-this-week</code></pre>
-<p>From that, <b>with no AI in the loop</b>, a program draws clickable mocks, writes the user guide, and plays every task step by step. An AI builds the real app, and hand-written examples check it.</p>
-<p class="c-actions"><a class="c-btn c-main" href="tour.html">Take the tour: six short steps</a> <a class="c-link" href="behind-the-scenes.html">See real lines, behind the scenes</a></p>
-<p><small>Early work, one person. Three example apps. What it can’t do yet is listed <a href="#today">further down</a>.</small></p></div>
-<figure><svg class="pic wide" viewBox="0 0 1040 440" role="img" aria-label="One description on the left. Lines run from it to five things made from it: a guide in plain English, pictures and maps, mocks you can press, a test list, and the app, which an AI builds.">
-<g fill="none" stroke="var(--s-teal)" stroke-width="3"><path d="M352 220C450 220 470 46 580 46"/><path d="M352 220C450 220 480 133 580 133"/><path d="M352 220H580"/><path d="M352 220C450 220 480 307 580 307"/><path d="M352 220C450 220 470 394 580 394"/></g>
-<rect x="12" y="76" width="340" height="288" rx="14" fill="var(--s-card)" stroke="var(--s-teal)" stroke-width="3"/>
-<text x="36" y="116" font-size="23" font-weight="700" fill="var(--s-ink)">One description</text>
-<g font-size="17.5" fill="var(--s-ink)"><text x="36" y="158">What it does and what it refuses</text><text x="36" y="196">How its pages are arranged</text><text x="36" y="234">How it looks</text><text x="36" y="272">What it needs in order to run</text><text x="36" y="310">What was decided, and why</text></g>
-<text x="36" y="344" font-size="15.5" fill="var(--s-soft)">Each fact is written in one place</text>
-<g stroke="var(--s-teal)" stroke-width="2.5" fill="var(--s-card)">
-<path d="M592 20h38l12 12v40h-50z"/><path d="M590 108h54v50h-54z"/><rect x="600" y="190" width="34" height="60" rx="6"/><path d="M592 281h50v52h-50z"/><rect x="588" y="368" width="58" height="52" rx="5"/></g>
-<g stroke="var(--s-teal)" stroke-width="2.5" fill="none"><path d="M601 40h26M601 50h31M601 60h31"/><circle cx="602" cy="122" r="5"/><circle cx="632" cy="144" r="5"/><path d="M606 126l22 15"/><path d="M607 224h20M607 234h20M607 208h20"/><path d="M600 296l4 4 7-8M600 316l4 4 7-8M618 297h16M618 317h16"/><path d="M588 382h58M604 396l-6 6 6 6M630 396l6 6-6 6M620 394l-6 16"/></g>
-<g fill="var(--s-ink)" font-size="21" font-weight="700"><text x="668" y="42">Guides in plain English</text><text x="668" y="129">Pictures and maps</text><text x="668" y="216">Mocks you can press</text><text x="668" y="303">A test list</text><text x="668" y="390">The app</text></g>
-<g fill="var(--s-soft)" font-size="17"><text x="668" y="66">put together by a program, with real pages</text><text x="668" y="153">drawn by a program</text><text x="668" y="240">drawn by a program</text><text x="668" y="327">copied out by a program</text><text x="668" y="414">built by an AI, then checked</text></g>
-</svg></figure></div></div></div></section>
-<section class="c-sec" id="places"><div class="c-sec-in"><header class="c-sec-h"><h2>Where to go</h2></header><div class="c-sec-b"><ul class="c-rows c-places"><li><a href="how-it-works.html"><b>How it works</b><span>A six-step tour, then the details.</span></a></li><li><a href="examples.html"><b>Example apps</b><span>Three apps: two invented ones and this site, with their guides and maps.</span></a></li><li><a href="try/index.html"><b>Try it</b><span>Press a real page, told what to press.</span></a></li><li><a href="why.html"><b>Why it matters</b><span>What it helps with, and what it misses.</span></a></li></ul></div></div></section>
-<section class="c-sec" id="helps"><div class="c-sec-in"><header class="c-sec-h"><h2>How it helps</h2></header><div class="c-sec-b"><p>Four everyday problems, and what changes. So far this has been shown on two small example apps, and on nothing bigger.</p>
-<div class="c-pairs2"><div class="c-card"><h3>The guide goes out of date</h3>
-<p>Here the guide is made from the same description as the pages. When a rule changes, the guide is made again. Words that a person typed still need a person.</p>
-<p><a href="documents/one-rule-changed.html">See it: One rule changed</a></p></div>
-<div class="c-card"><h3>What you left out gets guessed</h3>
-<p>Writing it exactly turns the gaps into questions for you, before anything is built.</p>
-<p><a href="in-the-planning-meeting.html">See it: In the planning meeting</a></p></div>
-<div class="c-card"><h3>You only see it when it is built</h3>
-<p>Here you can press the pages first. They are drawn from the description to try things out, and are not the finished app.</p>
-<p><a href="mocks.html">See it: The app, in four designs</a></p></div>
-<div class="c-card"><h3>One small change has to be made everywhere</h3>
-<p>Here you change one line, and make the pages and the guide again from it.</p>
-<p><a href="behind-the-scenes.html#change">See it: Change one number</a></p></div></div></div></div></section>
-<section class="c-sec" id="how"><div class="c-sec-in"><header class="c-sec-h"><h2>How it works, in three steps</h2></header><div class="c-sec-b"><ol class="four three"><li><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="26" y="8" width="62" height="68" rx="6"/><path d="M38 26h38M38 40h38M38 54h22"/><path class="hot" d="M72 66l26-30 8 7-26 30-10 3z"/></svg><b>Write it down exactly</b><span>You and an AI write each rule once, in one place: what the app does, and when it says no.</span></li>
-<li><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="8" y="14" width="32" height="56" rx="5"/><path class="hot" d="M14 52h20"/><path d="M50 20q10-6 20 0v46q-10-6-20 0zM70 20q10-6 20 0v46q-10-6-20 0z" transform="translate(-4 0)"/><path d="M94 26h18M94 42h18M94 58h18"/></svg><b>A program makes things from it</b><span>It draws the pages, plays them and writes the guide. There is no AI in this step.</span></li>
-<li><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="24" y="10" width="72" height="64" rx="6"/><path d="M58 30h26M58 54h26"/><path class="hot" d="M34 30l5 6 10-12M34 54l5 6 10-12"/></svg><b>Examples check what gets built</b><span>An AI builds the real app. Examples, written one by one, say what the app must do.</span></li></ol>
-<p><a href="behind-the-scenes.html">See real lines, behind the scenes</a></p></div></div></section>
-<section class="c-sec" id="see"><div class="c-sec-in"><header class="c-sec-h"><h2>See it on an example</h2></header><div class="c-sec-b"><p>Three apps, each described once: two invented ones, and this site itself.</p>
-<div class="c-pairs2"><div class="c-card"><h3>Garden Rota</h3>
-<p>Who waters a community garden, and when.</p>
-<p class="c-actions"><a class="c-btn c-second" href="try/take-a-turn.html">Try it: Take a turn</a> <a class="c-link" href="try/user-guide.html">Its guide</a></p></div>
-<div class="c-card"><h3>DogTrainer</h3>
-<p>Who has a place in a class at a dog school, and who is waiting.</p>
-<p class="c-actions"><a class="c-btn c-second" href="try/give-a-seat.html">Try it: Give a dog a seat in a class</a> <a class="c-link" href="dogtrainer/guide-for-staff.html">Its guide</a></p></div>
-<div class="c-card"><h3>Specforge profile</h3>
-<p>This site. It is described the same way as the other two, and a program made it from that.</p>
-<p class="c-actions"><a class="c-btn c-second" href="tour.html">Try it: Take the tour</a> <a class="c-link" href="it-describes-itself.html">How it was made</a></p></div></div></div></div></section>
-<section class="c-sec" id="seen"><div class="c-sec-in"><header class="c-sec-h"><h2>What we have seen so far</h2></header><div class="c-sec-b"><p>One day, one small app: Garden Rota, on 23 December 2026.</p>
-<ul><li><b>55 questions</b> came up when eight new features were written down, before any was built.</li>
-<li><b>13 times</b> the description disagreed with its drawn pages or its rules. At least two were faults of our own tools.</li>
-<li><b>8 of 9</b> messages that say no because of a time did not say what time.</li></ul>
-<p>It misses things too. A list of questions we wrote to find gaps caught 1 of 65 known problems. After we rebuilt it, it caught 6.</p>
-<p><a href="caught-early.html">See all of it: Caught early</a></p></div></div></section>
-<section class="c-sec" id="today"><div class="c-sec-in"><header class="c-sec-h"><h2>Where it is today</h2></header><div class="c-sec-b"><ul><li>This is a proof of concept, by one person working with AI, as of 23 December 2026.</li>
-<li>The two example apps are invented, and so are the people, pets and businesses in them.</li>
-<li>An app is still described mostly in structured English. Only some of its rules are in a form a program can read. Moving everything over is the work under way.</li>
-<li>Nothing here is for sale or for download.</li>
-<li>This site counts nobody, but the place that publishes it may keep its own notes on visitors.</li></ul>
-<p>A program made this site from files written in this project’s own languages, some parts of them still on trial. <a href="it-describes-itself.html">How this site was made</a></p></div></div></section>
-<section class="c-sec c-end"><div class="c-sec-in"><p class="c-eyebrow">Where next</p><a class="c-btn c-main" href="tour.html">Take the tour: six short steps</a></div></section>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specforge</title>
+<meta name="description" content="An attempt to write a product's rules once, in a form a program can read, and make the rest from them.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html" aria-current="page">Specforge</a><a href="try-it.html">Try it</a><a href="how-it-works.html">How it works</a><a href="where-it-stands.html">Where it stands</a></nav></header>
+<main id="main">
+<section class="sec" id="what"><div class="in side"><div>
+<p class="eyebrow">Here's what I've been working on</p>
+<h1>Specforge is my attempt to write a product's rules once, in a form a program can read, and make the rest from them.</h1>
+<p class="lead">Today those rules still sit beside an English spec.</p>
+<p>The aim: gaps in an idea come up as questions, before anything is built.</p>
+<div class="btns"><a class="btn" href="try-it.html">Try it</a><a class="quiet" href="how-it-works.html#steps">Take the tour</a></div>
+<p class="small">Early work, one person, 23 December 2026. The example apps are invented. This site was written by hand for now.</p>
+</div><div>
+<p class="label">A real rule from Garden Rota, an example app</p>
+<div class="code"><span>refuse BR-watering.two-a-week~7 on CMD-watering-turn.take</span><span class="i">when asker.turns-in-week &gt;= 2 and now &lt; give-back-until</span><span class="i">with ERR-watering-turn.two-this-week</span></div>
+<p class="says">In plain English: if you already have two turns that week, you cannot take a third. That holds until the last moment for giving the turn back. After that, this rule no longer stops you.</p>
+</div></div></section>
+
+<section class="sec" id="problem"><div class="in">
+<h2>The problem</h2>
+<p>When a spec is vague, an AI building from it has to guess, and two runs can guess differently. Take “gardeners can sign up for turns”:</p>
+<div class="cards c2 pair"><div class="card"><p class="label">One guess</p><p>Anybody can take as many as they like.</p></div><div class="card"><p class="label">Another guess</p><p>One each, and the rest wait.</p></div></div>
+</div></section>
+
+<section class="sec" id="one-rule"><div class="in">
+<h2>One rule, several things</h2>
+<p>In a trial on Garden Rota, one rule was changed. The picture and the sentences made from it followed. A number that a person had typed stayed wrong.</p>
+<div class="cards c2"><div class="card"><p class="label">Part of a drawn page before the change, trimmed by hand</p><div class="frame"><div class="app"><div class="row"><div class="first">Sat 12 Jun</div><div>Evening, 6 to 8 o'clock</div><div><span class="none">Nobody yet</span></div><p class="why" data-name="reason">You already have two turns that week. If nobody has it by 6 o'clock in the evening on Friday 11 June, you can take it then.</p></div></div></div></div>
+<div class="card"><p class="label">A sentence in the guide</p><p>“…the product refuses if the number of turns the person asking already has that week is 2 or more…”</p></div></div>
+</div></section>
+
+<section class="sec" id="who"><div class="in">
+<h2>Who does what</h2>
+<dl class="who"><div><dt>A person, with an AI</dt><dd>writes the spec. Garden Rota's is in English, with its rules beside it.</dd></div>
+<div><dt>A program, with no AI in it</dt><dd>drew Garden Rota's pages, in one trial. In another, a program made Garden Rota's guide. An AI wrote that guide's set phrases once, beforehand.</dd></div>
+<div><dt>An AI, then checks</dt><dd>AIs built DogTrainer from its English spec. Checks decided whether each build passed.</dd></div></dl>
+<p>These were shown separately, not as one chain.</p>
+</div></section>
+
+<section class="sec" id="why"><div class="in">
+<h2>Why it could help</h2>
+<div class="cards c3"><div class="card"><p class="tag aim">The aim</p><h3>Gaps become questions</h3><p>Writing a rule exactly makes you decide what you left out.</p></div>
+<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Guides keep up</h3><p>Change the rule, make the guide again. <a class="tap" href="how-it-works.html#changed">See what followed</a></p></div>
+<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Pages before the app</h3><p>Press drawn pages early. <a class="tap" href="try-it.html">Press one</a></p></div></div>
+</div></section>
+
+<section class="sec" id="examples"><div class="in">
+<h2>The examples</h2>
+<div class="cards c3 shots"><div class="card"><img src="media/app-garden-rota.webp" width="1000" height="640" loading="lazy" alt="A drawn page of Garden Rota: the week's watering turns, and who has each."><div><h3><a class="tap" href="try-it.html">Garden Rota</a></h3><p>Who waters a community garden, and when.</p></div></div>
+<div class="card"><img src="media/app-dogtrainer.webp" width="1000" height="640" loading="lazy" alt="A drawn page of DogTrainer: the pets in a class, and who is on the waitlist."><div><h3><a class="tap" href="where-it-stands.html#dogtrainer">DogTrainer</a></h3><p>Who has a place in a dog school's classes.</p></div></div>
+<div class="card"><h3><a class="tap" href="how-it-works.html#made">This site</a></h3><p>Hand-written today.</p></div></div>
+<p class="small">Garden Rota's picture is a drawn page from a trial, not the built app. DogTrainer's is too.</p>
+</div></section>
+
+<section class="sec" id="not-yet"><div class="in">
+<h2>Not yet</h2>
+<ul><li>No product's spec has been fully moved into rules a program can read.</li>
+<li>No app has been shown to come from the same rules as its guide and pictures.</li>
+<li>No build has been judged by the current checks.</li></ul>
+<p>The first two of four steps are under way; neither is finished. <a class="tap" href="where-it-stands.html#roadmap">See the roadmap</a></p>
+<div class="btns"><a class="btn" href="try-it.html">Next: Try it</a></div>
+</div></section>
 </main>
-<footer class="c-foot"><div class="c-foot-in"><details class="c-everything" open><summary><h2>Everything on this site</h2></summary><nav class="c-all" aria-label="Everything on this site"><div class="c-start"><h3><a href="index.html" aria-current="page">Home</a></h3></div><div class="c-how"><h3><a href="how-it-works.html">How it works</a></h3><div class="c-lists"><div><ul><li><a href="tour.html">The tour</a></li><li><a href="behind-the-scenes.html">Behind the scenes</a></li><li><a href="languages.html">Six small languages</a></li><li><a href="how-it-is-checked.html">How it is checked</a></li><li><a href="it-describes-itself.html">It describes itself</a></li></ul></div></div></div><div class="c-apps"><h3><a href="examples.html">Example apps</a></h3><div class="c-lists"><div><b class="c-grp">Specforge profile</b><ul><li><a href="tour.html">The tour</a></li><li><a href="it-describes-itself.html">It describes itself</a></li></ul></div><div><b class="c-grp">Garden Rota</b><ul><li><a href="mocks.html">The app, in four designs</a></li><li><a href="try/user-guide.html">Guide for gardeners</a></li><li><a href="documents/one-rule-changed.html">One rule changed</a></li><li><a href="documents/maps.html">Three maps</a></li><li><a href="documents/testing-checklist.html">Testing checklist</a></li><li><a href="documents/index.html">All its documents</a></li><li><a href="measures.html">Measured</a></li></ul></div><div><b class="c-grp">DogTrainer</b><ul><li><a href="mocks.html#dogtrainer/board/happy-paws">The app, in four designs</a></li><li><a href="dogtrainer/guide-for-staff.html">Guide for staff</a></li><li><a href="dogtrainer/guide-for-dog-owners.html">Guide for dog owners</a></li><li><a href="dogtrainer/maps.html">Three maps</a></li><li><a href="dogtrainer/testing-checklist.html">Testing checklist</a></li><li><a href="dogtrainer/index.html">All its documents</a></li></ul></div><div><b class="c-grp">Stories and life cycles</b><ul><li><a href="stories/index.html">All of them, in one list</a></li><li><a href="stories/first-week.html">A gardener’s first week</a></li><li><a href="stories/one-turn.html">The story of one turn</a></li><li><a href="stories/when-something-goes-wrong.html">When something goes wrong</a></li><li><a href="stories/the-coordinators-morning.html">The coordinator’s morning</a></li><li><a href="stories/life-of-a-turn.html">The life of a turn</a></li><li><a href="stories/life-of-a-person.html">The life of a person</a></li><li><a href="stories/life-of-a-sign-in-link.html">The life of a sign-in link</a></li><li><a href="stories/a-place-in-a-full-class.html">A place in a full class</a></li><li><a href="stories/life-of-an-enrollment.html">The life of an enrollment</a></li></ul></div></div></div><div class="c-try"><h3><a href="try/index.html">Try it</a></h3><div class="c-lists"><div><ul><li><a href="try/take-a-turn.html">Take a turn</a></li><li><a href="try/new-gardener.html">A first look, for a new gardener</a></li><li><a href="try/life-of-a-turn.html">One turn, from start to finish</a></li><li><a href="try/give-a-seat.html">Give a dog a seat in a class</a></li></ul></div><div><b class="c-grp">More to try</b><ul><li><a href="try/ask-for-a-sign-in-link.html">Ask for a sign-in link</a></li><li><a href="try/open-a-sign-in-link.html">Open a sign-in link</a></li><li><a href="try/give-back-a-turn.html">Give back a turn</a></li></ul></div><div><b class="c-grp">Stories to play</b><ul><li><a href="try/play-the-first-week.html">A gardener’s first week</a></li><li><a href="try/play-one-turn.html">The story of one turn</a></li><li><a href="try/play-when-something-goes-wrong.html">When something goes wrong</a></li><li><a href="try/play-the-coordinators-morning.html">The coordinator’s morning</a></li><li><a href="try/play-a-place-in-a-full-class.html">A place in a full class</a></li></ul></div></div></div><div class="c-why"><h3><a href="why.html">Why it matters</a></h3><div class="c-lists"><div><ul><li><a href="why-it-matters.html">Five everyday problems</a></li><li><a href="caught-early.html">Caught early</a></li><li><a href="in-the-planning-meeting.html">In the planning meeting</a></li><li><a href="the-idea.html">The idea behind it</a></li></ul></div></div></div></nav></details><div class="c-look" role="group" aria-label="Change the look" hidden><span>Change the look</span><button type="button" data-look="blueprint" aria-pressed="true">Blueprint</button><button type="button" data-look="paper" aria-pressed="false">Paper</button><button type="button" data-look="workshop" aria-pressed="false">Workshop</button></div><details class="c-how"><summary>How this page was made</summary><p><b>Made by a program:</b> the page itself, from the site’s own files.</p><p><b>Written for this page:</b> all the words, and the drawings.</p></details><p>A program made this site from files written in this project’s own languages, some parts of them still on trial. <a href="it-describes-itself.html">It describes itself</a></p><p>A proof of concept: an early project by one person working with AI. As of 23 December 2026. The two products shown, a garden rota and a dog school, are invented.</p></div></footer>
-<script>document.documentElement.dataset.up=""</script><script src="fold.js"></script></body></html>
+<footer class="foot">
+<p>This site was written by hand for now, with an AI's help. It is early work by one person. The two example apps, Garden Rota and DogTrainer, are invented, and so are the people in them. 23 December 2026.</p>
+<nav class="map" aria-label="Everything on this site">
+<div><a class="p" href="index.html" aria-current="page">Home</a><ul><li><a href="index.html#what">What this is</a></li><li><a href="index.html#problem">The problem</a></li><li><a href="index.html#one-rule">One rule, several things</a></li><li><a href="index.html#who">Who does what</a></li><li><a href="index.html#why">Why it could help</a></li><li><a href="index.html#examples">The examples</a></li><li><a href="index.html#not-yet">Not yet</a></li></ul></div>
+<div><a class="p" href="try-it.html">Try it</a><ul><li><a href="try-it.html#practice-here">Take a turn</a></li><li><a href="try-it.html#guide">The guide</a></li><li><a href="try-it.html#chart">The flow chart</a></li><li><a href="try-it.html#no">When the answer is no</a></li></ul></div>
+<div><a class="p" href="how-it-works.html">How it works</a><ul><li><a href="how-it-works.html#steps">Six steps</a></li><li><a href="how-it-works.html#lines">The real lines</a></li><li><a href="how-it-works.html#changed">One rule changed</a></li><li><a href="how-it-works.html#looks">One page, two looks</a></li><li><a href="how-it-works.html#idea">Why I am doing this</a></li><li><a href="how-it-works.html#made">How this site was made</a></li></ul></div>
+<div><a class="p" href="where-it-stands.html">Where it stands</a><ul><li><a href="where-it-stands.html#shown">What was shown</a></li><li><a href="where-it-stands.html#not-yet">Not yet</a></li><li><a href="where-it-stands.html#ai">What is AI, and what is not</a></li><li><a href="where-it-stands.html#others">Other tools</a></li><li><a href="where-it-stands.html#roadmap">Roadmap</a></li><li><a href="where-it-stands.html#time">Why this takes time</a></li></ul></div>
+</nav>
+</footer>
+</body>
+</html>
