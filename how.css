@@ -1,0 +1,23 @@
+/* The "How it works" page only. Colours and type come from home.css. Everything here is the finished, still state. */
+.turn li{position:relative;padding-top:18px;border-top:4px solid var(--line)}
+.turn li::before{content:"";position:absolute;left:0;right:0;top:-4px;height:4px;background:var(--ring);transform-origin:0 50%}
+.night .turn li{border-color:var(--rule)}.night .turn li::before{background:var(--gold)}
+.night .turn .num,.night .turn li:nth-child(n) .num{color:var(--gold)}.night .turn .state{color:var(--mint)}
+.ways{display:grid;gap:26px;margin-top:26px}.ways>*{min-width:0}
+.way h3{margin-bottom:8px}.way .say{font-size:1.25rem;line-height:1.45;border-left:4px solid var(--ring);padding-left:16px;margin:0 0 18px}
+.pairup{display:grid;gap:16px;margin:24px 0}
+.pairup .fact b{display:block;font:700 1.7rem/1.1 var(--head);margin-top:10px}.pairup .off b{color:var(--ash)}.pairup .key b{color:var(--good)}
+.bar19{list-style:none;margin:24px 0;padding:0;display:grid;gap:16px;max-width:44em}
+.bar19 .track{display:block;height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar19 .track i{display:block;height:100%;background:var(--wait);transform-origin:0 50%}
+.bar19 .goal i{background:var(--good)}
+.stands{padding-left:1.2em;max-width:44em}.stands li{margin-bottom:8px}
+@media(min-width:800px){.ways{grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}.pairup{grid-template-columns:1fr 1fr}.how-top{padding:56px 0 72px}}
+@media(prefers-reduced-motion:no-preference){
+ .js .turn li.ease::before{transform:scaleX(0)}
+ .js .turn li.ease.in::before{transform:none;transition:transform .7s var(--out);transition-delay:calc(var(--d,0)*.55s + .2s)}
+ .js .turn li.ease.in{transition-delay:calc(var(--d,0)*.35s)}
+ .js #hero-stage:not(.play) .die,.js #hero-stage:not(.play) .stamp,.js #hero-stage:not(.play) .glow{opacity:0}
+}
+.cap .small{color:var(--mist)}.cap :focus-visible{outline-color:var(--gold)}
+@media(max-width:799px){.sec{padding:40px 0}.last{padding:48px 0}.steps.turn{gap:18px}.turn li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding-top:14px}.turn .num{font-size:3.2rem;grid-row:1/4;margin:4px 0 0}.turn li>:not(.num){grid-column:2}.turn h3{margin-bottom:4px}.turn p{margin:0}.turn .state{margin-bottom:2px}}

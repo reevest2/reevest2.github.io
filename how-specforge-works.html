@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Specforge works</title>
+<meta name="description" content="How Specforge works today: a spec in English, exact rules beside it, and a program that plays the rules against known answers.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="how.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-sums="landed">
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="d20" viewBox="0 0 100 100"><polygon points="50,3 92,26 92,74 50,97 8,74 8,26" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".6"/></symbol>
+<symbol id="d8" viewBox="0 0 100 100"><polygon points="50,3 93,62 50,97 7,62" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 3 78 70H22ZM7 62 22 70 50 97 78 70 93 62" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="hex" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" stroke-linejoin="round"/></symbol>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="ash" viewBox="0 0 120 150" overflow="visible"><path d="M82 96 121 24" stroke="#eaf1fb" stroke-width="7" stroke-linecap="round"/><path d="M77 79 101 92" stroke="#eaf1fb" stroke-width="6" stroke-linecap="round"/><path d="M43 62H73L90 146H26Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="58" cy="33" r="21" fill="currentColor"/><path d="M52 30H80" stroke="#0a1526" stroke-width="7"/><path d="M66 78 88 92" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html" aria-current="page">How it works</a></nav></header>
+<main id="main">
+
+<section class="night top how-top"><div class="wrap"><h1 style="font-size:clamp(2.6rem,11vw,4.5rem)">How it works</h1>
+<p class="intro">Today the English spec is the true version. Exact rules beside it are there to test it.</p>
+<ol class="steps turn">
+<li class="ease" style="--d:0"><span class="num" aria-hidden="true">1</span><span class="state">Works today, by hand</span><h3>Write it twice</h3><p>First the spec, in English. Then its rules beside it in SpecL, a small notation a program can read.</p></li>
+<li class="ease" style="--d:1"><span class="num" aria-hidden="true">2</span><span class="state">Works today, partly by hand</span><h3>Play the examples</h3><p>A program plays the rules against the spec’s own worked examples. Where they differ, a person decides.</p></li>
+<li class="ease" style="--d:2"><span class="num" aria-hidden="true">3</span><span class="state">Works today</span><h3>Build from the English</h3><p>An AI builds the app from the English spec, not from the rules. Checks decide if it passes.</p></li>
+</ol>
+<p class="small" style="margin:26px 0 0">Each step has been done. We have not yet shown all three as one chain on one product.</p>
+</div></section>
+
+<section class="sec" id="one-rule"><div class="wrap">
+<h2 class="ease">One rule, three ways</h2>
+<p class="intro ease">Two Fighters is our small example, on a tabletop game’s open rules. No app has been built from it.</p>
+<div class="ways"><div>
+<div class="way"><h3>In plain words</h3><p class="say">Attacks against a fighter who took the Dodge action have Disadvantage. But if that fighter is Restrained, the benefits are lost.</p></div>
+<div class="way"><h3>In SpecL</h3><p>The same rule, for a program. It also holds the other reasons for Disadvantage.</p>
+<details class="specl"><summary>Show the SpecL</summary><div class="code"><span class="l1">derive BR-fight.disadvantage~1 for attack as a:</span><span>a.attacker.poisoned = yes or a.attacker.prone = yes or a.attacker.restrained = yes</span><span>or (a.target.prone = yes and a.near = no)</span><span>or (a.target.dodging = yes and a.target.unconscious = no and a.target.restrained = no)</span></div><p class="small">From our trial. The words above and these lines both leave out whether the fighter can see the attacker.</p></details></div>
+</div>
+<div class="way"><h3>As a case, played</h3>
+<div class="stage" id="hero-stage"><div aria-hidden="true"><div class="ring"><div class="floor"></div><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M77.0 50.0 99.0 50.0M74.3 61.7 89.6 69.1M66.8 71.1 80.6 88.3M56.0 76.3 59.8 92.9M44.0 76.3 39.1 97.8M33.2 71.1 22.6 84.4M25.7 61.7 5.9 71.3M23.0 50.0 6.0 50.0M25.7 38.3 5.9 28.7M33.2 28.9 22.6 15.6M44.0 23.7 39.1 2.2M56.0 23.7 59.8 7.1M66.8 28.9 80.6 11.7M74.3 38.3 89.6 30.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="slash" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 10Q104 14 142 102Q88 40 8 10Z" fill="currentColor"/></svg><div class="stamp">Critical Hit</div>
+<div class="who a"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#ash"/></svg></div><div class="tagname">Ash</div></div><div class="dice"><div class="die off"><svg viewBox="0 0 100 100"><use href="#d20"/></svg><b>2</b><i>ignored</i></div><div class="die on"><svg viewBox="0 0 100 100"><use href="#d20"/></svg><b>20</b><i>counts</i></div></div><div class="who b2 dodging held"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#brute"/><g class="bind"><ellipse cx="64" cy="84" rx="54" ry="11"/><ellipse cx="64" cy="112" rx="58" ry="12"/></g><g class="dash"><path d="M-14 66H2M-20 92H0M-14 118H2"/></g></svg></div><div class="tagname">Brute</div></div></div>
+<ul class="rack"><li><span>Brute took the Dodge action</span></li><li class="lit" style="--k:0"><span class="glow"></span><span>Brute is Restrained: the benefits of the Dodge action are lost</span></li><li class="lit" style="--k:1"><span class="glow"></span><span>Against a Restrained target, Advantage: the higher die counts</span></li><li class="lit" style="--k:2"><span class="glow"></span><span>A 20 is a Critical Hit</span></li></ul></div>
+<div class="cap"><span class="small">Brute took the Dodge action, and is Restrained. The dice show 2 and 20: a Critical Hit.</span><button type="button" class="again" id="again">Replay</button></div></div>
+<p class="small" style="margin:12px 0 0">Known case 13 of 28. The rule player got it right in our trial. This page replays it.</p></div>
+</div></div></section>
+
+<section class="sec" id="differ"><div class="wrap">
+<h2 class="ease">Where they differ, a person decides</h2>
+<p class="intro ease">Suppose the rule had left out the words about being Restrained. The same dice would give another answer.</p>
+<div class="pairup">
+<div class="fact off ease"><h3>The rule with words missing</h3><p>Dodge gives Disadvantage and Restrained gives Advantage, so they cancel. One die counts, the 2.</p><b>It misses</b></div>
+<div class="fact key ease" style="--d:1"><h3>The known answer</h3><p>The benefits of the Dodge action are lost. With Advantage, the higher die counts, the 20.</p><b>Critical Hit</b></div></div>
+<p class="small">We made this difference up, and worked it out by hand.</p>
+<h3 style="margin-top:34px">One we really found</h3>
+<p class="intro">DogTrainer is our larger example, an app for dog trainers. Its spec has a message for someone who accepts an invite but is already a customer. But the spec never says the invite is refused then. Writing the rules beside the English brought it up.</p>
+</div></section>
+
+<section class="sec" id="goal"><div class="wrap">
+<h2 class="ease">The goal: write it once</h2>
+<p><span class="state aim">Not true yet</span></p>
+<p class="intro">The rules become the one source, and a program makes the English from them. Then a difference would be a fault in that program. We are not close:</p>
+<ul class="bar19">
+<li>Made sentences that meant the same as the hand-written ones: <strong>16 of 64</strong><span class="track" aria-hidden="true"><i style="width:25%"></i></span></li>
+<li class="goal">What we ask for: <strong>19 in 20</strong>, and none false<span class="track" aria-hidden="true"><i style="width:95%"></i></span></li></ul>
+<p class="small">Measured on 23 December 2026, on two example products, by AI readers. One sentence was called false.</p>
+</div></section>
+
+<section class="sec" id="where-it-stands"><div class="wrap">
+<h2 class="ease">Where the project stands</h2>
+<p class="intro">24 December 2026. Early work by one person.</p>
+<ul class="stands">
+<li>You can’t bring your own spec yet. There is nothing to download.</li>
+<li>No product’s spec has been fully moved into rules.</li>
+<li>AIs built DogTrainer from its English spec, three times on each of two technologies. All six passed the checks of that day, 4 December. Three more runs were set aside, for a fault in our test setup.</li>
+<li>The checks have been made stricter since. The builds we tested again did not pass the stricter ones. None has been judged by today’s version.</li>
+<li>No real person uses an app built this way.</li></ul>
+</div></section>
+
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Now try a rule yourself</h2>
+<p>Six known cases. Fixed dice. Check our answers.</p>
+<div class="btns"><a class="btn" href="demo.html">Play the demo</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 24 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
+<p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+<p>What we changed: the rules are shortened and in our own words, and many are left out, among them Reactions, movement and spells. Ash and Brute are ours.</p>
+<p><a class="tap" href="https://creativecommons.org/licenses/by/4.0/legalcode">Read the licence</a> <a class="tap" href="how-specforge-works.html#where-it-stands">See where the project stands</a></p>
+<p><a class="tap" href="try-it.html">An earlier, larger example: DogTrainer</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="how.js"></script>
+</body>
+</html>
