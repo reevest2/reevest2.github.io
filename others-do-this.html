@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other places do this too: Specforge</title>
+<meta name="description" content="Five examples of organisations that write down how something must behave in a form a computer can run or check, with a source for each.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<style>
+/* This page only. Colours and type come from home.css. */
+.other{display:grid;gap:14px;padding:34px 0;border-top:1px solid var(--line)}.other:first-of-type{border-top:0;padding-top:10px}
+.other>*{min-width:0}.other h2{font-size:clamp(1.8rem,6vw,2.3rem);margin-bottom:10px}
+.other dl{margin:0;display:grid;gap:18px}.other dt{font:700 1.2rem/1.2 var(--head);color:var(--good);margin-bottom:4px}.other .limit dt{color:var(--wait)}
+.other dd{margin:0;max-width:38em}.other dd+dd{margin-top:10px}
+.cite{display:inline-block;padding:0 5px;font-size:.88em;white-space:nowrap}
+.plain{padding-left:1.2em;max-width:40em}.plain li{margin-bottom:10px}
+.src{padding-left:1.7em;max-width:46em}.src li{margin-bottom:16px;padding-left:4px;scroll-margin-top:68px;overflow-wrap:anywhere}
+.src li:target{outline:3px solid var(--ring);outline-offset:6px}
+@media(min-width:800px){.other{grid-template-columns:1fr 1.5fr;gap:48px;padding:48px 0}.top{padding:56px 0 64px}.sec.list{padding:48px 0}}
+@media(max-width:799px){.sec{padding:40px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a></nav></header>
+<main id="main">
+
+<section class="night top"><div class="wrap"><h1 style="font-size:clamp(2.6rem,11vw,4.5rem)">Other places do this too</h1>
+<p class="intro">A runnable description is a set of written rules that a computer can carry out or check for you. A made-up example: write down “a library book is late after 21 days”, and the computer can tell you that a book kept for 22 days is late.</p>
+<p class="small">Below are five examples from elsewhere. The small numbers lead to the sources, at the bottom. None of this means that these organisations use, approve of or know about our project.</p>
+</div></section>
+
+<section class="sec list"><div class="wrap">
+
+<article class="other"><div><h2>Amazon Web Services: Cedar</h2>
+<p>Cedar is a language for saying who may do what in an app. It is open source: anyone can read its code.<a class="cite" href="#s1" aria-label="Source 1">[1]</a></p></div>
+<dl><div><dt>What they wrote down</dt>
+<dd>A short, readable model of how Cedar decides, which a computer can run. The real program is written separately, in another programming language.<a class="cite" href="#s1" aria-label="Source 1">[1]</a></dd>
+<dd>In 2024 the model had about 1,700 lines and the real program about 25,000. The real one also does extra work, and its count includes tests.<a class="cite" href="#s2" aria-label="Source 2">[2]</a></dd></div>
+<div><dt>What they got from it</dt>
+<dd>Each day a computer makes up millions of situations and tries them on both, to see whether the answers match.<a class="cite" href="#s1" aria-label="Source 1">[1]</a></dd>
+<dd>That, with a related kind of random test, found 21 bugs. Writing the model and proving facts about it found four more.<a class="cite" href="#s1" aria-label="Source 1">[1]</a></dd></div>
+<div class="limit"><dt>A limit</dt>
+<dd>The random tests still missed some bugs. For some, the situation that shows the bug was too unlikely to come up.<a class="cite" href="#s1" aria-label="Source 1">[1]</a></dd></div></dl></article>
+
+<article class="other"><div><h2>Ethereum</h2>
+<p>Ethereum is a computer network. Several different programs carry out its rules.<a class="cite" href="#s4" aria-label="Source 4">[4]</a></p></div>
+<dl><div><dt>What they wrote down</dt>
+<dd>Two sets of the network’s rules, each as a description that runs in Python, a programming language.<a class="cite" href="#s4" aria-label="Source 4">[4]</a><a class="cite" href="#s5" aria-label="Source 5">[5]</a></dd>
+<dd>One of them was written to be clearer for programmers than an older rule book in hard-to-read notation.<a class="cite" href="#s3" aria-label="Source 3">[3]</a></dd></div>
+<div><dt>What they got from it</dt>
+<dd>Tests made with the descriptions. The programs that carry out the rules can be checked against them.<a class="cite" href="#s4" aria-label="Source 4">[4]</a><a class="cite" href="#s5" aria-label="Source 5">[5]</a></dd></div>
+<div class="limit"><dt>A limit</dt>
+<dd>When the clearer one was announced in 2023, its makers said it was still rough, with little explanation in English. It also left out how the computers talk to each other.<a class="cite" href="#s3" aria-label="Source 3">[3]</a></dd></div></dl></article>
+
+<article class="other"><div><h2>MongoDB</h2>
+<p>MongoDB makes databases, which are programs that store information. It tried this on two of its products at the same time. One try worked and one did not.<a class="cite" href="#s6" aria-label="Source 6">[6]</a></p></div>
+<dl><div><dt>What they wrote down</dt>
+<dd>For the first product, the rules for merging changes made to the same list in different copies of the data.<a class="cite" href="#s6" aria-label="Source 6">[6]</a></dd></div>
+<div><dt>What they got from it</dt>
+<dd>A program made 4,913 tests from the description. Together they tried every either-or choice in that part of the code.<a class="cite" href="#s6" aria-label="Source 6">[6]</a></dd>
+<dd>Checking the description also turned up a bug in the existing product. Earlier random testing had not found it.<a class="cite" href="#s6" aria-label="Source 6">[6]</a></dd></div>
+<div class="limit"><dt>A limit</dt>
+<dd>For the second product, they tried to check a very large existing program against a much simpler description. After ten weeks of engineering work they stopped, because it was not worth the cost.<a class="cite" href="#s6" aria-label="Source 6">[6]</a></dd></div></dl></article>
+
+<article class="other"><div><h2>Amazon Web Services: checking designs</h2>
+<p>Since 2011, engineers there have written exact descriptions of some of their critical systems.<a class="cite" href="#s7" aria-label="Source 7">[7]</a></p></div>
+<dl><div><dt>What they wrote down</dt>
+<dd>The design of a system, not its finished code, in an exact language called TLA+. A tool then checks the design against every order in which things could happen.<a class="cite" href="#s7" aria-label="Source 7">[7]</a></dd></div>
+<div><dt>What they got from it</dt>
+<dd>In one system, the tool found a bug that could have lost data. Design reviews, code reviews and testing had all missed it.<a class="cite" href="#s7" aria-label="Source 7">[7]</a></dd></div>
+<div class="limit"><dt>A limit</dt>
+<dd>A checked design does not show that the code matches it. On how they know that it does, the engineers wrote: “The answer is we do not know.”<a class="cite" href="#s7" aria-label="Source 7">[7]</a></dd></div></dl></article>
+
+<article class="other"><div><h2>Law and tax: OpenFisca and Catala</h2>
+<p>OpenFisca is free software for writing tax and benefit rules as code. It was begun in 2011 at a French body, the Centre d’analyse stratégique.<a class="cite" href="#s8" aria-label="Source 8">[8]</a></p>
+<p>Catala is a programming language made for the law. It is a research project from Inria, a French national research institute.<a class="cite" href="#s11" aria-label="Source 11">[11]</a></p></div>
+<dl><div><dt>What they wrote down</dt>
+<dd>With OpenFisca, tax and benefit rules, as code that works out amounts.<a class="cite" href="#s9" aria-label="Source 9">[9]</a></dd>
+<dd>With Catala, the text of the law itself, with the code for each part written beside it.<a class="cite" href="#s11" aria-label="Source 11">[11]</a></dd></div>
+<div><dt>What they got from it</dt>
+<dd>OpenFisca lists services built with it that tell people which benefits they can get, in France, Barcelona and Japan.<a class="cite" href="#s9" aria-label="Source 9">[9]</a></dd>
+<dd>Catala’s makers wrote out French family benefits and compared them with an official French benefits calculator, whose code is part of OpenFisca. That code had missed a rule about overseas territories. It was fixed after they reported it.<a class="cite" href="#s10" aria-label="Source 10">[10]</a></dd></div>
+<div class="limit"><dt>A limit</dt>
+<dd>OpenFisca says a French government office decided in 2020 to stop paying for its growth and upkeep, and that improvements then slowed a lot.<a class="cite" href="#s8" aria-label="Source 8">[8]</a></dd>
+<dd>Catala’s own page says its main tool is not yet stable and lacks some features.<a class="cite" href="#s11" aria-label="Source 11">[11]</a></dd></div></dl></article>
+
+</div></section>
+
+<section class="sec" id="same"><div class="wrap">
+<h2>What is the same here, and what is not</h2>
+<h3 style="margin-top:26px">The same ideas</h3>
+<ul class="plain">
+<li><strong>A short, exact version beside a fuller one.</strong> For Cedar, the fuller one is the real program. For us, so far, it is the description in English.</li>
+<li><strong>Random situations, to compare two versions.</strong> We tried 500 on two versions of the same rules, and they found faults.</li>
+<li><strong>Tests that come from the description.</strong> Ours are the worked examples written in it.</li>
+<li><strong>Plain words beside each rule.</strong> Catala keeps the law beside its code. In our experiment, each rule has a sentence in English.</li>
+</ul>
+<h3 style="margin-top:30px">Not the same</h3>
+<ul class="plain">
+<li>Most of the work above was done by professional engineers and researchers, on systems where mistakes are serious.</li>
+<li>Ours is an experiment by one person, with an AI’s help. It asks whether the idea can be made plain enough for an ordinary product, and for someone who is not a programmer.</li>
+<li><strong>That is not proven.</strong> That it works for them does not show that it will work here.</li>
+</ul>
+<p><a href="run-in-both.html">See our experiment so far: the same rules in two languages</a></p>
+</div></section>
+
+<section class="sec" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li id="s1"><a href="https://arxiv.org/pdf/2407.01688">How We Built Cedar: A Verification-Guided Approach</a>. Disselkoen and others, 2024. Published on arXiv. arxiv.org/pdf/2407.01688. Read 25 December 2026.</li>
+<li id="s2"><a href="https://aws.amazon.com/blogs/opensource/lean-into-verified-software-development/">Lean Into Verified Software Development</a>. AWS Open Source Blog, 8 April 2024. aws.amazon.com/blogs/opensource/lean-into-verified-software-development. Read 25 December 2026.</li>
+<li id="s3"><a href="https://blog.ethereum.org/2023/08/29/eel-spec">Ethereum Execution Layer Specification</a>. Ethereum Foundation Blog, 29 August 2023. blog.ethereum.org/2023/08/29/eel-spec. Read 25 December 2026.</li>
+<li id="s4"><a href="https://github.com/ethereum/execution-specs">Ethereum Execution Layer Specifications</a>, the project’s front page. Ethereum Foundation, on GitHub. github.com/ethereum/execution-specs. Read 25 December 2026.</li>
+<li id="s5"><a href="https://github.com/ethereum/consensus-specs/blob/master/tests/core/pyspec/README.md">Executable Python Spec (PySpec)</a>. The Ethereum consensus specifications project, on GitHub. github.com/ethereum/consensus-specs/blob/master/tests/core/pyspec/README.md. Read 25 December 2026.</li>
+<li id="s6"><a href="https://arxiv.org/pdf/2006.00915">eXtreme Modelling in Practice</a>. Davis, Hirschhorn and Schvimer of MongoDB, 2020. Published in PVLDB; read on arXiv. arxiv.org/pdf/2006.00915. Read 25 December 2026.</li>
+<li id="s7"><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html">Abridged Version of Amazon Paper</a>. Leslie Lamport’s shortened version, in its authors’ words with his notes, of “How Amazon Web Services Uses Formal Methods”, Communications of the ACM, April 2015. We read this version, not the full article. lamport.azurewebsites.net/tla/amazon-excerpt.html. Read 25 December 2026.</li>
+<li id="s8"><a href="https://openfisca.org/en/about/">About</a>. OpenFisca. openfisca.org/en/about. Read 25 December 2026.</li>
+<li id="s9"><a href="https://openfisca.org/en/showcase/">Showcase</a>. OpenFisca. openfisca.org/en/showcase. Read 25 December 2026.</li>
+<li id="s10"><a href="https://arxiv.org/pdf/2103.03198v2">Catala: A Programming Language for the Law</a>. Merigoux, Chataing and Protzenko, 2021. Published on arXiv. arxiv.org/pdf/2103.03198v2. Read 25 December 2026.</li>
+<li id="s11"><a href="https://github.com/CatalaLang/catala">Catala</a>, the project’s front page. The Catala project, on GitHub. github.com/CatalaLang/catala. Read 25 December 2026.</li>
+</ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This page is written by hand for now, with an AI’s help. 25 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="next"><h2 id="next">Where to go next</h2>
+<p><a class="tap" href="index.html">Back to the home page</a> <a class="tap" href="how-specforge-works.html">How it works</a> <a class="tap" href="how-specforge-works.html#where-it-stands">See where the project stands</a></p></section>
+</div></footer>
+</body>
+</html>
