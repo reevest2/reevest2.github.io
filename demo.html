@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Fighters: the demo</title>
+<meta name="description" content="A small fight with fixed dice. Pick a move, and see which rule decided and why.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-sums="landed">
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="d20" viewBox="0 0 100 100"><polygon points="50,3 92,26 92,74 50,97 8,74 8,26" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".6"/></symbol>
+<symbol id="d8" viewBox="0 0 100 100"><polygon points="50,3 93,62 50,97 7,62" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 3 78 70H22ZM7 62 22 70 50 97 78 70 93 62" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="hex" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" stroke-linejoin="round"/></symbol>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="ash" viewBox="0 0 120 150" overflow="visible"><path d="M82 96 121 24" stroke="#eaf1fb" stroke-width="7" stroke-linecap="round"/><path d="M77 79 101 92" stroke="#eaf1fb" stroke-width="6" stroke-linecap="round"/><path d="M43 62H73L90 146H26Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="58" cy="33" r="21" fill="currentColor"/><path d="M52 30H80" stroke="#0a1526" stroke-width="7"/><path d="M66 78 88 92" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="https://reevest2.github.io/how-it-works.html">How it works</a></nav></header>
+<main id="main">
+
+<section class="night" style="padding:28px 0 56px"><div class="wrap">
+<h1 style="font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:18px">Two Fighters</h1>
+<div class="demo" id="round" data-fight="full">
+<div class="stage arena"><div class="floor" aria-hidden="true"></div><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M77.0 50.0 99.0 50.0M74.3 61.7 89.6 69.1M66.8 71.1 80.6 88.3M56.0 76.3 59.8 92.9M44.0 76.3 39.1 97.8M33.2 71.1 22.6 84.4M25.7 61.7 5.9 71.3M23.0 50.0 6.0 50.0M25.7 38.3 5.9 28.7M33.2 28.9 22.6 15.6M44.0 23.7 39.1 2.2M56.0 23.7 59.8 7.1M66.8 28.9 80.6 11.7M74.3 38.3 89.6 30.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="slash" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 10Q104 14 142 102Q88 40 8 10Z" fill="currentColor"/></svg><div class="stamp" aria-hidden="true" hidden></div>
+<div class="ring"><div class="who a"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#ash"/></svg></div><div class="tagname">Ash</div><div class="hpbar">Armor Class 15</div><div class="hpbar">Hit Points 20 of 20</div><div class="life" aria-hidden="true"><i></i></div></div>
+<div class="dice" aria-hidden="true"></div>
+<div class="who b2"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#brute"/><g class="bind"><ellipse cx="64" cy="84" rx="54" ry="11"/><ellipse cx="64" cy="112" rx="58" ry="12"/></g><g class="dash"><path d="M-14 66H2M-20 92H0M-14 118H2"/></g></svg></div><div class="tagname">Brute</div><div class="hpbar">Armor Class 13</div><div class="hpbar" data-hp>Hit Points 11 of 11</div><div class="life" aria-hidden="true"><i></i></div></div></div></div>
+<div class="panel"><noscript><p>This part needs JavaScript. The same cases are worked through, in words, on the <a href="two-fighters-documents.html#rulebook">Documents page</a>.</p></noscript></div>
+<p class="sprite" data-live aria-live="polite" style="overflow:hidden"></p></div>
+<div class="tally" id="tally"><ul class="pips" aria-hidden="true"><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li></ul><span data-said aria-live="polite">0 of 6 known cases played</span></div>
+<p class="small" style="margin:18px 0 0;max-width:44em">This page replays six cases from a checked answer key. The rule player itself is not running here. It gets all six right in our tests.</p>
+</div></section>
+<section class="sec"><div class="wrap"><h2>Now see how the rules are written</h2><p class="intro">The rules in SpecL, beside plain sentences.</p>
+<div class="btns"><a class="btn" href="two-fighters-documents.html">Read the rules</a></div></div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="not-yet"><h2 id="not-yet">What this is not yet</h2><ul>
+<li>There is nothing to download yet.</li>
+<li>No product’s spec has been fully moved into rules a program can read.</li>
+<li>No real person uses an app built this way.</li>
+<li>The rule player is not running in this page. The page replays known cases.</li></ul>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 24 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
+<p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+<p>What we changed: the rules are shortened and in our own words, and many are left out, among them Reactions, movement and spells. Ash and Brute are ours.</p>
+<p><a class="tap" href="https://creativecommons.org/licenses/by/4.0/legalcode">Read the licence</a> <a class="tap" href="https://reevest2.github.io/how-it-works.html#where-it-stands">See where the project stands</a></p>
+<h2>The other example: DogTrainer</h2><p><a class="tap" href="https://reevest2.github.io/try-it.html">Its practice</a> <a class="tap" href="https://reevest2.github.io/documents.html">Its guides</a></p></section>
+</div></footer>
+<script src="fight.js"></script>
+</body>
+</html>

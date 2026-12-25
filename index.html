@@ -3,83 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Specforge</title>
-<meta name="description" content="An attempt to write a product's rules once, in a form a program can read, and make the rest from them.">
+<title>Specforge: Test your spec before anyone builds it</title>
+<meta name="description" content="The aim: test a product’s spec before anyone builds it. Today you can play six known cases of our example, Two Fighters. You can’t bring your own spec yet.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-sums="landed">
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="d20" viewBox="0 0 100 100"><polygon points="50,3 92,26 92,74 50,97 8,74 8,26" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".6"/></symbol>
+<symbol id="d8" viewBox="0 0 100 100"><polygon points="50,3 93,62 50,97 7,62" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 3 78 70H22ZM7 62 22 70 50 97 78 70 93 62" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="hex" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" stroke-linejoin="round"/></symbol>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="ash" viewBox="0 0 120 150" overflow="visible"><path d="M82 96 121 24" stroke="#eaf1fb" stroke-width="7" stroke-linecap="round"/><path d="M77 79 101 92" stroke="#eaf1fb" stroke-width="6" stroke-linecap="round"/><path d="M43 62H73L90 146H26Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="58" cy="33" r="21" fill="currentColor"/><path d="M52 30H80" stroke="#0a1526" stroke-width="7"/><path d="M66 78 88 92" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="index.html" aria-current="page">Specforge</a><a href="try-it.html">Try it</a><a href="documents.html">Documents</a><a href="how-it-works.html">How it works</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="index.html" aria-current="page">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="https://reevest2.github.io/how-it-works.html">How it works</a></nav></header>
 <main id="main">
-<section class="sec" id="what"><div class="in side"><div>
-<p class="eyebrow">Here's what I've been working on</p>
-<h1>Specforge is my attempt to write a product's rules once, in a form a program can read, and make the rest from them.</h1>
-<p class="lead">Today those rules still sit beside an English spec.</p>
-<p>The aim: gaps in an idea come up as questions, before anything is built.</p>
-<div class="btns"><a class="btn" href="try-it.html">Try it</a><a class="quiet" href="how-it-works.html#steps">Take the tour</a></div>
-<p class="small">Early work, one person, 23 December 2026. The example apps are invented. This site was written by hand for now.</p>
-</div><div>
-<p class="label">A real rule for DogTrainer, an example app</p>
-<div class="code"><span>always INV-enrollment.within-seats~2 for each class as c:</span><span class="i">c.seats is none</span><span class="i">or count(enrollments of c as e where e.status = enrolled) &lt;= c.seats</span><span class="i">else ERR-enrollment.class-full</span></div>
-<p class="small">From a trial, not in the main project yet.</p>
-<p class="says">In plain English: at all times, for every class, either no number of seats is set, or no more pets are enrolled than there are seats. Anything that would break this is refused, because the class is full.</p>
-</div></div></section>
 
-<section class="sec" id="problem"><div class="in">
-<h2>The problem</h2>
-<p>When a spec is vague, an AI building from it has to guess, and two runs can guess differently. Take “dogs can join a class until it is full”:</p>
-<div class="cards c2 pair"><div class="card"><p class="label">One guess</p><p>A dog on the waitlist takes up a seat.</p></div><div class="card"><p class="label">Another guess</p><p>Only enrolled dogs count.</p></div></div>
+<section class="hero night" id="what"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<div><p class="for">For developers who build with AI</p>
+<h1><span>Test your spec</span><span class="b">before anyone builds it.</span></h1>
+<p class="lead now">Today you can play our example, Two Fighters. You can’t bring your own spec yet.</p>
+<p class="lead">Specforge is my attempt to write a product’s rules once, in a form a program can read, and make the rest from them. Today those rules still sit beside an English spec.</p>
+<div class="btns"><a class="btn" href="#play">Play the demo</a><a class="btn line" href="two-fighters-documents.html">Read the rules</a></div></div>
+<div class="stage play" id="hero-stage"><div aria-hidden="true"><div class="ring"><div class="floor"></div><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M77.0 50.0 99.0 50.0M74.3 61.7 89.6 69.1M66.8 71.1 80.6 88.3M56.0 76.3 59.8 92.9M44.0 76.3 39.1 97.8M33.2 71.1 22.6 84.4M25.7 61.7 5.9 71.3M23.0 50.0 6.0 50.0M25.7 38.3 5.9 28.7M33.2 28.9 22.6 15.6M44.0 23.7 39.1 2.2M56.0 23.7 59.8 7.1M66.8 28.9 80.6 11.7M74.3 38.3 89.6 30.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="slash" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 10Q104 14 142 102Q88 40 8 10Z" fill="currentColor"/></svg><div class="stamp">Critical Hit</div>
+<div class="who a"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#ash"/></svg></div><div class="tagname">Ash</div></div><div class="dice"><div class="die off"><svg viewBox="0 0 100 100"><use href="#d20"/></svg><b>3</b><i>ignored</i></div><div class="die on"><svg viewBox="0 0 100 100"><use href="#d20"/></svg><b>20</b><i>counts</i></div></div><div class="who b2 held"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#brute"/><g class="bind"><ellipse cx="64" cy="84" rx="54" ry="11"/><ellipse cx="64" cy="112" rx="58" ry="12"/></g><g class="dash"><path d="M-14 66H2M-20 92H0M-14 118H2"/></g></svg></div><div class="tagname">Brute</div></div></div>
+<ul class="rack"><li><span>Dodge action: Disadvantage, the lower die counts</span></li><li class="lit" style="--k:0"><span class="glow"></span><span>Restrained: Advantage, the higher die counts</span></li><li><span>A 1 always misses</span></li><li class="lit" style="--k:1"><span class="glow"></span><span>A 20 is a Critical Hit</span></li></ul></div>
+<div class="cap"><span class="small">Brute is Restrained (cannot move from the spot). The dice show 3 and 20.</span><button type="button" class="again" id="again">Replay</button></div></div>
 </div></section>
 
-<section class="sec" id="one-rule"><div class="in">
-<h2>One rule, several things</h2>
-<p>In a trial, a program with no AI in it drew DogTrainer pages from its rules, a page file, a design and a brand. In another trial, a program with no AI made part of its guides. An AI had written the guides' set phrases once, beforehand.</p>
-<div class="cards c2"><div class="card"><p class="label">Part of a drawn page, trimmed by hand</p><div class="shot dog bit"><div class="app"><div class="list w-rows n-rows"><div class="rows"><div class="row"><div class="cell first"><span class="lab unsaid">Pet</span><span class="val">Mochi</span></div><div class="cell"><span class="lab unsaid">Household</span><span class="val">Chen</span></div><div class="cell"><span class="lab unsaid">Status</span><span class="val"><span class="pill st-waitlisted">On the waitlist</span></span></div><div class="acts"><div class="greyed in-place"><p class="why">The class is full. Cancel an enrollment first.</p></div></div></div></div></div></div></div></div>
-<div class="card"><p class="label">What the staff guide says</p><p class="guideline">Where “Give a seat” would stand, the page says: “The class is full. Cancel an enrollment first.”</p></div></div>
-<p>What happens when a rule changes was tried on a second, simpler example app, Garden Rota. <a class="tap" href="how-it-works.html#changed">See what followed</a></p>
+<section class="sec" id="problem"><div class="wrap">
+<h2 class="ease">A vague spec makes an AI guess</h2>
+<p class="intro ease">Two AIs can guess differently from the same words. A rule written exactly leaves less to guess, and a program can play it.</p>
+<ol class="beats" id="one-rule">
+<li class="ease" style="--d:0"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M8 14H56M8 32H40M8 50H50"/></svg><div><h3>Write the rule</h3><p>Exact lines for each thing that must hold.</p></div></li>
+<li class="ease" style="--d:1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#d20"/></svg><div><h3>Play it</h3><p>Give a program the situation. It says what follows.</p></div></li>
+<li class="ease" style="--d:2"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="32" r="6"/><path d="M16 32H34M34 32 44 14H56M34 32 44 50H56"/></svg><div><h3>See why</h3><p>The demo shows which rule decided, every time.</p></div></li>
+</ol></div></section>
+
+<section class="sec night" id="play"><div class="wrap">
+<h2 class="ease">Your move</h2>
+<p class="intro ease">Two Fighters is a small fight on a tabletop game’s open rules. You may know them already, so you can judge the answer yourself.</p>
+<div class="demo" id="first-move" data-fight="guess">
+<div class="stage arena"><div class="floor" aria-hidden="true"></div><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M77.0 50.0 99.0 50.0M74.3 61.7 89.6 69.1M66.8 71.1 80.6 88.3M56.0 76.3 59.8 92.9M44.0 76.3 39.1 97.8M33.2 71.1 22.6 84.4M25.7 61.7 5.9 71.3M23.0 50.0 6.0 50.0M25.7 38.3 5.9 28.7M33.2 28.9 22.6 15.6M44.0 23.7 39.1 2.2M56.0 23.7 59.8 7.1M66.8 28.9 80.6 11.7M74.3 38.3 89.6 30.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="slash" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 10Q104 14 142 102Q88 40 8 10Z" fill="currentColor"/></svg><div class="stamp" aria-hidden="true" hidden></div>
+<div class="ring"><div class="who a"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#ash"/></svg></div><div class="tagname">Ash</div><div class="hpbar">Armor Class 15</div><div class="hpbar">Hit Points 20 of 20</div><div class="life" aria-hidden="true"><i></i></div></div>
+<div class="dice" aria-hidden="true"></div>
+<div class="who b2"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#brute"/><g class="bind"><ellipse cx="64" cy="84" rx="54" ry="11"/><ellipse cx="64" cy="112" rx="58" ry="12"/></g><g class="dash"><path d="M-14 66H2M-20 92H0M-14 118H2"/></g></svg></div><div class="tagname">Brute</div><div class="hpbar">Armor Class 13</div><div class="hpbar" data-hp>Hit Points 11 of 11</div><div class="life" aria-hidden="true"><i></i></div></div></div></div>
+<div class="panel"><noscript><p>This part needs JavaScript. The same cases are worked through, in words, on the <a href="two-fighters-documents.html#rulebook">Documents page</a>.</p></noscript></div>
+<p class="sprite" data-live aria-live="polite" style="overflow:hidden"></p></div>
+<p class="small" style="margin:16px 0 0">This page replays a case from a checked answer key. The rule player itself is not running here.</p>
 </div></section>
 
-<section class="sec" id="who"><div class="in">
-<h2>Who does what</h2>
-<dl class="who"><div><dt>The spec</dt><dd>The aim: a person, with an AI, writes the spec.</dd></div>
-<div><dt>A program, with no AI in it</dt><dd>drew some of DogTrainer's pages, in one trial. In another, a program made part of its guides. An AI wrote the guides' set phrases once, beforehand.</dd></div>
-<div><dt>An AI, then checks</dt><dd>AIs built DogTrainer from its English spec. Checks decided whether each build passed.</dd></div></dl>
-<p>These were shown separately, not as one chain.</p>
+<section class="sec" id="examples"><div class="wrap">
+<div class="score"><div><h2>28 cases with known answers</h2>
+<p class="big"><span data-count="28">28</span><small> of 28 right</small></p>
+<p>The answers follow from the open rules. Four are the rules’ own examples; we worked out the rest. Then a second AI reader worked out all 28 alone, and agreed on every one.</p></div>
+<div><ol class="strip" role="img" aria-label="28 known cases. All 28 come out right today."><li class="m" style="--n:0"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>1</b></li><li class="m" style="--n:1"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>2</b></li><li class="m" style="--n:2"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>3</b></li><li class="m" style="--n:3"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>4</b></li><li class="m" style="--n:4"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>5</b></li><li class="m" style="--n:5"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>6</b></li><li class="m" style="--n:6"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>7</b></li><li class="m" style="--n:7"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>8</b></li><li class="m" style="--n:8"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>9</b></li><li class="m" style="--n:9"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>10</b></li><li class="m" style="--n:10"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>11</b></li><li class="m" style="--n:11"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>12</b></li><li class="m" style="--n:12"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>13</b></li><li class="m" style="--n:13"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>14</b></li><li class="m" style="--n:14"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>15</b></li><li class="m" style="--n:15"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>16</b></li><li class="m" style="--n:16"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>17</b></li><li class="m" style="--n:17"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>18</b></li><li class="m" style="--n:18"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>19</b></li><li class="m" style="--n:19"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>20</b></li><li class="m" style="--n:20"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>21</b></li><li class="m" style="--n:21"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>22</b></li><li class="m" style="--n:22"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>23</b></li><li class="m" style="--n:23"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>24</b></li><li class="m" style="--n:24"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>25</b></li><li class="m" style="--n:25"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>26</b></li><li class="m" style="--n:26"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>27</b></li><li class="m" style="--n:27"><svg viewBox="0 0 100 100"><use href="#hex"/></svg><span class="lamp"><svg viewBox="0 0 100 100"><use href="#hex"/></svg></span><b>28</b></li></ol>
+<p id="more-said" aria-live="polite"><strong>Today: all 28 right.</strong></p>
+<p class="small">With sums, the newest addition: built and checked, and joining the main project now.</p></div></div>
+<div class="facts">
+<div class="fact ease"><h3>The fight found a hole in our own language</h3><p>Eleven cases could not be played, because our rules could not add. “8 on the die, plus 5” was out of reach. Sums are now built, and all 28 can be played.</p></div>
+<div class="fact ease" style="--d:1"><h3>AIs have built an app from one spec, on two technologies</h3><p>DogTrainer, an example app, was built three times on each. All six passed the checks of that day, 4 December. They were built from an English spec, not from these rules. Three more runs were set aside, for a fault in our own test setup.</p></div>
+</div>
+<p class="small" style="margin-top:20px">28 cases are a sample, not the whole game. No build has been judged by the current checks.</p>
 </div></section>
 
-<section class="sec" id="why"><div class="in">
-<h2>Why it could help</h2>
-<details><summary>Three reasons: one is an aim, two are from trials</summary><div class="cards c3"><div class="card"><p class="tag aim">The aim</p><h3>Gaps become questions</h3><p>Writing a rule exactly makes you decide what you left out.</p></div>
-<div class="card"><p class="tag">Trial, DogTrainer</p><h3>Pages before the app</h3><p>Press drawn pages early. <a class="tap" href="try-it.html">Press one</a></p></div>
-<div class="card"><p class="tag">Trial, Garden Rota</p><h3>Guides keep up</h3><p>Change the rule, make the guide again. <a class="tap" href="how-it-works.html#changed">See what followed</a></p></div></div></details>
-</div></section>
+<section class="sec" id="why"><div class="wrap">
+<h2 class="ease">Who it is for</h2>
+<dl class="pairs">
+<div class="ease"><dt>You let an AI write the code</dt><dd>Where the spec is vague, it fills the gap with a guess. An exact rule makes you decide first.</dd></div>
+<div class="ease"><dt>Your rules hide in the code</dt><dd>Here the rules stand apart from the code, with plain sentences beside them.</dd></div>
+<div class="ease"><dt>You get asked “why did it say no?”</dt><dd>When a rule refuses, the rule player names the reason.</dd></div>
+</dl></div></section>
 
-<section class="sec" id="examples"><div class="in">
-<h2>The example</h2>
-<div class="cards c2 shots"><div class="card"><img src="media/app-dogtrainer.webp" width="1000" height="640" loading="lazy" alt="A drawn page of DogTrainer: the pets in a class, and who is on the waitlist."><div><h3>DogTrainer</h3><p>Who has a place in a dog school's classes. <a class="tap" href="try-it.html">Try it</a> <a class="tap" href="documents.html">Read its documents</a></p></div></div>
-<div class="card"><h3><a class="tap" href="how-it-works.html#made">This site</a></h3><p>Hand-written today.</p></div></div>
-<p class="small">The picture is a drawn page from a trial, not the built app.</p>
-</div></section>
+<section class="sec" id="who"><div class="wrap">
+<h2 class="ease">How it works</h2>
+<ol class="steps">
+<li class="ease"><span class="num" aria-hidden="true">1</span><span class="state">Works today</span><h3>Write it in SpecL</h3><p>SpecL is a small notation for rules. A program reads each line and reports what it cannot read.</p></li>
+<li class="ease" style="--d:1"><span class="num" aria-hidden="true">2</span><span class="state">Works today</span><h3>Play it against known answers</h3><p>Name a situation and what must come out. The rule player shows whether the rules agree.</p></li>
+<li class="ease" style="--d:2"><span class="num" aria-hidden="true">3</span><span class="state aim">The aim</span><h3>Build the app from the same rules</h3><p>An AI builds, and checks decide if it passes. The six builds above came from an English spec.</p></li>
+</ol></div></section>
 
-<section class="sec" id="not-yet"><div class="in">
-<h2>Not yet</h2>
-<ul><li>No product's spec has been fully moved into rules a program can read.</li>
-<li>No app has been shown to come from the same rules as its guide and pictures.</li>
-<li>No build has been judged by the current checks.</li></ul>
-<p>The first two of four steps are under way; neither is finished. <a class="tap" href="how-it-works.html#where-it-stands">See where it stands</a></p>
-<div class="btns"><a class="btn" href="try-it.html">Next: Try it</a></div>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Pick a fight with it</h2>
+<p>Six known cases. Fixed dice. Check our answers.</p>
+<div class="btns"><a class="btn" href="demo.html">Play the demo</a><a class="btn line" href="two-fighters-documents.html">Read the rules</a></div>
 </div></section>
 </main>
-<footer class="foot">
-<p>This site was written by hand for now, with an AI's help. It is early work by one person. The example apps, and the people in them, are invented. 23 December 2026.</p>
-<nav class="map" aria-label="Everything on this site">
-<div><a class="p" href="index.html" aria-current="page">Home</a><ul><li><a href="index.html#what">What this is</a></li><li><a href="index.html#problem">The problem</a></li><li><a href="index.html#one-rule">One rule, several things</a></li><li><a href="index.html#who">Who does what</a></li><li><a href="index.html#why">Why it could help</a></li><li><a href="index.html#examples">The example</a></li><li><a href="index.html#not-yet">Not yet</a></li></ul></div>
-<div><a class="p" href="try-it.html">Try it</a><ul><li><a href="try-it.html#practice-here">Give a dog a seat</a></li><li><a href="try-it.html#after">What you just used</a></li></ul></div>
-<div><a class="p" href="documents.html">Documents</a><ul><li><a href="dogtrainer-owners-guide.html">Guide for dog owners</a></li><li><a href="dogtrainer-staff-guide.html">Guide for staff</a></li><li><a href="dogtrainer-staff-guide.html#wrong">If it says no</a></li><li><a href="dogtrainer-staff-guide.html#give-a-seat-chart">Flow chart: Give a seat</a></li><li><a href="dogtrainer-enrollment-life.html">The life of an enrollment</a></li><li><a href="dogtrainer-story.html">A place in a full class</a></li><li><a href="dogtrainer-maps.html">Three maps</a></li><li><a href="dogtrainer-checklist.html">Testing checklist</a></li><li><a href="site-documents.html">This site's own documents</a></li></ul></div>
-<div><a class="p" href="how-it-works.html">How it works</a><ul><li><a href="how-it-works.html#steps">Six steps</a></li><li><a href="how-it-works.html#changed">One rule changed</a></li><li><a href="how-it-works.html#lines">More real lines</a></li><li><a href="how-it-works.html#idea">Why I am doing this</a></li><li><a href="how-it-works.html#made">How this site was made</a></li><li><a href="how-it-works.html#where-it-stands">Where it stands</a></li><li><a href="how-it-works.html#roadmap">Roadmap</a></li><li><a href="how-it-works.html#time">Why this takes time</a></li></ul></div>
-</nav>
-</footer>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="not-yet"><h2 id="not-yet">What this is not yet</h2><ul>
+<li>There is nothing to download yet.</li>
+<li>No product’s spec has been fully moved into rules a program can read.</li>
+<li>No real person uses an app built this way.</li>
+<li>The rule player is not running in this page. The page replays known cases.</li></ul>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 24 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
+<p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+<p>What we changed: the rules are shortened and in our own words, and many are left out, among them Reactions, movement and spells. Ash and Brute are ours.</p>
+<p><a class="tap" href="https://creativecommons.org/licenses/by/4.0/legalcode">Read the licence</a> <a class="tap" href="https://reevest2.github.io/how-it-works.html#where-it-stands">See where the project stands</a></p>
+<h2>The other example: DogTrainer</h2><p><a class="tap" href="https://reevest2.github.io/try-it.html">Its practice</a> <a class="tap" href="https://reevest2.github.io/documents.html">Its guides</a></p></section>
+</div></footer>
+<script src="fight.js"></script>
+<script src="page.js"></script>
 </body>
 </html>
