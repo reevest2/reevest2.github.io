@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driftwood Dam, a small game: Specforge</title>
+<meta name="description" content="A small game you can play here. Driftwood comes down a stream, and you build a beaver’s dam up to the line. After each move the rule that decided lights up.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
+<link rel="stylesheet" href="dam.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="d-wood" viewBox="0 0 10 10"><rect x=".4" y=".4" width="9.2" height="9.2" rx="2.2" fill="#a9713c" stroke="#4f2f14" stroke-width=".7"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="#6d4321" stroke-width=".7"/><circle cx="5" cy="5" r=".9" fill="#6d4321"/></symbol>
+<symbol id="d-drift" viewBox="0 0 10 10"><rect x=".6" y=".6" width="8.8" height="8.8" rx="2.2" fill="#f0c084" stroke="#fff6e6" stroke-width="1"/><circle cx="5" cy="5" r="2.5" fill="none" stroke="#99602c" stroke-width=".7"/><circle cx="5" cy="5" r=".9" fill="#99602c"/></symbol>
+<symbol id="d-mud" viewBox="0 0 10 10"><path d="M.5 9.5V4Q1 1 4 1.4 6 .2 8 1.8 9.7 3 9.5 6V9.5Z" fill="#3d3029" stroke="#a98f7b" stroke-width=".7"/><path d="M2.6 5h1.4M5.6 3.8H7M4.6 7.2h1.6" stroke="#a98f7b" stroke-width=".8" stroke-linecap="round"/></symbol>
+<symbol id="d-gap" viewBox="0 0 10 10"><rect x="1.2" y="1.2" width="7.6" height="7.6" rx="1.4" fill="none" stroke="#ff8a5c" stroke-width=".9" stroke-dasharray="1.7 1.3"/></symbol>
+<symbol id="beaver" viewBox="0 0 100 90"><ellipse cx="80" cy="70" rx="19" ry="9" transform="rotate(-24 80 70)" fill="#4b3324" stroke="#2c1c12" stroke-width="2"/><path d="M71 73 88 64M75 78 92 68" stroke="#8a6a50" stroke-width="1.6"/><ellipse cx="46" cy="62" rx="29" ry="24" fill="#8a5630"/><ellipse cx="42" cy="68" rx="17" ry="15" fill="#c08a58"/><circle cx="24" cy="14" r="7" fill="#6d4321"/><circle cx="52" cy="14" r="7" fill="#6d4321"/><ellipse cx="38" cy="29" rx="23" ry="20" fill="#9c6438"/><circle cx="30" cy="25" r="3" fill="#1d1503"/><circle cx="46" cy="25" r="3" fill="#1d1503"/><ellipse cx="38" cy="33" rx="5" ry="3.6" fill="#1d1503"/><path d="M34 38h8v8h-8zM38 38v8" fill="#fff6e6" stroke="#4f2f14" stroke-width="1.3"/><path d="M20 60Q28 66 34 60M56 60Q50 66 44 61" fill="none" stroke="#5a3518" stroke-width="5" stroke-linecap="round"/><path d="M26 85h14M48 85h14" stroke="#4b3324" stroke-width="7" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<section class="night top" style="padding-bottom:56px"><div class="wrap"><p class="for">Games on a grid</p><h1>Driftwood Dam</h1>
+<p class="intro">Driftwood comes down the stream, one piece at a time. Slide it, turn it, let it settle. Fill row 6 from bank to bank, with no more than two gaps left in the dam below.</p>
+<noscript><p class="problems">The game, its rules and its checks need JavaScript.</p></noscript>
+<div class="dam-play"><div class="dam-left" id="play">
+<div class="dam-top">
+<div class="dam-stream" id="stream" tabindex="0" role="application" aria-label="The stream. Left and right arrows slide. Up arrow turns. Down arrow is down one. Space is all the way. N steps one tick. P starts or pauses."></div>
+<div class="dam-side"><svg class="beaver" viewBox="0 0 100 90" aria-hidden="true"><use href="#beaver"/></svg>
+<dl><div><dt>Piece</dt><dd id="s-piece"></dd></div><div><dt>Packed rows</dt><dd id="s-packed"></dd></div><div><dt>Gaps (2 allowed)</dt><dd id="s-gaps"></dd></div><div><dt>Clock</dt><dd id="s-clock"></dd></div></dl></div>
+</div>
+<div class="dam-pad" role="group" aria-label="Move the piece"><button type="button" data-move="left">&larr; Left</button><button type="button" data-move="turn">Turn</button><button type="button" data-move="right">Right &rarr;</button><button type="button" data-move="tick">Down one</button><button type="button" data-move="all" class="wide">All the way</button></div>
+<div class="btns dam-run"><button class="btn slim" type="button" id="go">Start</button><button class="btn slim line" type="button" id="step">Step one tick</button><button class="btn slim line" type="button" id="dam-again">Restart</button></div>
+</div><div class="dam-right">
+<div class="say" id="say"></div>
+<p class="hush" id="spoken" role="status"></p>
+<h2 style="font-size:1.9rem">The rules that decided</h2><p class="small">These applied to the last move or tick, in order.</p><ol class="rules dam-lit" id="lit"></ol>
+<details><summary>The stream in words</summary><p id="words"></p></details>
+<div class="set dam-seed"><p><label for="seed">Seed: this number decides which pieces come</label></p>
+<div class="btns"><input id="seed" type="text" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn slim" type="button" id="use">Use this seed</button><button class="btn slim line" type="button" id="new">New seed</button></div>
+<p class="small" id="seed-said">A whole number from 1 to 999999. The same seed and the same moves always give the same game.</p>
+<p id="replay-line" hidden><a class="dam-tap" id="replay" href="#">Replay this game</a> <span class="small">The link holds the seed and every move. Nothing is stored anywhere else.</span></p></div>
+<p class="small">With a keyboard: arrows to slide, up to turn, down for down one, space for all the way. N steps one tick. P starts or pauses.</p>
+<p class="small">The clock never starts by itself. To play with no hurry and no motion, leave it stopped and use “Step one tick”.</p>
+<ul class="legend"><li><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#d-drift"/></svg>Drifting</li><li><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#d-wood"/></svg>Settled</li><li><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#d-mud"/></svg>Mud</li><li><svg viewBox="0 0 10 10" aria-hidden="true"><use href="#d-gap"/></svg>Gap</li></ul>
+</div></div>
+</div></section>
+<section class="sec night" id="rules"><div class="wrap"><h2>The rules, written exactly</h2>
+<p class="intro">Each rule is written twice: once as a sentence, once as JavaScript. The game runs from that same JavaScript. This page has no other copy.</p>
+<p><b>Written by hand in plain JavaScript for this page; Specforge’s own kits cannot write this game yet.</b></p>
+<div class="btns"><button class="btn slim line" type="button" id="code-all" aria-pressed="false">Show every rule as written</button></div>
+<ol class="dam-rules" id="rule-list"></ol>
+<details><summary>The small helpers the rules use</summary><p>These have no rule of their own. They are here so that nothing is hidden.</p><pre class="verb dam-code" id="helpers" tabindex="0"></pre></details>
+</div></section>
+<section class="sec" id="cases"><div class="wrap"><h2>Known answers</h2>
+<p class="intro">Each case is a small stream, a move, and the stream we say must come after. This page ran them all when it opened.</p>
+<div class="self" id="case-sum"><p>The cases need JavaScript.</p></div>
+<details id="case-box"><summary>See every case</summary><ol class="dam-cases" id="case-list"></ol></details>
+<h3 class="dam-gap">Every way to place three pieces</h3>
+<p style="max-width:38em">Now a tiny stream, 4 cells wide and 7 rows high. A bent twig comes, then a slant twig, then a long log. The page tries every move from every position. It counts the different dams that can result.</p>
+<div class="self" id="count"><p>The count needs JavaScript.</p></div>
+</div></section>
+<section class="sec" id="edge"><div class="wrap"><h2>What writing it down exactly forced up</h2>
+<p class="intro">Two rows can fill at once. The sentence “each packed row earns one lump of mud” sounds complete. But it does not say which row goes first, and that matters.</p>
+<div class="dam-three" id="edge-pics"></div>
+<p style="max-width:38em">We chose the lowest row first. Row 2 is packed and its mud fills the gap in row 1. Then row 4 is packed, and its mud goes into row 3. If row 4 went first, its mud would take the gap in row 1. Row 2 would then have no gap under it, and its lump would be lost. One gap more can lose the game.</p>
+<h3 class="dam-gap">Three smaller ones</h3>
+<ul style="max-width:38em"><li>A turn against the bank. We refuse it. The piece is never nudged sideways to fit (rule 7).</li><li>A move on the very tick a piece settles. One thing at a time: if the tick came first, the move is for the next piece (rule 15).</li><li>A new piece that cannot enter. The game ends there, and that piece is not placed (rule 14).</li></ul>
+<p>Each of these has its own case above.</p>
+</div></section>
+<section class="sec" id="stands"><div class="wrap"><h2>Where this stands</h2><p class="intro">26 December 2026. This is a game of the falling-shapes kind, and the game is our own. Its 15 rules are written by hand. A second person has not read them yet. It is not yet a Specforge spec.</p></div></section>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Now try the fight</h2>
+<p>Two Fighters is our bigger example. Change the fight, and see which rule decides.</p>
+<div class="btns"><a class="btn" href="demo.html">Try the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="where"><h2 id="where">Where to go next</h2><p><a class="tap" href="index.html">Home</a> <a class="tap" href="demo.html">Try the demo</a> <a class="tap" href="how-specforge-works.html">How it works</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="dam-rules.js"></script>
+<script src="dam.js"></script>
+</body>
+</html>
