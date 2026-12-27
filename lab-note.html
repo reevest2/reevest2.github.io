@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab note: Specforge</title>
+<meta name="description" content="What the Specforge project learned on one day.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="d20" viewBox="0 0 100 100"><polygon points="50,3 92,26 92,74 50,97 8,74 8,26" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".6"/></symbol>
+<symbol id="d8" viewBox="0 0 100 100"><polygon points="50,3 93,62 50,97 7,62" fill="#0a1526" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 3 78 70H22ZM7 62 22 70 50 97 78 70 93 62" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></symbol>
+<symbol id="hex" viewBox="0 0 100 100"><polygon points="50,4 91,27 91,73 50,96 9,73 9,27" stroke-linejoin="round"/></symbol>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="ash" viewBox="0 0 120 150" overflow="visible"><path d="M82 96 121 24" stroke="#eaf1fb" stroke-width="7" stroke-linecap="round"/><path d="M77 79 101 92" stroke="#eaf1fb" stroke-width="6" stroke-linecap="round"/><path d="M43 62H73L90 146H26Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="58" cy="33" r="21" fill="currentColor"/><path d="M52 30H80" stroke="#0a1526" stroke-width="7"/><path d="M66 78 88 92" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html" aria-current="page">Lab notes</a></nav></header>
+<main id="main">
+<article id="note"><section class="night top"><div class="wrap"><p class="for" id="note-date">Lab notes</p><h1 id="note-title" style="font-size:clamp(2.4rem,9vw,4.2rem)">Loading the note</h1></div></section>
+<noscript><section class="sec"><div class="wrap"><p>This page needs JavaScript. The first note can be read as <a href="lab-notes/2026-12-26.txt">plain text, 26 December 2026</a>.</p></div></section></noscript>
+<div id="note-body" hidden>
+<div class="wrap"><div id="n-check" hidden></div></div>
+<section class="sec"><div class="wrap"><h2>The number of the day</h2><div class="num-day"><p class="big" id="n-num"></p><p id="n-means"></p></div><div id="n-dots" hidden></div></div></section>
+<section class="sec"><div class="wrap"><h2>What we learned today</h2><ol class="learn" id="n-learn"></ol></div></section>
+<section class="sec"><div class="wrap two"><div class="fact" id="n-odd"><h3>Something that surprised us</h3></div><div class="fact" id="n-broke"><h3>What broke, and what we did about it</h3></div></div>
+<div class="wrap"><p class="small">Everything in this note was tried on the project’s own examples only. It says what was true on that day.</p><p id="n-days"></p></div></section></div></article>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>More days</h2>
+<p>Or see what the notes are about.</p>
+<div class="btns"><a class="btn" href="lab-notes.html">Next: all lab notes</a><a class="btn line" href="demo.html">Play the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="more"><h2 id="more">Where to go next</h2><p><a class="tap" href="index.html">Home</a> <a class="tap" href="demo.html">Try the demo</a> <a class="tap" href="how-specforge-works.html">How it works</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="dots.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

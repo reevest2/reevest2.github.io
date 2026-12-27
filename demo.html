@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Fighters: the demo</title>
-<meta name="description" content="A small fight with fixed dice. Pick a move, and see which rule decided and why.">
+<meta name="description" content="A small fight with fixed dice. Pick a move, change the dice, the numbers or a rule, and see which rule decided and why.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-sums="landed">
@@ -19,7 +20,7 @@
 <symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
 <main id="main">
 
 <section class="night" style="padding:28px 0 56px"><div class="wrap">
@@ -32,18 +33,55 @@
 <div class="panel"><noscript><p>This part needs JavaScript. The same cases are worked through, in words, on the <a href="two-fighters-documents.html#rulebook">Documents page</a>.</p></noscript></div>
 <p class="sprite" data-live aria-live="polite" style="overflow:hidden"></p></div>
 <div class="tally" id="tally"><ul class="pips" aria-hidden="true"><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li><li><svg viewBox="0 0 100 100"><use href="#d20"/></svg></li></ul><span data-said aria-live="polite">0 of 6 known cases played</span></div>
-<p class="small" style="margin:18px 0 0;max-width:44em">This page replays six cases from a checked answer key. The rule player itself is not running here. It gets all six right in our tests.</p>
+<p class="small" style="margin:18px 0 0;max-width:44em">This page replays six cases from a checked answer key. Specforge’s own rule player is not running here. It gets all six right in our tests.</p>
+<p style="margin:18px 0 0"><a class="btn slim line" href="#change">Or change the fight yourself</a></p>
 </div></section>
-<section class="sec"><div class="wrap"><h2>Now see how the rules are written</h2><p class="intro">The rules in SpecL, beside plain sentences.</p>
+<section class="sec night" id="change"><div class="wrap">
+<h2>Change the fight</h2>
+<p class="intro">Move a slider, press a word, or switch a rule off. The rules that were used light up. The one that decided it says so.</p>
+<noscript><p>This part needs JavaScript.</p></noscript>
+<div class="bench" id="bench" hidden>
+<div class="stage arena"><div class="floor" aria-hidden="true"></div><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M77.0 50.0 99.0 50.0M74.3 61.7 89.6 69.1M66.8 71.1 80.6 88.3M56.0 76.3 59.8 92.9M44.0 76.3 39.1 97.8M33.2 71.1 22.6 84.4M25.7 61.7 5.9 71.3M23.0 50.0 6.0 50.0M25.7 38.3 5.9 28.7M33.2 28.9 22.6 15.6M44.0 23.7 39.1 2.2M56.0 23.7 59.8 7.1M66.8 28.9 80.6 11.7M74.3 38.3 89.6 30.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="slash" viewBox="0 0 150 110" aria-hidden="true"><path d="M8 10Q104 14 142 102Q88 40 8 10Z" fill="currentColor"/></svg><div class="stamp" aria-hidden="true" hidden></div>
+<div class="ring"><div class="who a"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#ash"/></svg></div><div class="tagname">Ash</div><div class="hpbar">Armor Class 15</div><div class="hpbar">Hit Points 20 of 20</div><div class="life" aria-hidden="true"><i></i></div></div>
+<div class="dice" aria-hidden="true"></div>
+<div class="who b2"><div class="fig"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#brute"/><g class="bind"><ellipse cx="64" cy="84" rx="54" ry="11"/><ellipse cx="64" cy="112" rx="58" ry="12"/></g><g class="dash"><path d="M-14 66H2M-20 92H0M-14 118H2"/></g></svg></div><div class="tagname">Brute</div><div class="hpbar" data-ac>Armor Class 13</div><div class="hpbar" data-hp>Hit Points 11 of 11</div><div class="life" aria-hidden="true"><i></i></div></div></div></div>
+<div class="panel answer"></div>
+<fieldset class="set"><legend>The dice</legend><div class="grid2" data-dice></div><div class="btns" style="margin:14px 0 0"><button type="button" class="btn slim" data-roll>Roll them</button><button type="button" class="btn slim line" data-reset>Put it all back</button></div></fieldset>
+<fieldset class="set"><legend>What is going on</legend><div data-chips></div></fieldset>
+<fieldset class="set wide"><legend>The fighters’ numbers</legend><div class="grid2" data-numbers></div></fieldset>
+<fieldset class="set wide"><legend>The rules used this time</legend><p class="status">Switch one off to see the fight without it.</p><ul class="rules"></ul><details><summary>The other rules in this part</summary><ul class="rules" data-rest></ul></details></fieldset>
+<p class="now-line wide" aria-hidden="true"></p>
+<p class="sprite" data-live aria-live="polite" style="overflow:hidden"></p>
+</div>
+<p class="small" style="margin:18px 0 0;max-width:46em">Unlike the six cases above, this part works the answer out as you go. It uses a small copy of the rules, written by hand for this page. It is not Specforge’s own rule player. <span id="bench-check"></span></p>
+</div></section>
+<section class="sec night" id="break" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Try to break it</h2>
+<p class="intro">Rules can be exact and still leave something out. Give both fighters the same Initiative, the number that says who goes first.</p>
+<noscript><p>This part needs JavaScript.</p></noscript>
+<div class="break" id="gap" hidden><div>
+<div class="set" role="group" aria-label="Initiative"><label class="slide"><span>Ash’s Initiative</span><output>17</output><input type="range" id="gap-ash" min="1" max="20" value="17"></label><label class="slide"><span>Brute’s Initiative</span><output>12</output><input type="range" id="gap-brute" min="1" max="20" value="12"></label></div>
+<p style="margin:16px 0 10px">Or try one of these:</p>
+<div class="chips"><button type="button" class="chip" data-try="tie">Make it a tie</button><button type="button" class="chip" data-try="miss">Miss, and roll damage anyway</button><button type="button" class="chip" data-try="dead">Let a dead fighter attack</button></div></div>
+<div data-card class="quiet-card" aria-live="polite"></div></div>
+<p class="small" style="margin:18px 0 0;max-width:46em">These three gaps are real. We found them on 24 December 2026, while writing and trying these thirty rules, and left them out on purpose. The cards were drawn by hand for this page. <a href="questions.html">See question cards a tool wrote itself.</a></p>
+</div></section>
+<section class="sec"><div class="wrap"><h2>Now see how the rules are written</h2><p class="intro">All thirty, in plain sentences, with the exact lines a program reads beside them.</p>
 <div class="btns"><a class="btn" href="two-fighters-documents.html">Read the rules</a></div><p>An experiment: <a href="run-in-both.html">70 rules of a bigger version, written in two programming languages, side by side</a>.</p></div></section>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>That is the idea</h2>
+<p>A rule, a check, and a question when something is missing. See it drawn in six pictures.</p>
+<div class="btns"><a class="btn" href="how-specforge-works.html">Next: how it works</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><span aria-current="page">Try the demo</span></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
 </main>
 <footer class="foot"><div class="wrap cols">
 <section aria-labelledby="not-yet"><h2 id="not-yet">What this is not yet</h2><ul>
 <li>There is nothing to download yet.</li>
 <li>No product’s spec has been fully moved into rules a program can read.</li>
 <li>No real person uses an app built this way.</li>
-<li>The rule player is not running in this page. The page replays known cases.</li></ul>
-<p>Early work by one person. This site is written by hand for now, with an AI’s help. 24 December 2026.</p>
+<li>Specforge’s own rule player is not running in this page. The six cases are replayed. “Change the fight” uses a small copy of the rules.</li></ul>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
 <p>Other products are also called Specforge; this is not one of them.</p></section>
 <section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
 <p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
@@ -52,5 +90,8 @@
 <p><a class="tap" href="try-it.html">An earlier, larger example: DogTrainer</a></p></section>
 </div></footer>
 <script src="fight.js"></script>
+<script src="rules.js"></script>
+<script src="bench.js"></script>
+<script src="page.js"></script>
 </body>
 </html>

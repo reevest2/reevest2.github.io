@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="how.css">
+<link rel="stylesheet" href="more.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-sums="landed">
@@ -20,25 +21,40 @@
 <symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html" aria-current="page">How it works</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html" aria-current="page">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
 <main id="main">
 
 <section class="night top how-top"><div class="wrap"><h1 style="font-size:clamp(2.6rem,11vw,4.5rem)">How it works</h1>
 <p class="intro">Today the English spec is the true version. Exact rules beside it are there to test it.</p>
 <ol class="steps turn">
-<li class="ease" style="--d:0"><span class="num" aria-hidden="true">1</span><span class="state">Works today, by hand</span><h3>Write it twice</h3><p>First the spec, in English. Then its rules beside it in SpecL, a small notation a program can read.</p></li>
+<li class="ease" style="--d:0"><span class="num" aria-hidden="true">1</span><span class="state">Works today, by hand</span><h3>Write it twice</h3><p>First the spec, in English. Then its rules beside it, in a form a program can read.</p></li>
 <li class="ease" style="--d:1"><span class="num" aria-hidden="true">2</span><span class="state">Works today, partly by hand</span><h3>Play the examples</h3><p>A program plays the rules against the spec’s own worked examples. Where they differ, a person decides.</p></li>
 <li class="ease" style="--d:2"><span class="num" aria-hidden="true">3</span><span class="state">Works today</span><h3>Build from the English</h3><p>An AI builds the app from the English spec, not from the rules. Checks decide if it passes.</p></li>
 </ol>
 <p class="small" style="margin:26px 0 0">Each step has been done. We have not yet shown all three as one chain on one product.</p>
 </div></section>
 
+<section class="sec" id="idea"><div class="wrap">
+<h2>The idea, in six pictures</h2>
+<p class="intro">What gets written is what gets built, and what gets checked. When two write-ups differ, a person is asked.</p>
+<div class="show"><ul class="track" aria-label="Pictures"></ul><ol class="scenes">
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="A sheet of paper with one rule: If Brute dodges, the lower die counts. But not if Brute is Restrained."><rect x="40" y="24" width="280" height="182" rx="8" fill="#eaf1fb" stroke="none" stroke-width="3"/><path class="ln" style="--k:0" d="M60 52H190" fill="none" stroke="#a9bbd4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="p" style="--k:1"><text x="60" y="92" class="big dk">If Brute dodges,</text><text x="60" y="118" class="big dk">the lower die counts.</text></g><g class="p" style="--k:2"><text x="60" y="158" class="big dk">But not if Brute</text><text x="60" y="184" class="big dk">is Restrained.</text></g></svg></figure><div><p class="step-n">Picture 1 of 6</p><h3>A sentence is written down</h3><p>Somebody writes what must be true, in plain words. Here it is a rule of Two Fighters: Dodge makes you hard to hit, unless you cannot move.</p></div></li>
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="A chart. Did Brute dodge? If yes: is Brute Restrained? If no, the lower die counts. If yes, the Dodge is lost."><g class="p" style="--k:0"><rect x="20" y="20" width="150" height="46" rx="8" fill="#24395a" stroke="#5fd0d6" stroke-width="3"/><text x="95" y="49" class="" text-anchor="middle">Did Brute dodge?</text></g><path class="ln" style="--k:1" d="M95 68V104" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="106" y="92" class="gd p" style="--k:1">yes</text><g class="p" style="--k:1"><rect x="20" y="106" width="150" height="46" rx="8" fill="#24395a" stroke="#5fd0d6" stroke-width="3"/><text x="95" y="135" class="" text-anchor="middle">Restrained?</text></g><path class="ln" style="--k:2" d="M172 129H214" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="120" class="gd p" style="--k:2">no</text><g class="p" style="--k:2"><rect x="216" y="106" width="132" height="46" rx="8" fill="#ffb52e" stroke="none" stroke-width="3"/><text x="282" y="135" class="dk" text-anchor="middle">Lower die</text></g><path class="ln" style="--k:3" d="M95 154V180H214" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="106" y="174" class="gd p" style="--k:3">yes</text><g class="p" style="--k:3"><rect x="216" y="164" width="132" height="46" rx="8" fill="#6fe0b4" stroke="none" stroke-width="3"/><text x="282" y="193" class="dk" text-anchor="middle">Dodge is lost</text></g></svg></figure><div><p class="step-n">Picture 2 of 6</p><h3>It becomes a rule a program can read</h3><p>Now nothing is left to feel. Each part is a yes or a no, and each answer leads somewhere.</p></div></li>
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="Brute dodged and is Restrained. The dice show 2 and 20. The known answer is Critical Hit. The program says Critical Hit. They match."><g class="p" style="--k:0"><text x="180" y="30" class="" text-anchor="middle">Brute dodged, and is Restrained</text><g transform="translate(112 44) scale(.56)" color="#7f97b8"><use href="#d20" width="100" height="100"/></g><text x="140" y="80" class="big" text-anchor="middle">2</text><g transform="translate(192 44) scale(.56)" color="#ffb52e"><use href="#d20" width="100" height="100"/></g><text x="220" y="80" class="big" text-anchor="middle">20</text></g><g class="p" style="--k:1"><rect x="14" y="122" width="158" height="62" rx="8" fill="#24395a" stroke="#7f97b8" stroke-width="3"/><text x="93" y="146" class="" text-anchor="middle">We know:</text><text x="93" y="170" class="big" text-anchor="middle">Critical Hit</text></g><g class="p" style="--k:2"><rect x="188" y="122" width="158" height="62" rx="8" fill="#24395a" stroke="#7f97b8" stroke-width="3"/><text x="267" y="146" class="" text-anchor="middle">Program says:</text><text x="267" y="170" class="big" text-anchor="middle">Critical Hit</text></g><g class="p" style="--k:3"><circle cx="180" cy="200" r="20" fill="#6fe0b4"/><path d="M170 200 178 208 191 192" fill="none" stroke="#10243e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></figure><div><p class="step-n">Picture 3 of 6</p><h3>A check proves it</h3><p>We set up a fight where we already know the answer, and let the program play it. Its answer must match.</p></div></li>
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="Writer A wrote the whole rule and gets Critical Hit. Writer B left out the words about Restrained and gets a miss. The two answers are not equal."><g class="p" style="--k:0"><rect x="14" y="14" width="158" height="104" rx="8" fill="#eaf1fb" stroke="none" stroke-width="3"/><text x="28" y="40" class="dk">Writer A</text><text x="28" y="66" class="dk">Dodge: lower die.</text><text x="28" y="90" class="dk">Restrained: lost.</text></g><g class="p" style="--k:1"><rect x="188" y="14" width="158" height="104" rx="8" fill="#eaf1fb" stroke="none" stroke-width="3"/><text x="202" y="40" class="dk">Writer B</text><text x="202" y="66" class="dk">Dodge: lower die.</text><rect x="200" y="76" width="126" height="20" rx="4" fill="none" stroke="#b63c12" stroke-width="2" stroke-dasharray="5 4"/></g><path class="ln" style="--k:2" d="M93 122V150" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="ln" style="--k:2" d="M267 122V150" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="p" style="--k:2"><rect x="14" y="154" width="140" height="48" rx="8" fill="#6fe0b4" stroke="none" stroke-width="3"/><text x="84" y="184" class="dk" text-anchor="middle">Critical Hit</text></g><g class="p" style="--k:3"><rect x="206" y="154" width="140" height="48" rx="8" fill="#ff8a5c" stroke="none" stroke-width="3"/><text x="276" y="184" class="dk" text-anchor="middle">It misses</text></g><g class="p" style="--k:4"><circle cx="180" cy="178" r="19" fill="#0a1526" stroke="#ffb52e" stroke-width="4"/><path d="M171 173H189M171 183H189M186 165 174 191" stroke="#ffb52e" stroke-width="3" stroke-linecap="round"/></g></svg></figure><div><p class="step-n">Picture 4 of 6</p><h3>Two writers, two readings</h3><p>Let two writers put the same sentence into rules, apart from each other. Say one of them leaves out the part about being Restrained. Same dice, two answers.</p></div></li>
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="A question card asks: is the Dodge lost when Brute is Restrained? Yes is picked. An arrow leads back to the written sentence."><g class="p" style="--k:0"><rect x="70" y="16" width="220" height="128" rx="8" fill="#ffb52e" stroke="none" stroke-width="3"/><text x="180" y="48" class="big dk" text-anchor="middle">Is the Dodge lost</text><text x="180" y="72" class="big dk" text-anchor="middle">when Restrained?</text></g><g class="p" style="--k:1"><rect x="92" y="92" width="80" height="38" rx="8" fill="#10243e" stroke="none" stroke-width="3"/><text x="132" y="117" class="big" text-anchor="middle">Yes</text><rect x="188" y="92" width="80" height="38" rx="8" fill="#ffb52e" stroke="#10243e" stroke-width="3"/><text x="228" y="117" class="big dk" text-anchor="middle">No</text></g><path class="ln" style="--k:2" d="M132 146V178H206" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="ln" style="--k:2" d="M194 168 208 178 194 188" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="p" style="--k:3"><rect x="214" y="154" width="132" height="56" rx="8" fill="#eaf1fb" stroke="none" stroke-width="3"/><text x="280" y="178" class="dk" text-anchor="middle">The sentence</text><text x="280" y="198" class="dk" text-anchor="middle">is clear now</text></g></svg></figure><div><p class="step-n">Picture 5 of 6</p><h3>The difference becomes a question</h3><p>Nobody should guess which writer is right. The difference goes to a person as a question. The answer goes back into the sentence.</p></div></li>
+<li><figure><svg viewBox="0 0 360 224" role="img" aria-label="The written sentence in the middle leads to the app on one side and to the checks on the other. The checks test the app."><g class="p" style="--k:0"><rect x="110" y="14" width="140" height="50" rx="8" fill="#eaf1fb" stroke="none" stroke-width="3"/><text x="180" y="45" class="dk" text-anchor="middle">What is written</text></g><path class="ln" style="--k:1" d="M140 68 88 118" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="ln" style="--k:1" d="M220 68 272 118" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="96" class="gd p" style="--k:1">built</text><text x="260" y="96" class="gd p" style="--k:1">checked</text><g class="p" style="--k:2"><rect x="20" y="122" width="130" height="60" rx="8" fill="#5fd0d6" stroke="none" stroke-width="3"/><text x="85" y="158" class="big dk" text-anchor="middle">The app</text></g><g class="p" style="--k:2"><rect x="210" y="122" width="130" height="60" rx="8" fill="#6fe0b4" stroke="none" stroke-width="3"/><text x="275" y="158" class="big dk" text-anchor="middle">The checks</text></g><path class="ln" style="--k:3" d="M206 152H158" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="ln" style="--k:3" d="M168 142 156 152 168 162" fill="none" stroke="#ffb52e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="212" class=" p" style="--k:3" text-anchor="middle">The checks test the app.</text></svg></figure><div><p class="step-n">Picture 6 of 6</p><h3>Then it is built, and checked the same way</h3><p>What is written is what gets built, and what gets checked. This last part is the aim. Today our AI builders still work from the English spec, not from the rules.</p></div></li>
+</ol><div class="steer"><button type="button" class="btn slim line" data-back>Back</button><button type="button" class="btn slim" data-next>Next picture</button><span class="small">The left and right arrow keys work too.</span></div></div>
+<p class="small" style="margin-top:16px">The rule and the case are from Two Fighters. We made up the two writers’ disagreement for this drawing. <a href="questions.html">Here are real ones.</a></p>
+</div></section>
+
+
 <section class="sec" id="one-rule"><div class="wrap">
 <h2 class="ease">One rule, three ways</h2>
 <p class="intro ease">Two Fighters is our small example, on a tabletop game’s open rules. No app has been built from it.</p>
 <div class="ways"><div>
 <div class="way"><h3>In plain words</h3><p class="say">Attacks against a fighter who took the Dodge action have Disadvantage. But if that fighter is Restrained, the benefits are lost.</p></div>
-<div class="way"><h3>In SpecL</h3><p>The same rule, for a program. It also holds the other reasons for Disadvantage.</p>
+<div class="way"><h3>For a program</h3><p>The same rule in SpecL, our small notation. It also holds the other reasons for Disadvantage.</p><p class="small">Since 25 December 2026 we are moving to a <strong>kit</strong>: rules written with a small library in an ordinary programming language. SpecL is kept for testing.</p>
 <details class="specl"><summary>Show the SpecL</summary><div class="code"><span class="l1">derive BR-fight.disadvantage~1 for attack as a:</span><span>a.attacker.poisoned = yes or a.attacker.prone = yes or a.attacker.restrained = yes</span><span>or (a.target.prone = yes and a.near = no)</span><span>or (a.target.dodging = yes and a.target.unconscious = no and a.target.restrained = no)</span></div><p class="small">From our trial. The words above and these lines both leave out whether the fighter can see the attacker.</p></details></div>
 </div>
 <div class="way"><h3>As a case, played</h3>
@@ -72,25 +88,29 @@
 
 <section class="sec" id="where-it-stands"><div class="wrap">
 <h2 class="ease">Where the project stands</h2>
-<p class="intro">24 December 2026. Early work by one person.</p>
+<p class="intro">26 December 2026. Early work by one person. Everything so far was tried on the project’s own examples only.</p>
 <ul class="stands">
 <li>You can’t bring your own spec yet. There is nothing to download.</li>
 <li>No product’s spec has been fully moved into rules.</li>
 <li>AIs built DogTrainer from its English spec, three times on each of two technologies. All six passed the checks of that day, 4 December. Three more runs were set aside, for a fault in our test setup.</li>
-<li>The checks have been made stricter since. The builds we tested again did not pass the stricter ones. None has been judged by today’s version.</li>
+<li>The checks have been made stricter since. The first builds we tested again did not pass the stricter ones.</li>
+<li>On 25 and 26 December, at least four new builds, on one technology, passed every check of the day. The builder was not sealed off from the checks, so that still has to be repeated.</li>
+<li>Being built: two kits for writing rules, a tool that compares two write-ups, and a bigger Two Fighters.</li>
+<li>Not shown yet: that it helps on a product that is not our own example, or that writing rules with a kit is quicker for a person.</li>
 <li>No real person uses an app built this way.</li></ul>
 <p><a href="others-do-this.html">Other places do this too: who else writes rules a computer can run</a></p>
 </div></section>
 
 <section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
-<h2>Now try a rule yourself</h2>
-<p>Six known cases. Fixed dice. Check our answers.</p>
-<div class="btns"><a class="btn" href="demo.html">Play the demo</a></div>
+<h2>See what the lab learned today</h2>
+<p>One short page a day: what we learned, what surprised us, and what broke.</p>
+<div class="btns"><a class="btn" href="lab-notes.html">Next: lab notes</a><a class="btn line" href="demo.html">Play the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><span aria-current="page">How it works</span></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap cols">
 <section aria-labelledby="made"><h2 id="made">How this site is made</h2>
-<p>Early work by one person. This site is written by hand for now, with an AI’s help. 24 December 2026.</p>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
 <p>Other products are also called Specforge; this is not one of them.</p></section>
 <section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
 <p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
@@ -100,5 +120,6 @@
 </div></footer>
 <script src="page.js"></script>
 <script src="how.js"></script>
+<script src="show.js"></script>
 </body>
 </html>
