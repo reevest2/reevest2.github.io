@@ -76,7 +76,7 @@ build(); restart();
 var box = $('check'), c = B.count(3), p = B.replay(3), want = { all: 504, finished: 312, stuck: 192 };
 var same = ['all', 'finished', 'stuck'].every(function (k) { return c[k] === want[k] && p[k] === want[k]; }) &&
   [].every.call(document.querySelectorAll('#nine li'), function (li, i) { return li.getAttribute('data-n') === c.starts[i].finished + '/' + c.starts[i].stuck; });
-box.className = 'check ' + (same ? 'ok' : 'bad'); box.innerHTML = '';
+box.className = 'self ' + (same ? 'ok' : 'bad'); box.innerHTML = '';
 box.appendChild(el('h3', '', same ? 'It matches' : 'It does not match'));
 box.appendChild(el('p', '', 'Just now, this page tried every outing on a 3 by 3 bed. It got ' + p.all + ': ' + p.finished + ' finished and ' + p.stuck + ' stuck.' + (same ? ' Those are the same numbers as above.' : ' The numbers above are 504, 312 and 192. So this page has a fault. Do not trust its game until it is mended.')));
 box.appendChild(el('p', 'small', 'This page uses a small copy of the rules, written by hand for this page. It is not Specforge’s own rule player.'));
