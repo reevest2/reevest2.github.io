@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bee Before Dusk, a small puzzle: Specforge</title>
+<meta name="description" content="A small puzzle you can play here. A bee visits every flower, and each flower closes behind it. After each move the rule that decided lights up.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
+<link rel="stylesheet" href="bee.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<g id="bloom"><g fill="#ffd3e4" stroke="#c9517f" stroke-width="2"><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(0 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(60 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(120 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(180 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(240 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#ffb52e"/></g><g id="bud"><path d="M50 88V58" stroke="#5d8a6b" stroke-width="5" stroke-linecap="round"/><path d="M50 76Q34 74 30 62Q46 62 50 76Z" fill="#5d8a6b"/><path d="M50 26Q64 44 57 60H43Q36 44 50 26Z" fill="#6b5163" stroke="#a58a9b" stroke-width="2.5"/><path d="M50 30V58" stroke="#a58a9b" stroke-width="2"/></g><g id="bee"><ellipse cx="42" cy="34" rx="11" ry="17" transform="rotate(-24 42 34)" fill="#eaf6ff" stroke="#5b7894" stroke-width="2"/><ellipse cx="60" cy="34" rx="11" ry="17" transform="rotate(24 60 34)" fill="#eaf6ff" stroke="#5b7894" stroke-width="2"/><ellipse cx="50" cy="55" rx="26" ry="17" fill="#ffc531" stroke="#1d1503" stroke-width="3"/><path d="M42 39V71M54 39V71" stroke="#1d1503" stroke-width="7"/><circle cx="68" cy="51" r="3" fill="#1d1503"/></g>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<section class="night top" style="padding-bottom:56px"><div class="wrap"><p class="for">Games on a grid</p><h1>Bee Before Dusk</h1>
+<p class="intro">A bee wants to visit every flower before dark. Each flower closes behind it. The bee may hop over one closed flower. Can you reach them all?</p>
+<div class="bee-play"><div>
+<div class="sizes" role="group" aria-label="Size of the bed"><span>Bed:</span><button class="chip" type="button" data-size="3" aria-pressed="true">3 by 3</button><button class="chip" type="button" data-size="4" aria-pressed="false">4 by 4</button><button class="chip" type="button" data-size="5" aria-pressed="false">5 by 5</button></div>
+<div class="say" id="say" role="status"></div>
+<noscript><p class="problems">The game needs JavaScript. The count and the story below do not.</p></noscript>
+<div class="bed" id="bed" role="group"></div>
+<ul class="legend"><li><svg class="g" viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/></svg>In reach</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloom"/></svg>Open</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bud"/></svg>Closed</li></ul>
+<div class="btns"><button class="btn" type="button" id="bee-again">Start again</button></div>
+<p class="small">With a keyboard: arrow keys to look around, Enter to go.</p>
+</div><div><h2 style="font-size:1.9rem">The rule that decided</h2><p class="small">After each move, the rules that decided it light up.</p><ul class="rules" id="rules"></ul></div></div>
+</div></section>
+<section class="sec" id="count"><div class="wrap"><h2>Every way to play a 3 by 3 bed has been tried</h2>
+<p class="intro">We call one play, from the first flower to the end, an outing. There are exactly 504 different ones.</p>
+<div class="tally"><div class="split" role="img" aria-label="312 of the 504 outings end finished, and 192 end stuck"><i class="f" style="flex:312"></i><i class="s" style="flex:192"></i></div>
+<p class="keys"><span class="key-f"><b>312</b> finished</span><span class="key-s"><b>192</b> stuck</span></p></div>
+<h3>By the flower you start on</h3><p>The middle flower opens the most ways: 96. A corner opens the fewest: 42.</p>
+<ul class="nine" id="nine"><li data-n="22/20"><b>a1</b><div class="split" aria-hidden="true"><i class="f" style="flex:22"></i><i class="s" style="flex:20"></i></div><span>22 finished</span><span>20 stuck</span></li><li data-n="40/20"><b>b1</b><div class="split" aria-hidden="true"><i class="f" style="flex:40"></i><i class="s" style="flex:20"></i></div><span>40 finished</span><span>20 stuck</span></li><li data-n="22/20"><b>c1</b><div class="split" aria-hidden="true"><i class="f" style="flex:22"></i><i class="s" style="flex:20"></i></div><span>22 finished</span><span>20 stuck</span></li><li data-n="40/20"><b>a2</b><div class="split" aria-hidden="true"><i class="f" style="flex:40"></i><i class="s" style="flex:20"></i></div><span>40 finished</span><span>20 stuck</span></li><li data-n="64/32"><b>b2</b><div class="split" aria-hidden="true"><i class="f" style="flex:64"></i><i class="s" style="flex:32"></i></div><span>64 finished</span><span>32 stuck</span></li><li data-n="40/20"><b>c2</b><div class="split" aria-hidden="true"><i class="f" style="flex:40"></i><i class="s" style="flex:20"></i></div><span>40 finished</span><span>20 stuck</span></li><li data-n="22/20"><b>a3</b><div class="split" aria-hidden="true"><i class="f" style="flex:22"></i><i class="s" style="flex:20"></i></div><span>22 finished</span><span>20 stuck</span></li><li data-n="40/20"><b>b3</b><div class="split" aria-hidden="true"><i class="f" style="flex:40"></i><i class="s" style="flex:20"></i></div><span>40 finished</span><span>20 stuck</span></li><li data-n="22/20"><b>c3</b><div class="split" aria-hidden="true"><i class="f" style="flex:22"></i><i class="s" style="flex:20"></i></div><span>22 finished</span><span>20 stuck</span></li></ul>
+<p style="margin-top:22px;max-width:38em">Two separate programs counted this. The second was written from the rules alone, without seeing the first. They got the same numbers. They also agree on the 4 by 4 and 5 by 5 beds.</p>
+<h3>This page checks itself</h3><div class="check" id="check"><p>The check needs JavaScript.</p></div></div></section>
+<section class="sec" id="edge"><div class="wrap"><h2>What writing it down exactly forced up</h2>
+<div class="story"><div><svg class="edge" viewBox="0 0 320 170" role="img" aria-label="One row of four flowers: a1 with the bee, b1 open, c1 open, d1 closed. A dashed line leaves the bed on the left of a1, comes back on the right over d1, and lands on c1."><rect x="54" y="66" width="48" height="48" rx="8" fill="#1b3f29"/><svg x="56" y="68" width="44" height="44" viewBox="0 0 100 100"><use href="#bloom"/></svg><text x="78" y="132" text-anchor="middle">a1</text><rect x="110" y="66" width="48" height="48" rx="8" fill="#1b3f29"/><svg x="112" y="68" width="44" height="44" viewBox="0 0 100 100"><use href="#bloom"/></svg><text x="134" y="132" text-anchor="middle">b1</text><rect x="166" y="66" width="48" height="48" rx="8" fill="#1b3f29"/><svg x="168" y="68" width="44" height="44" viewBox="0 0 100 100"><use href="#bloom"/></svg><text x="190" y="132" text-anchor="middle">c1</text><rect x="222" y="66" width="48" height="48" rx="8" fill="#1b3f29"/><svg x="224" y="68" width="44" height="44" viewBox="0 0 100 100"><use href="#bud"/></svg><text x="246" y="132" text-anchor="middle">d1</text><svg x="56" y="62" width="44" height="44" viewBox="0 0 100 100"><use href="#bee"/></svg><path d="M52 88H14M308 88H272Q250 46 206 62" fill="none" stroke="#ffb52e" stroke-width="3.5" stroke-dasharray="7 6"/><path d="M214 51 203 63 219 68" fill="none" stroke="#ffb52e" stroke-width="3.5"/><text x="160" y="28" text-anchor="middle">Off one edge, back on at the other?</text><text x="160" y="158" text-anchor="middle">The rule now says no.</text></svg>
+<p>Our first rules said the bee may hop two places away. They did not say that the hop must stay on the bed. The writer of the second program noticed. A reader could think the bee may fly off one edge and come back at the other.</p>
+<p>So the rule now says it: a hop never goes past the edge. We added a worked example for it, too.</p></div>
+<div><h3>On a 3 by 3 bed, nobody would notice</h3><p>Both readings give 504 outings.</p>
+<h3>On a 4 by 4 bed, it is a different game</h3>
+<div class="lines"><div class="row"><span><b>82,152</b> outings, staying on the bed</span><div class="bar-l" style="width:22.3%" aria-hidden="true"></div></div>
+<div class="row"><span><b>367,712</b> outings, if a hop may go past the edge</span><div class="bar-l odd" aria-hidden="true"></div></div></div>
+<p>A small test would have passed both. That is why we write the rule down, and then count.</p></div></div></div></section>
+<section class="sec" id="stands"><div class="wrap"><h2>Where this stands</h2><p class="intro">26 December 2026. The puzzle has 11 written rules and 21 worked examples. They still wait for a person’s review. Specforge’s own rule player cannot play this game yet. The game is our own.</p>
+<p>More grid games are planned, one at a time.</p></div></section>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Now try the fight</h2>
+<p>Two Fighters is our bigger example. Change the fight, and see which rule decides.</p>
+<div class="btns"><a class="btn" href="demo.html">Try the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="more"><h2 id="more">Where to go next</h2><p><a class="tap" href="index.html">Home</a> <a class="tap" href="demo.html">Try the demo</a> <a class="tap" href="how-specforge-works.html">How it works</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="bee-rules.js"></script>
+<script src="bee.js"></script>
+</body>
+</html>

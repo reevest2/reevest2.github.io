@@ -10,7 +10,7 @@ Number means: One of our example specs left 38 things unsaid. We sorted all of t
 - A test can be wrong too. A builder found two tests that disagreed with the newest spec. It reported them and did not bend its work to fit, and the tests were corrected.
 
 ## Something that surprised us
-We thought that comparing two write-ups of the same spec would bring up the questions a person must answer. In one fair try it did not. Eight open choices went unseen, because both writers had quietly picked the same answer. The lists of choices that each writer kept did show them.
+We thought that comparing two write-ups of the same spec would bring up the questions a person must answer. In one fair try it did not. Eight open choices went unseen, because both writers had quietly picked the same answer. The lists of choices that each writer kept did show them. We also made a small puzzle, Bee Before Dusk: two programs, written apart, each counted every way to play its smallest bed, and both got 504.
 
 ## What broke, and what we did about it
 A check that keeps our plans in step failed, because we had made a decision and not updated the page that states our direction. That was our own slip, and it cost about an hour of testing. The page is updated and the check passes. Also, a safety check found nine faults in six new commands. The rules for them are now stricter, and the commands do not go in until all nine are closed.
