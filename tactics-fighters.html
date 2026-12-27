@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactics Fighters, a small board game: Specforge</title>
+<meta name="description" content="Two fighters on a board of six by six squares. Move, attack, dodge. After every move the rules that decided it light up, and you can read each one as it is written.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
+<link rel="stylesheet" href="bee.css">
+<link rel="stylesheet" href="tactics.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="ash" viewBox="0 0 120 150" overflow="visible"><path d="M82 96 121 24" stroke="#eaf1fb" stroke-width="7" stroke-linecap="round"/><path d="M77 79 101 92" stroke="#eaf1fb" stroke-width="6" stroke-linecap="round"/><path d="M43 62H73L90 146H26Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="58" cy="33" r="21" fill="currentColor"/><path d="M52 30H80" stroke="#0a1526" stroke-width="7"/><path d="M66 78 88 92" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></symbol>
+<symbol id="brute" viewBox="0 0 120 150" overflow="visible"><path d="M24 94 4 34" stroke="#eaf1fb" stroke-width="8" stroke-linecap="round"/><path d="M8 48 1 26" stroke="#eaf1fb" stroke-width="19" stroke-linecap="round"/><path d="M27 58H101L112 146H16Z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><rect x="44" y="14" width="42" height="36" rx="7" fill="currentColor"/><path d="M44 30H66" stroke="#0a1526" stroke-width="8"/><path d="M36 74 26 94" stroke="currentColor" stroke-width="16" stroke-linecap="round"/></symbol>
+<symbol id="boulder" viewBox="0 0 100 100"><path d="M10 82 18 46 40 20 68 18 88 44 93 82 70 91H28Z" fill="#8494a8" stroke="#4d5c70" stroke-width="4" stroke-linejoin="round"/><path d="M40 20 50 48 88 44M50 48 40 88M18 46 50 48" fill="none" stroke="#4d5c70" stroke-width="3" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<section class="night top" style="padding-bottom:56px"><div class="wrap"><p class="for">Games on a grid</p><h1>Tactics Fighters</h1>
+<p class="intro">Ash and Brute from Two Fighters, now on a board. Move, attack, dodge, and use the boulders. You play both sides, or pass the phone.</p>
+<noscript><p class="problems">The game, the rules beside their code and the checks need JavaScript. The fighting rules can be read on the <a href="two-fighters-documents.html#rulebook">Documents page</a>.</p></noscript>
+<div class="bee-play" id="play" hidden><div>
+<div class="sides" id="sides"></div>
+<div class="say" id="say" role="status"></div>
+<div class="bed field" id="board" role="group" aria-label="The board, six by six squares"></div>
+<div class="btns acts" id="acts"><button class="btn slim" type="button" data-do="attack">Attack</button><button class="btn slim line" type="button" data-do="dodge">Dodge</button><button class="btn slim line" type="button" data-do="dash">Dash</button><button class="btn slim line" type="button" data-do="end">End turn</button><button class="btn slim line" type="button" id="fight-again">Start again</button></div>
+<ul class="legend"><li><i class="k go"></i>Go here. The number is the cost</li><li><i class="k risk"></i>Going draws an attack</li><li><i class="k hit"></i>In reach</li><li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#boulder"/></svg>Boulder</li></ul>
+<p class="small">With a keyboard: arrow keys to look around, Enter to move or attack.</p>
+</div><div>
+<h2 style="font-size:1.9rem">The rules that decided</h2><p class="small">In the order they were used.</p>
+<ol class="rules" id="used"></ol><p class="other" id="otherwise" hidden></p>
+<fieldset class="set" id="dice"><legend>The dice</legend>
+<div class="chips" role="group" aria-label="Where the dice come from"><button type="button" class="chip" data-mode="seed" aria-pressed="true">Roll from a seed</button><button type="button" class="chip" data-mode="set" aria-pressed="false">Set them myself</button></div>
+<div id="seeded"><label class="seed">Seed <input type="number" id="seed" min="0" max="9999" value="9" inputmode="numeric"></label><button type="button" class="btn slim line" id="new-seed">New seed</button><p class="status">The same seed gives the same dice, in the same order.</p></div>
+<div id="fixed" class="grid2" hidden></div>
+<p class="status" id="last-dice"></p></fieldset>
+</div></div>
+</div></section>
+
+<section class="sec" id="rules"><div class="wrap"><h2>The rules, written exactly</h2>
+<p class="intro">Each rule is written twice: once for people, once for a program. The game above runs from the very lines you see here.</p>
+<p class="note">Written by hand in plain JavaScript for this page. Specforge’s own kits cannot write this game yet.</p>
+<p>The numbers: Ash has Armor Class 15, 20 Hit Points, an attack bonus of 5 and a damage bonus of 3, as in Two Fighters. Brute has Armor Class 13 and 11 Hit Points, as there. Brute’s attack bonus of 6 and damage bonus of 6 are our choice. So is Speed: 15 feet each, which is three squares.</p>
+<div class="btns" style="margin-top:18px"><button type="button" class="btn slim line" id="all-code" aria-pressed="false">Show every rule as written</button></div>
+<div id="rulebook"><p>This part needs JavaScript.</p></div></div></section>
+
+<section class="sec" id="check"><div class="wrap"><h2>This page checks itself</h2>
+<p class="intro">Just now, when it opened, the page played every known case and went over the whole board twice.</p>
+<div id="checks"><p>The checks need JavaScript.</p></div></div></section>
+
+<section class="sec" id="forced"><div class="wrap"><h2>What writing it down exactly forced up</h2>
+<p class="intro">Six times the first sentences were not enough for a program. Each time we had to look closer, or decide.</p>
+<div class="forced">
+<div class="fact"><div data-mini='{"x":1,"y":1,"w":3,"h":3,"boulders":["c3"],"ash":"b3","path":["b3","b4","c4"],"cross":["b3","c4"]}' data-alt="Ash on b3, a boulder on c3. The straight step to c4 is crossed out. The way goes by b4."></div><h3>May you cut a boulder’s corner?</h3><p>No. The document says a diagonal step cannot cross the corner of something that fills its space. But does a boulder fill its square? We said yes. That part is our choice. Rule 33.</p></div>
+<div class="fact"><div data-mini='{"x":1,"y":1,"w":3,"h":3,"boulders":["c3"],"ash":"b3","brute":"c2","line":["b3","c2"]}' data-alt="Ash on b3, Brute on c2, a boulder on c3. The line between them touches the boulder’s square at one corner."></div><h3>May you attack round a corner?</h3><p>Yes, but the target has Half Cover. The line only touches the boulder’s square at a corner. If touching did not count, no boulder could ever give cover here: between two neighbours there is no room for one. Our choice. Rule 40.</p></div>
+<div class="fact"><div data-mini='{"x":3,"y":3,"w":3,"h":3,"boulders":["d4"],"ash":"e5","brute":"f5","path":["e5","e6"]}' data-alt="Ash next to Brute, moving to another square that is also next to Brute."></div><h3>Is moving beside an enemy dangerous?</h3><p>Not while you stay in reach. The document speaks only of leaving it. And rule 3 says you attack on your own turn. An Opportunity Attack is the exception. Rule 37, from the document.</p></div>
+<div class="fact"><div data-mini='{"x":0,"y":0,"w":4,"h":3,"boulders":[],"ash":"a3","brute":"b1","path":["a3","b3","c3","d3"],"faint":["a3","b2","c2","d3"]}' data-alt="Two ways from a3 to d3, three squares each. One passes next to Brute, the other does not."></div><h3>Which way do you walk?</h3><p>You tap a square, not a path. Two ways can be as short, and one may draw an attack. A program has to pick. Ours picks the safe one. Our choice. Rule 35. To go another way, move one square at a time.</p></div>
+<div class="fact"><div data-mini='{"x":1,"y":2,"w":3,"h":3,"boulders":["c3","d4"],"ash":"d3","brute":"c4","line":["d3","c4"]}' data-alt="Ash on d3 and Brute on c4, with boulders on c3 and d4. The line passes between the two boulders."></div><h3>Can you strike between two boulders?</h3><p>Nobody can walk through that gap. An attack can go through it, with Half Cover. It adds 2, not 4: the document says cover does not add up. That a boulder never fully blocks is our choice. Rules 39 and 40.</p></div>
+<div class="fact"><div data-mini='{"x":1,"y":2,"w":3,"h":3,"boulders":["c3","d4"],"ash":"b4","brute":"c4","down":true}' data-alt="Brute lies on c4 at 0 Hit Points. Ash stands on b4."></div><h3>Is a fallen fighter’s square free?</h3><p>With two fighters it hardly matters, but a program still asks. We said: they stay on their square, and the fight is over. So nobody can walk there. Our choice. Rule 42.</p></div>
+</div></div></section>
+
+<section class="sec" id="stands"><div class="wrap"><h2>Where this stands</h2>
+<p class="intro">26 December 2026. This is our own small board on top of Two Fighters. The 12 board rules were written by hand tonight: 7 are from the open rules document and 5 are our choices. Brute’s attack numbers, both Speeds and where the boulders lie are ours too. No second person has read the rules yet. They are not yet a Specforge spec. A bigger Two Fighters, with movement and Reactions, is being written as a spec. This page does not use it yet.</p></div></section>
+
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Now see it without a board</h2>
+<p>Two Fighters has the same fighting rules, and more ways to change the fight.</p>
+<div class="btns"><a class="btn" href="demo.html">Try the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="credit"><h2 id="credit">Where the fight’s rules come from</h2>
+<p class="credit">This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.</p>
+<p>What we changed: the rules are shortened and in our own words, and many are left out, among them Disengage, ranged attacks and spells. Ash, Brute, the board and the boulders are ours.</p>
+<p><a class="tap" href="https://creativecommons.org/licenses/by/4.0/legalcode">Read the licence</a> <a class="tap" href="how-specforge-works.html#where-it-stands">See where the project stands</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="rules.js"></script>
+<script src="tactics-rules.js"></script>
+<script src="tactics.js"></script>
+</body>
+</html>
