@@ -146,7 +146,7 @@ function Fight(root) {
     }
     var W = window.Written, T = window.TwoFighters, forms = el('div');
     if (W && T) {
-      var got = T.play(T.merge(T.START, c.set, {})), same = c.hp === undefined ? got.stamp === c.stamp : got.hp === c.hp;
+      var got = T.turn(T.merge(T.FIGHT, c.set, {})), same = c.hp === undefined ? got.stamp === c.stamp : got.hp === c.hp;
       var one = W.js(c.laws.map(T.code).join('\n\n')), lines = el('div');
       if (c.laws.length > 1) one.firstChild.textContent = 'Show the rules as written';
       one.appendChild(el('p', 'status', (same ? 'This is the JavaScript that this site runs. It ran just now on this case, and gave the same answer. ' : 'This is the JavaScript that this site runs. It ran just now on this case and gave another answer, so one of the two is wrong. ') + 'We wrote it by hand for the site.'));

@@ -7,7 +7,7 @@ function button(cls, text, fn) { var b = el('button', cls, text); b.type = 'butt
 function die(id, v) { var d = el('div', 'die'); d.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#' + id + '"/></svg>'; d.appendChild(el('b', '', String(v))); d.appendChild(el('i')); return d; }
 
 if (bench && T) {
-  var s = T.merge(T.START, {}, {}), off = {}, at = -1;            // at: -1 shows the whole answer, 0 and up is one step
+  var s = T.merge(T.FIGHT, {}, {}), off = {}, at = -1;            // at: -1 shows the whole answer, 0 and up is one step
   var stage = bench.querySelector('.stage'), dice = stage.querySelector('.dice'), brute = stage.querySelector('.b2'), stamp = stage.querySelector('.stamp');
   var hp = stage.querySelector('[data-hp]'), life = stage.querySelector('.b2 .life i'), ac = stage.querySelector('[data-ac]');
   var answer = bench.querySelector('.answer'), list = bench.querySelector('.rules'), rest = bench.querySelector('[data-rest]'), line = bench.querySelector('.now-line'), live = bench.querySelector('[data-live]');
@@ -27,12 +27,12 @@ if (bench && T) {
     g[1].forEach(function (c) { var b = button('chip', c[1], function () { if (c[0] === 'notMine') s.attackersTurn = !s.attackersTurn; else s[c[0]] = !s[c[0]]; if (c[0] === 'bruteUnconscious' && s.bruteUnconscious) s.bruteProne = true; if (c[0] === 'ashUnconscious' && s.ashUnconscious) s.ashProne = true; at = -1; draw(); }); b.setAttribute('aria-label', g[0] + ' ' + c[1]); chips[c[0]] = b; row.appendChild(b); });
   });
   bench.querySelector('[data-roll]').addEventListener('click', function () { s.firstDie = r(20); s.secondDie = r(20); s.damageDie = r(8); s.secondDamageDie = r(8); at = -1; draw(); });
-  bench.querySelector('[data-reset]').addEventListener('click', function () { s = T.merge(T.START, {}, {}); off = {}; at = -1; draw(); });
+  bench.querySelector('[data-reset]').addEventListener('click', function () { s = T.merge(T.FIGHT, {}, {}); off = {}; at = -1; draw(); });
   function r(n) { return 1 + Math.floor(Math.random() * n); }
 
   function words(p, was) { return p.stamp + (p.kind === 'crit' || p.kind === 'land' ? ', and Brute has ' + p.hp + ' of ' + was + ' Hit Points left' : ''); }
   function draw(said) {
-    var p = T.play(s, off), key = T.without(s, off), keys = key.map(function (k) { return k.rule; }), k;
+    var p = T.turn(s, off), key = T.without(s, off), keys = key.map(function (k) { return k.rule; }), k;
     for (k in inputs) { inputs[k][0].value = s[k]; inputs[k][1].textContent = s[k]; }
     for (k in chips) chips[k].setAttribute('aria-pressed', String(k === 'notMine' ? !s.attackersTurn : s[k]));
     if (at >= p.steps.length) at = p.steps.length - 1;

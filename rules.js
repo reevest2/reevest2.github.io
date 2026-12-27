@@ -203,6 +203,12 @@ function check() {
   Object.keys(seen).forEach(function (n) { all++; if (seen[n]) right++; });
   return { right: right, all: all };
 }
-var api = { RULES: RULES, code: code, FIXED: FIXED, START: START, play: play, without: without, check: check, merge: merge };
+// Tactics Fighters reads this file too, by shorter names. These two only translate the names; the rules above do all the work.
+var SHORT = { myTurn: 'attackersTurn', ashOut: 'ashUnconscious', poisoned: 'ashPoisoned', ashProne: 'ashProne', ashHeld: 'ashRestrained', dodge: 'bruteDodging', held: 'bruteRestrained', prone: 'bruteProne', far: 'farAway', out: 'bruteUnconscious',
+  d1: 'firstDie', d2: 'secondDie', m1: 'damageDie', m2: 'secondDamageDie', bonus: 'attackBonus', armour: 'armorClass', dbonus: 'damageBonus', hp: 'hitPoints', resist: 'bruteResistant', weak: 'bruteVulnerable' };
+var shortStart = {}; Object.keys(SHORT).forEach(function (k) { shortStart[k] = START[SHORT[k]]; });
+function playShort(s, off) { var o = {}; Object.keys(SHORT).forEach(function (k) { o[SHORT[k]] = s[k]; }); return play(o, off); }
+
+var api = { RULES: RULES, code: code, FIXED: FIXED, FIGHT: START, turn: play, START: shortStart, play: playShort, without: without, check: check, merge: merge };
 if (typeof module !== 'undefined') module.exports = api; else root.TwoFighters = api;
 }(this));
