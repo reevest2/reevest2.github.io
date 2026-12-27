@@ -144,3 +144,13 @@
 }
 @keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes deal{from{opacity:0;transform:translateY(40px) rotate(3deg)}}
+
+/* games on a grid */
+.games{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.games a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;height:100%;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.games a:hover strong{text-decoration:underline}
+.games svg{width:104px;height:auto;padding:8px 6px;border-radius:8px;background:#14301f}
+.games .a{fill:#ffb52e}.games .g{fill:#8fd6a4}.games .l{fill:none;stroke:#eaf1fb;stroke-width:3;stroke-dasharray:6 5}.games .w{fill:none;stroke:#8fd6a4;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.games strong{display:block;font:700 1.35rem/1.15 var(--head)}.games a>span>span{display:block;line-height:1.4;margin-top:4px}
+@media(min-width:800px){.games{grid-template-columns:1fr 1fr}}
+.next-game{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:26px}.next-game a{display:inline-flex;align-items:center;min-height:44px;color:var(--snow);font-weight:700}
