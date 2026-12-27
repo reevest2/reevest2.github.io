@@ -34,6 +34,7 @@ Promise.all(GAMES.map(function (g) {
   var nav = el('nav', 'next-game wrap'); nav.setAttribute('aria-label', 'More games');
   if (next) nav.appendChild(link('', 'Next game: ' + next.name, next.page + '.html'));
   nav.appendChild(link('', 'All games', 'index.html#grid-games'));
+  nav.appendChild(el('span', '', 'The rules of this game are in JavaScript. Python is still to come.'));
   var foot = document.querySelector('.foot'); if (foot) foot.insertBefore(nav, foot.firstChild);
 });
 }());

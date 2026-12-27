@@ -85,9 +85,7 @@ if (bench && T) {
       if (isKey) t.appendChild(el('span', 'mark', 'This one decided it')); li.appendChild(t);
       if (T.FIXED.indexOf(n) >= 0) li.appendChild(el('span', 'stay', 'always on'));
       else { var b = button('flip', off[n] ? 'Off' : 'On', function () { if (off[n]) delete off[n]; else off[n] = true; at = -1; draw(); }); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(!off[n])); b.setAttribute('aria-label', 'Rule ' + n); b.setAttribute('data-rule', n); li.appendChild(b); }
-      if (window.Written) [['js', window.Written.js(T.code(n))], ['specl', window.Written.speclFor(n)]].forEach(function (w) {
-        var id = w[0] + n; w[1].open = !!opened[id]; w[1].addEventListener('toggle', function () { opened[id] = w[1].open; }); (w[0] === 'js' ? li : li.lastChild).appendChild(w[1]);
-      });
+      if (window.Written) { var w = window.Written.both([String(n)]); w.addEventListener('toggle', function () { opened[n] = this.open; }); w.open = !!opened[n]; li.appendChild(w); }
       (p.used.indexOf(n) >= 0 || off[n] ? list : rest).appendChild(li);
     });
     rest.parentNode.open = open;

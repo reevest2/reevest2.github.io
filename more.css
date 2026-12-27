@@ -154,3 +154,12 @@
 .games strong{display:block;font:700 1.35rem/1.15 var(--head)}.games a>span>span{display:block;line-height:1.4;margin-top:4px}
 @media(min-width:800px){.games{grid-template-columns:1fr 1fr}}
 .next-game{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:26px}.next-game a{display:inline-flex;align-items:center;min-height:44px;color:var(--snow);font-weight:700}
+
+/* a rule in both languages: side by side where there is room, else one above the other */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 14px;margin-top:4px}.pair>*{min-width:0}
+.lang{font-weight:700;margin:6px 0 4px;font-size:16px}.rrule .lang{margin:6px 0 4px}
+.js-code{background:#050c17;color:#dbe7f8;border:1px solid var(--rule);border-radius:6px;padding:14px;margin:0 0 10px;font:15px/1.5 var(--mono);letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere}
+.as-written>summary::before,.as-specl>summary::before{content:"+";font-family:var(--mono);width:1.3em;flex:none}.as-written[open]>summary::before,.as-specl[open]>summary::before{content:"\2212"}
+.rules li>.as-written{grid-column:1/-1}.rules .as-written summary{font-size:15px;color:var(--mist)}.rules .js-code{text-decoration:none}
+.as-specl{margin-top:30px}.as-specl summary{font-size:16px;color:var(--soft)}.as-specl h3{font-size:1.1rem;margin:18px 0 8px}.as-specl .code{font-size:15px}
+@media(min-width:900px){.rrule:has([data-code]){grid-template-columns:1fr;gap:4px}}
