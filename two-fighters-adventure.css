@@ -1,0 +1,58 @@
+/* The Two Fighters adventure, 27 December 2026. Colours and type come from home.css, the two columns and the message box from bee.css. */
+#play{scroll-margin-top:62px}
+#scene-head{outline:0;font-size:1.9rem}
+#panel .panel-head{font-size:1.9rem}#panel h3{margin-top:22px}
+.way{list-style:none;display:flex;gap:6px;padding:0;margin:20px 0 0}
+.way li{flex:1;border-top:6px solid var(--rule);padding-top:6px;color:var(--mist);font-size:16px}
+.way .done{border-color:var(--sea)}.way .now{border-color:var(--gold);color:var(--gold);font-weight:700}
+#say{min-height:0}#say .see{display:inline-flex;align-items:center;min-height:44px}#panel{scroll-margin-top:62px}
+@media(min-width:900px){#say .see{display:none}}
+.shopping #say{position:sticky;top:62px;z-index:3;box-shadow:0 8px 18px #0a1526}
+.set{margin-bottom:14px;min-width:0}.set p:last-child{margin-bottom:0}
+.held-now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.held-now>div{background:var(--night2);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;line-height:1.35;min-width:0}
+.held-now b{display:block;font:700 1.2rem/1.2 var(--head);color:var(--gold)}
+.held-now span{display:block;color:var(--mist);font-size:16px}
+.held-now .over b,.held-now .over .slow{color:var(--ember)}
+.load{position:relative;height:12px;border-radius:6px;background:#2c4263;margin:8px 0;overflow:hidden}
+.load i{position:absolute;inset:0;background:var(--sea);transform-origin:0 50%}.over .load i{background:var(--ember)}
+.load u{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-2px;background:var(--snow)}
+.many{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.adv-in{width:6em;min-height:48px;padding:0 10px;font:inherit;border-radius:6px;border:1px solid #7f97b8;background:var(--night);color:var(--snow)}
+.stock h3{margin:16px 0 8px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.shelf button{text-align:left;min-height:64px;padding:8px 10px;border:1px solid #57708f;border-radius:8px;background:var(--night2);color:var(--snow);cursor:pointer;line-height:1.3}
+.shelf button:hover{border-color:var(--gold)}
+.shelf b{display:block}.shelf span{display:block;color:var(--mist);font-size:15px}
+.things{list-style:none;margin:0;padding:0}
+.things li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.things li:first-child{border-top:0}.things span{flex:1 1 8em}
+.things .chip{border-radius:8px}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:4px 0 14px}
+.five label{display:grid;gap:4px;font-size:16px}.five .adv-in{width:100%}
+select.adv-in{width:auto}
+#scene .fact,#scene details{color:var(--snow)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.side{border:2px solid var(--rule);border-radius:10px;background:var(--night2);padding:10px 12px;min-width:0;line-height:1.35;font-size:16px;color:var(--mist)}
+.side.now{border-color:var(--gold)}
+.side b{display:block;font:700 1.35rem/1.15 var(--head)}
+.side.ash b,.side.ash svg,.side.ash .life{color:var(--ember)}.side.brute b,.side.brute svg,.side.brute .life{color:var(--sea)}
+.side svg{display:block;height:112px;width:auto;margin:0 auto 6px;overflow:visible}
+.side .fallen{transform:rotate(80deg) scale(.8)}
+.side .turn{color:var(--gold);font-weight:700}.side .state-of{color:var(--snow)}
+.thrown{display:flex;flex-wrap:wrap;gap:12px 22px;min-height:112px;padding:12px 16px 34px;margin:0 0 14px;background:var(--night2);border:1px solid var(--rule);border-radius:10px;align-items:center;justify-content:center}
+.thrown p{margin:0 0 -22px;color:var(--mist)}
+.acts .btn{flex:1 1 auto}
+.story{margin:0 0 14px;padding-left:1.5em;max-height:11em;overflow:auto;color:var(--mist);font-size:16px}
+.story li{margin-bottom:4px}
+.decided{background:#4a3608;border:2px solid var(--gold);border-radius:8px;padding:14px;color:var(--snow)}
+.decided p{margin:0 0 8px}.decided .big-words{font-size:1.15rem;font-weight:700;line-height:1.35}
+.rid{font:14px/1.4 var(--mono);color:var(--gold);overflow-wrap:anywhere;display:block}
+.rrule .rid{color:var(--soft);font-size:15px;font-weight:700}
+#used li{display:block}#used .words{display:block;font-size:15px;opacity:.9}
+#quiet{margin-top:12px;overflow-wrap:anywhere}
+.rrule .origin{margin-top:6px;font-size:16px;color:var(--soft)}.rrule .ours{color:var(--wait);font-weight:700}
+#rulebook h3{margin-top:34px}#rulebook .rrule{grid-template-columns:1fr;gap:4px}
+@media(max-width:479px){.shelf{grid-template-columns:1fr 1fr}.say b{font-size:1.25rem}.side svg{height:88px}.held-now{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.thrown .die{animation:thrown .35s var(--out)}.load i{transition:transform .4s var(--out)}}
+@keyframes thrown{from{transform:rotate(-120deg) scale(.5);opacity:0}}
