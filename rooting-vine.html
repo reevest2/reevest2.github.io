@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooting Vine, a small game: Specforge</title>
+<meta name="description" content="A game of the snake kind that you can play here. Every rule is written twice: as a plain sentence, and as the JavaScript the game runs from.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="more.css">
+<link rel="stylesheet" href="vine.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="wire" viewBox="0 0 100 100"><path d="M50 3 92 26V74L50 97 8 74V26ZM50 20 79 69H21ZM50 3V20M92 26 50 20 8 26M92 74 79 69 92 26M8 74 21 69 8 26M50 97 21 69M50 97 79 69" fill="none" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html" aria-current="page">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<section class="night top" style="padding-bottom:56px"><div class="wrap"><p class="for">Games on a grid</p><h1>Rooting Vine</h1>
+<p class="intro">Grow a vine across the bed, and steer it to water. Each drink makes it longer. What withers behind it stays in the way for a while. It is a game of the snake kind.</p>
+<noscript><p class="problems">The game, the rules and the checks need JavaScript. It is all in this site’s own files.</p></noscript>
+<div class="vine-play" id="play"><div>
+<div class="tell" id="tell"><b>Ready</b><p>Press Start, or grow one tick at a time.</p></div>
+<div class="plot" id="plot" role="img" tabindex="0" aria-label="The bed"></div>
+<div class="steer-vine">
+<div class="go"><button class="btn" type="button" id="run">Start</button><button class="btn line" type="button" id="step">Step one tick</button><button class="btn line" type="button" id="vine-again">Start again</button></div>
+<div class="pad" role="group" aria-label="Turn the vine"><button type="button" data-way="up" aria-label="Turn up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 20 17H4Z"/></svg></button><button type="button" data-way="left" aria-label="Turn left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 17 4V20Z"/></svg></button><button type="button" data-way="down" aria-label="Turn down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19 4 7H20Z"/></svg></button><button type="button" data-way="right" aria-label="Turn right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12 7 20V4Z"/></svg></button></div>
+</div>
+<div class="chips speed" role="group" aria-label="Speed"><span>Speed:</span><button class="chip" type="button" data-ms="650" aria-pressed="false">Slow</button><button class="chip" type="button" data-ms="400" aria-pressed="true">Steady</button><button class="chip" type="button" data-ms="230" aria-pressed="false">Quick</button></div>
+<ul class="keys" aria-label="What the bed shows"><li><i class="k-vine"></i>Vine</li><li><i class="k-dry">3</i>Dry stem, and its ticks left</li><li><i class="k-water"></i>Water</li></ul>
+<p class="small">Arrow keys turn the vine. On a phone, use the buttons, or start the game and swipe on the bed.</p>
+<div id="voice" class="unseen" role="status"></div>
+</div><div class="vine-why">
+<h2>The rule that decided</h2>
+<p class="small">After each tick or turn, the rules that applied light up.</p>
+<ol class="lamps" id="lamps"></ol>
+<div class="decider" id="decider"></div>
+<h2 class="chance-h">The only chance in it</h2>
+<p id="chance"></p>
+<div class="seed"><label for="seed">Seed of this game</label><input id="seed" type="text" inputmode="numeric" maxlength="6" autocomplete="off"><button class="btn slim" type="button" id="use-seed">Use this seed</button><button class="btn slim line" type="button" id="new-seed">Pick one for me</button></div>
+<p class="small" id="seed-said">The same seed and the same moves always give the same game.</p>
+<p id="replay-line" hidden><a class="tap" id="replay" href="rooting-vine.html">Replay this game</a> <span class="small">The link carries the seed and every turn.</span></p>
+</div></div>
+<details class="listen"><summary>Playing by ear</summary><p>Use “Step one tick” with the turn buttons. After each step or turn, a screen reader hears where the tip is, what is ahead, left and right of it, and where the water is. Nothing moves until you step. While the game runs by itself, only drinks and the ending are spoken.</p></details>
+</div></section>
+
+<section class="sec" id="rules"><div class="wrap"><h2>The rules, written twice</h2>
+<p class="intro">Each of the 15 rules is a plain sentence, and a small piece of JavaScript with the same number. The game above runs from exactly that code. The game has no other copy.</p>
+<p class="honest">Written by hand in plain JavaScript for this page. Specforge’s own kits cannot write this game yet.</p>
+<div class="btns"><button class="btn slim" type="button" id="all-code" aria-pressed="false">Show every rule as written</button></div>
+<ol class="twice" id="twice"></ol>
+<details><summary>Show the order of a tick, and the helpers</summary><p>One tick tries rules 5 to 14 in that order. It stops when a rule ends the game.</p><pre class="verb" id="helpers" tabindex="0"></pre></details>
+<p><a class="tap" href="vine-rules.js">Open the whole rules file</a></p>
+<h3>Our own rule: what withers stays in the way</h3><p class="line">See rules 5 and 11. The oldest part of the vine does not just vanish. It stands as dry stem, and blocks the way. It turns to bare soil at the start of the third tick after that. So you cannot follow close behind your own tail. You must leave a gap, and time it. That is what makes this game ours.</p>
+</div></section>
+
+<section class="sec" id="cases"><div class="wrap"><h2>Known answers</h2>
+<p class="intro">We wrote down what must happen in small cases. This page ran them all when it opened.</p>
+<div class="self" id="case-sum" role="status"><p>The cases need JavaScript.</p></div>
+<div id="case-bad"></div>
+<details id="case-box"><summary>See every case</summary><ul class="cases" id="case-list"></ul></details>
+<h2 class="gap">Every game on a tiny bed</h2>
+<p class="intro">The bed is 4 by 4, the seed is 7, and a game stops after 10 ticks. The page has just played every possible set of turns.</p>
+<div class="self" id="count"><p>The count needs JavaScript.</p></div>
+<details><summary>Show the two counting methods</summary><p>The first plays the rules, and calls itself for each way to turn. The second keeps a list of games, and uses none of the rule code.</p><pre class="verb" id="methods" tabindex="0"></pre></details>
+</div></section>
+
+<section class="sec" id="forced"><div class="wrap"><h2>What writing it down exactly forced up</h2>
+<p class="intro">The dry stem is done on the very tick the tip arrives. May the vine pass?</p>
+<p class="line">“Dry stem blocks for 3 ticks” sounds clear. It does not settle this. We chose yes: the soil clears first, and then the vine grows. Rule 5 now says that a tick begins with the dry stems.</p>
+<div class="pair" id="pair"></div>
+<div id="other-way"></div>
+<h3>Two more things it settled</h3>
+<ul class="line"><li><b>Turning twice in one tick.</b> The last allowed turn counts. Each turn is judged against the way the vine faced on its last tick. So “up, then quickly left” cannot fold a vine that faces right back on itself. See rules 2 and 3.</li>
+<li><b>New water under the vine.</b> It cannot happen. The draw counts bare cells only. If there are none, the game is won. See rules 12 and 14.</li></ul>
+</div></section>
+
+<section class="sec" id="stands"><div class="wrap"><h2>Where this stands</h2><p class="intro">26 December 2026. This is our own game. Its rules were written by hand, with an AI’s help. No second person has read them yet. It is not yet a Specforge spec.</p></div></section>
+<section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
+<h2>Now try the fight</h2>
+<p>Two Fighters is our bigger example. Change the fight, and see which rule decides.</p>
+<div class="btns"><a class="btn" href="demo.html">Try the demo</a></div>
+<ol class="path" aria-label="The way through this site"><li><a href="index.html">Home</a></li><li><a href="demo.html">Try the demo</a></li><li><a href="how-specforge-works.html">How it works</a></li><li><a href="lab-notes.html">Lab notes</a></li></ol>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 26 December 2026.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="vine-more"><h2 id="vine-more">Where to go next</h2><p><a class="tap" href="index.html">Home</a> <a class="tap" href="demo.html">Try the demo</a> <a class="tap" href="how-specforge-works.html">How it works</a></p></section>
+</div></footer>
+<script src="page.js"></script>
+<script src="vine-rules.js"></script>
+<script src="vine.js"></script>
+</body>
+</html>

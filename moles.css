@@ -1,0 +1,43 @@
+/* Drowsy Moles, 26 December 2026. Colours and type come from home.css; the shape of the page from bee.css. */
+.lawn{gap:6px;padding:12px}
+.lawn button{background:#2c5533;border-width:2px;border-radius:9px;color:var(--snow);overflow:hidden}
+.lawn button:hover{background:#376a40}
+.lawn button.open{background:#33261d;border-color:#4a382b;cursor:default}
+.lawn .num,.mini .num{position:absolute;inset:0;display:grid;place-items:center;font:700 1.9rem/1 var(--head);pointer-events:none}
+.lawn button.daisy{border:2px dashed #fff}
+.lawn button.snoring,.mini .snoring{background:#4a3608;border-color:var(--gold)}
+.lawn button.woken,.mini .woken{background:#5a2414;border-color:var(--ember)}
+.lawn button.mole{background:#3b3324}
+.lawn button.wrong{border-color:var(--ember)}
+.lawn button:focus-visible{outline-offset:1px;z-index:1}
+.lawn.eight{gap:3px;padding:8px;max-width:520px}.lawn.eight .num{font-size:1.6rem}.lawn.eight .tag{font-size:12px;left:3px;bottom:0}
+.lawn.marks{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.lawn .tag{text-shadow:0 0 3px #0a1526,0 0 3px #0a1526}
+@media(max-width:479px){.lawn.eight{margin-left:-18px;margin-right:-18px;padding:6px 4px;gap:1px;border-radius:0;border-left:0;border-right:0}.lawn.eight .tag{font-size:11px}.lawn.eight button{border-radius:6px}}
+.sw .sw-say{display:block;color:var(--mist);font-size:16px}.sw[aria-checked=true]{background:#24395a}
+.moles-tally{margin:0 0 14px;color:var(--mist)}.moles-tally b{color:var(--snow)}
+.after{background:var(--night2);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:0 0 14px}.after p{margin:0}.after a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.seed{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.seed input{width:8em;min-height:48px;padding:6px 12px;border-radius:6px;border:1px solid #7f97b8;background:var(--night2);color:var(--snow);font:inherit}
+.night .small{color:var(--mist)}
+#lit li{display:block;padding:0}#lit a{display:grid;grid-template-columns:1.7em 1fr;padding:10px 12px;min-height:44px;color:inherit;text-decoration:none;align-items:center}
+#lit a b{color:inherit}#lit a:hover span{text-decoration:underline}#lit .mark{grid-column:2}
+@media(min-width:900px){.bee-play>div:last-child{position:sticky;top:64px}#lit{gap:5px}#lit a{padding:5px 12px;min-height:38px}}
+.rrule h3{margin:0 0 6px}.rrule.lit-now{box-shadow:-8px 0 0 -2px var(--ring)}
+.js-code{margin:0;white-space:pre;overflow:auto;font:14px/1.5 var(--mono);background:#050c17;color:#dbe7f8;border:1px solid var(--rule);border-radius:6px;padding:14px}
+.turn .js-code{margin-bottom:12px}
+.mini-row{display:grid;gap:18px}.mini-row figure{margin:0}.mini-row figcaption{margin-top:8px}
+.mini{display:grid;gap:4px;padding:8px;border-radius:10px;background:#14301f;width:max-content;max-width:100%}
+.mini i{position:relative;display:block;width:50px;height:50px;border-radius:7px;background:#2c5533;border:2px solid transparent;color:var(--snow);font-style:normal}
+.mini .open{background:#33261d;border-color:#4a382b}.mini .daisy{border:2px dashed #fff}.mini svg{display:block;width:100%;height:100%}
+.mini .num{font-size:1.5rem}
+#snore-pic i{width:78px;height:78px}#snore-pic .num{font-size:2.2rem}
+.cases{list-style-position:inside;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.cases li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}.cases li.wrong{border:3px solid #d0021b}
+.cases .pair{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0}.cases .pair p{margin:0 0 4px;font-size:16px;color:var(--soft)}
+.cases .mini i{width:32px;height:32px;border-radius:5px;border-width:1px}.cases .mini .num{font-size:1.1rem}.cases p:last-child{margin:0}
+@media(min-width:800px){.cases{grid-template-columns:1fr 1fr}}
+.two-ways{width:100%;border-collapse:collapse;margin:0 0 14px}.two-ways th,.two-ways td{padding:8px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.two-ways th:first-child{text-align:left;font-weight:400}.two-ways td{font:700 1.3rem/1.2 var(--head)}.two-ways thead th{border:0;color:var(--soft);font-size:16px;font-weight:600}
+.self ul{padding-left:1.2em}
+@media(prefers-color-scheme:dark){.cases li.wrong{border-color:#ff6b6b}}
+@media(prefers-reduced-motion:no-preference){.lawn button.woken svg{animation:land .3s var(--out)}}

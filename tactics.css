@@ -1,0 +1,46 @@
+/* Tactics Fighters, 26 December 2026. Colours and type come from home.css, the board's shape from bee.css. */
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;scroll-margin-top:62px}
+.side{border:2px solid var(--rule);border-radius:10px;background:var(--night2);padding:8px 10px;min-width:0;line-height:1.3;font-size:15px;color:var(--mist)}
+.side.now{border-color:var(--gold)}
+.side b{display:block;font:700 1.25rem/1.15 var(--head)}.side .turn{color:var(--gold);font-weight:700}
+.side.ash b,.side.ash .life{color:var(--ember)}.side.brute b,.side.brute .life{color:var(--sea)}
+.side .life{margin:4px 0 6px}
+.field{grid-template-columns:repeat(6,1fr);gap:5px;padding:8px;max-width:560px;background:#152a45;border-color:var(--rule);position:relative}
+.field button{background:#1e3759;border-width:2px;border-radius:8px;color:var(--snow);min-width:0}
+.field button.near{background:#2a4a73;border-width:2px}
+.field button.risk{border-color:var(--ember);box-shadow:none;animation:none}
+.field button.target{border:3px solid var(--ember);background:#5b2c22}
+.field button.rock{background:#182c47;cursor:default}
+.field button.here{border:3px solid var(--snow)}
+.field .tag{color:#c3d3ea;font-size:12px}
+.field .cost{position:absolute;inset:0;display:grid;place-items:center;font:700 1.35rem/1 var(--head);color:var(--gold);pointer-events:none}
+.field .risk .cost{color:var(--ember)}
+.field .plus{position:absolute;right:2px;top:2px;background:var(--gold);color:#10243e;border-radius:5px;font:700 13px/1 var(--body);padding:3px 4px;pointer-events:none}
+.field svg.man{padding:4px 2px 2px;overflow:visible}.field svg.ash,.mini .ash{color:var(--ember)}.field svg.brute,.mini .brute{color:var(--sea)}
+.field .fallen{transform:rotate(80deg) scale(.85)}
+.field svg.aim{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+.aim line{stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9}.aim rect{fill:none;stroke:var(--gold);stroke-width:3}
+.acts{gap:8px}.acts .btn{flex:1 1 auto;padding:8px 14px}
+.legend .k{width:28px;height:28px;border-radius:7px;background:#2a4a73;border:2px dashed var(--gold);display:block;flex:none}
+.legend .risk{border-color:var(--ember)}.legend .hit{border:3px solid var(--ember);background:#5b2c22}
+#used{margin-bottom:14px}#used li{display:block}#used a{color:inherit;font-family:var(--head);font-weight:700}
+#used .words{display:block;font-size:15px;opacity:.85;margin-top:2px}
+#dice .chips{margin-bottom:14px}#seeded{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}#seeded .status{flex:1 0 100%;margin:0}
+.seed{display:flex;gap:10px;align-items:center}.seed input{width:6em;min-height:48px;padding:0 10px;font:inherit;border-radius:6px;border:1px solid #7f97b8;background:var(--night);color:var(--snow)}
+#last-dice{margin:12px 0 0}
+.rrule .origin{margin-top:8px;font-size:16px;color:var(--soft)}.rrule .origin.ours{color:var(--wait);font-weight:700}
+#rulebook .verb{max-height:none;margin:0 0 10px}
+#rulebook h3{margin-top:34px}
+.rrule .n{display:block}
+.cases{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.cases li{display:grid;grid-template-columns:108px 1fr;gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px;line-height:1.4}
+.cases li>*{min-width:0}.cases p{margin:0 0 4px}.cases .ok{color:var(--good);font-weight:700}.cases .bad{color:#d0021b;font-weight:700}
+@media(prefers-color-scheme:dark){.cases .bad{color:#ff6b6b}}
+.mini{display:block;width:100%;height:auto;background:#152a45;border-radius:8px}
+.mini text{paint-order:stroke;stroke:#152a45;stroke-width:3px;font:600 11px "Segoe UI",Roboto,system-ui,sans-serif;fill:#c3d3ea}
+.mini .way{fill:none;stroke:var(--gold);stroke-width:3.5}.mini .faint{fill:none;stroke:#8ea3c0;stroke-width:3;stroke-dasharray:4 6}
+.mini .no{stroke:#ff8a5c;stroke-width:4;stroke-linecap:round;fill:none}
+.forced{display:grid;gap:18px;margin-top:22px}.forced .mini{max-width:300px;margin:0 auto 16px}
+@media(min-width:700px){.forced{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr 1fr;gap:16px 28px}}
+@media(min-width:1000px){.forced{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:479px){.field .tag{font-size:11px;left:3px;bottom:0}.field{margin-bottom:12px}#say{min-height:140px}}
