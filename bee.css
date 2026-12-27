@@ -40,8 +40,6 @@
 .bee-edge text{font:600 15px "Segoe UI",Roboto,system-ui,sans-serif;fill:#eaf1fb}
 .bee-story{display:grid;gap:26px;margin-top:20px}.bee-story>*{min-width:0}
 @media(min-width:900px){.bee-story{grid-template-columns:1fr 1fr;gap:44px;align-items:start}}
-.game-link{display:grid;gap:18px;align-items:center;margin-top:20px}.game-link .fact{margin:0}.game-link svg{width:100%;max-width:300px;height:auto;border-radius:12px;display:block}
-@media(min-width:700px){.game-link{grid-template-columns:260px 1fr;gap:32px}}
 @media(prefers-reduced-motion:no-preference){.bed button.near{animation:near 1.8s ease-in-out infinite}.bed .here .bug{animation:land .3s var(--out)}.bed button.nope{animation:nope .3s}}
 @keyframes near{50%{box-shadow:0 0 4px rgba(255,181,46,.25)}}
 @keyframes land{from{transform:translateY(-22px)}}

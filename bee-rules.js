@@ -13,31 +13,62 @@ var RULES = [
   ['stuck', 'When other flowers are open but the bee can reach none, the outing is stuck.'],
   ['over', 'When an outing is finished or stuck, no more moves are allowed.']
 ];
-function name(cols, i) { return 'abcde'.charAt(i % cols) + (Math.floor(i / cols) + 1); }
-function begin(cols, rows, at) {
-  if (cols < 3 || cols > 5 || rows < 3 || rows > 5) return { no: 'size' };
-  if (!(at >= 0 && at < cols * rows)) return { no: 'bed' };
-  var open = []; for (var i = 0; i < cols * rows; i++) open.push(true);
-  return { cols: cols, rows: rows, open: open, bee: at, outcome: 'under-way' };
+function name(columns, i) { return 'abcde'.charAt(i % columns) + (Math.floor(i / columns) + 1); }
+
+// The rules themselves, one function each. The page shows these same functions as text, straight from the running code.
+// A bed knows its columns and rows, which flowers are open, and which flower the bee is on.
+function begin(columns, rows, first) {
+  var open = [];
+  for (var i = 0; i < columns * rows; i++) open.push(true);
+  return { columns: columns, rows: rows, open: open, bee: first, outcome: 'under-way' };
 }
-// How the bee could get from one flower to another now: 'step', 'hop' or ''.
-function way(s, to) {
-  var c = s.cols, x = s.bee % c, y = Math.floor(s.bee / c), u = to % c, v = Math.floor(to / c), dx = Math.abs(x - u), dy = Math.abs(y - v);
-  if (!s.open[to] || to === s.bee) return '';
-  if (dx + dy === 1) return 'step';
-  if ((dx === 2 && dy === 0) || (dx === 0 && dy === 2)) return s.open[(y + v) / 2 * c + (x + u) / 2] ? '' : 'hop';
-  return '';
+function beside(bed, from, to) {
+  return columnsApart(bed, from, to) + rowsApart(bed, from, to) === 1;
 }
-function reach(s) { var l = []; if (s.outcome === 'under-way') s.open.forEach(function (o, i) { if (way(s, i)) l.push(i); }); return l; }
-function judge(s) {
-  var left = s.open.filter(Boolean).length; s.outcome = 'under-way';
-  s.outcome = left === 1 ? 'finished' : reach(s).length ? 'under-way' : 'stuck'; return s;
+function step(bed, to) {
+  return bed.open[to] && beside(bed, bed.bee, to);
 }
-function move(s, to) {
-  if (s.outcome !== 'under-way') return { no: 'over' };
-  var how = way(s, to); if (!how) return { no: 'reach' };
-  var open = s.open.slice(); open[s.bee] = false;
-  return { how: how, next: judge({ cols: s.cols, rows: s.rows, open: open, bee: to }) };
+function hop(bed, to) {
+  var across = columnsApart(bed, bed.bee, to);
+  var down = rowsApart(bed, bed.bee, to);
+  var straight = (across === 2 && down === 0) || (across === 0 && down === 2);
+  var between = (bed.bee + to) / 2;
+  return straight && bed.open[to] && !bed.open[between];
+}
+function refused(bed, to) {
+  return !step(bed, to) && !hop(bed, to);
+}
+function closes(bed) {
+  var open = bed.open.slice();
+  open[bed.bee] = false;
+  return open;
+}
+function finished(bed) {
+  return bed.open.filter(Boolean).length === 1;
+}
+function stuck(bed) {
+  return !finished(bed) && reach(bed).length === 0;
+}
+function over(bed) {
+  return bed.outcome === 'finished' || bed.outcome === 'stuck';
+}
+var CODE = { begin: begin, beside: beside, step: step, hop: hop, reach: refused, closes: closes, finished: finished, stuck: stuck, over: over };
+function code(rule) { return Function.prototype.toString.call(CODE[rule]).replace(/\r/g, ''); }
+
+// Small helpers around the rules.
+function columnsApart(bed, a, b) { return Math.abs(a % bed.columns - b % bed.columns); }
+function rowsApart(bed, a, b) { return Math.abs(Math.floor(a / bed.columns) - Math.floor(b / bed.columns)); }
+function reach(bed) { var list = []; bed.open.forEach(function (o, i) { if (!refused(bed, i)) list.push(i); }); return list; }
+function start(columns, rows, first) {
+  if (columns < 3 || columns > 5 || rows < 3 || rows > 5) return { no: 'size' };
+  if (!(first >= 0 && first < columns * rows)) return { no: 'bed' };
+  return begin(columns, rows, first);
+}
+function judge(bed) { bed.outcome = finished(bed) ? 'finished' : stuck(bed) ? 'stuck' : 'under-way'; return bed; }
+function move(bed, to) {
+  if (over(bed)) return { no: 'over' };
+  if (refused(bed, to)) return { no: 'reach' };
+  return { how: step(bed, to) ? 'step' : 'hop', next: judge({ columns: bed.columns, rows: bed.rows, open: closes(bed), bee: to }) };
 }
 // Tries every outing on a square bed. round = true reads the hop rule the other way: past the edge and round to the far side.
 function count(n, round) {
@@ -60,9 +91,9 @@ function count(n, round) {
 function replay(n) {
   var r = { finished: 0, stuck: 0 };
   function go(s) { if (s.outcome !== 'under-way') { r[s.outcome]++; return; } reach(s).forEach(function (i) { go(move(s, i).next); }); }
-  for (var i = 0; i < n * n; i++) go(begin(n, n, i));
+  for (var i = 0; i < n * n; i++) go(start(n, n, i));
   r.all = r.finished + r.stuck; return r;
 }
-var api = { RULES: RULES, name: name, begin: begin, way: way, reach: reach, judge: judge, move: move, count: count, replay: replay };
+var api = { RULES: RULES, code: code, name: name, start: start, reach: reach, judge: judge, move: move, count: count, replay: replay };
 if (typeof module !== 'undefined') module.exports = api; else root.Bee = api;
 }(this));

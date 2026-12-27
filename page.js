@@ -30,6 +30,10 @@ if (again) {
   if (still.matches) again.hidden = true;
   again.addEventListener('click', function () { hero.classList.remove('play'); void hero.offsetWidth; hero.classList.add('play'); });
 }
+// Each game's own page gets its "next game" and "all games" links from one shared script.
+if (/\/(rooting-vine|drowsy-moles|driftwood-dam|tactics-fighters)(\.html)?$/.test(location.pathname) && !document.querySelector('script[src="games.js"]')) {
+  var links = document.createElement('script'); links.src = 'games.js'; document.body.appendChild(links);
+}
 // The big die turns as you scroll. Transform only, once per frame.
 var ghosts = document.querySelectorAll('.ghost'), due = false;
 function turn() { due = false; ghosts.forEach(function (g) { g.style.transform = 'rotate(' + (window.scrollY * 0.06).toFixed(2) + 'deg)'; }); }

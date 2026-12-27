@@ -8,10 +8,10 @@ function nm(i) { return B.name(size, i); }
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 var FLOWER = '<svg viewBox="0 0 100 100" aria-hidden="true"><use class="bloom" href="#bloom"/><use class="bud" href="#bud"/><g class="bug"><use href="#bee"/></g></svg>';
 
-B.RULES.forEach(function (r) { var li = el('li'); li.setAttribute('data-rule', r[0]); li.appendChild(el('span', '', r[1])); li.appendChild(el('span', 'mark')); list.appendChild(li); });
+B.RULES.forEach(function (r) { var li = el('li'); li.setAttribute('data-rule', r[0]); li.appendChild(el('span', '', r[1])); li.appendChild(el('span', 'mark')); li.appendChild(window.Written.js(B.code(r[0]))); list.appendChild(li); });
 // marks: {rule: 'why it is lit'}; key is the one that decided
 function light(marks, key) {
-  [].forEach.call(list.children, function (li) { var r = li.getAttribute('data-rule'), on = marks[r]; li.className = on ? 'lit' + (r === key ? ' key' : '') : ''; li.lastChild.textContent = on || ''; });
+  [].forEach.call(list.children, function (li) { var r = li.getAttribute('data-rule'), on = marks[r]; li.className = on ? 'lit' + (r === key ? ' key' : '') : ''; li.children[1].textContent = on || ''; });
 }
 function tell(kind, head, text) { say.className = 'say ' + kind; say.innerHTML = ''; say.appendChild(el('b', '', head)); say.appendChild(el('p', '', text)); }
 
@@ -31,7 +31,7 @@ function build() {
   }(i));
 }
 function draw() {
-  var near = s ? B.reach(s) : cells.map(function (c, i) { return i; });
+  var near = s ? (s.outcome === 'under-way' ? B.reach(s) : []) : cells.map(function (c, i) { return i; });
   cells.forEach(function (b, i) {
     var here = s && s.bee === i, shut = s && !s.open[i], can = near.indexOf(i) >= 0;
     b.className = here ? 'here' : shut ? 'shut' : can ? 'near' : '';
@@ -53,7 +53,7 @@ function refused(to) {
   return ['reach', t + ' is too far from ' + from + ' for a step or a hop.'];
 }
 function tap(to) {
-  if (!s) { s = B.begin(size, size, to); draw(); light({ begin: 'This rule allowed the start.' }, 'begin'); tell('', 'The bee is on ' + nm(to), 'Now tap a glowing flower. Try one that does not glow, too.'); return; }
+  if (!s) { s = B.start(size, size, to); draw(); light({ begin: 'This rule allowed the start.' }, 'begin'); tell('', 'The bee is on ' + nm(to), 'Now tap a glowing flower. Try one that does not glow, too.'); return; }
   var from = nm(s.bee), r = B.move(s, to), m = {};
   if (r.no) {
     var why = refused(to); m[why[0]] = 'This rule refused it.'; if (why[0] !== 'reach' && why[0] !== 'over') m.reach = 'So nothing changed.';

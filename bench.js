@@ -11,22 +11,22 @@ if (bench && T) {
   var stage = bench.querySelector('.stage'), dice = stage.querySelector('.dice'), brute = stage.querySelector('.b2'), stamp = stage.querySelector('.stamp');
   var hp = stage.querySelector('[data-hp]'), life = stage.querySelector('.b2 .life i'), ac = stage.querySelector('[data-ac]');
   var answer = bench.querySelector('.answer'), list = bench.querySelector('.rules'), rest = bench.querySelector('[data-rest]'), line = bench.querySelector('.now-line'), live = bench.querySelector('[data-live]');
-  var SLIDES = [['d1', 'First die', 1, 20], ['d2', 'Second die', 1, 20], ['m1', 'Damage die', 1, 8], ['m2', 'Second damage die, for a Critical Hit', 1, 8], ['bonus', 'Ash’s attack bonus', 0, 10], ['armour', 'Brute’s Armor Class', 5, 30], ['dbonus', 'Ash’s damage bonus', 0, 8], ['hp', 'Brute’s Hit Points', 1, 30]];
-  var CHIPS = [['Brute', [['dodge', 'took the Dodge action'], ['held', 'is Restrained'], ['prone', 'is Prone'], ['out', 'is Unconscious'], ['resist', 'has Resistance'], ['weak', 'has Vulnerability']]],
-    ['Ash', [['poisoned', 'is Poisoned'], ['ashProne', 'is Prone'], ['ashHeld', 'is Restrained'], ['ashOut', 'is Unconscious'], ['far', 'is far away'], ['notMine', 'attacks on Brute’s turn']]]];
-  var inputs = {}, chips = {}, full = 11;
+  var SLIDES = [['firstDie', 'First die', 1, 20], ['secondDie', 'Second die', 1, 20], ['damageDie', 'Damage die', 1, 8], ['secondDamageDie', 'Second damage die, for a Critical Hit', 1, 8], ['attackBonus', 'Ash’s attack bonus', 0, 10], ['armorClass', 'Brute’s Armor Class', 5, 30], ['damageBonus', 'Ash’s damage bonus', 0, 8], ['hitPoints', 'Brute’s Hit Points', 1, 30]];
+  var CHIPS = [['Brute', [['bruteDodging', 'took the Dodge action'], ['bruteRestrained', 'is Restrained'], ['bruteProne', 'is Prone'], ['bruteUnconscious', 'is Unconscious'], ['bruteResistant', 'has Resistance'], ['bruteVulnerable', 'has Vulnerability']]],
+    ['Ash', [['ashPoisoned', 'is Poisoned'], ['ashProne', 'is Prone'], ['ashRestrained', 'is Restrained'], ['ashUnconscious', 'is Unconscious'], ['farAway', 'is far away'], ['notMine', 'attacks on Brute’s turn']]]];
+  var inputs = {}, chips = {}, full = 11, opened = {};
 
   SLIDES.forEach(function (d) {
     var l = el('label', 'slide'), o = el('output', '', s[d[0]]), i = el('input'); i.type = 'range'; i.min = d[2]; i.max = d[3]; i.value = s[d[0]]; i.id = 'bench-' + d[0];
     l.appendChild(el('span', '', d[1])); l.appendChild(o); l.appendChild(i); inputs[d[0]] = [i, o];
     i.addEventListener('input', function () { s[d[0]] = Number(i.value); o.textContent = i.value; at = -1; draw(); });
-    bench.querySelector(d[0].length === 2 && d[0] !== 'hp' ? '[data-dice]' : '[data-numbers]').appendChild(l);
+    bench.querySelector(/Die$/.test(d[0]) ? '[data-dice]' : '[data-numbers]').appendChild(l);
   });
   CHIPS.forEach(function (g) {
     var box = bench.querySelector('[data-chips]'), row = el('div', 'chips'); box.appendChild(el('h4', '', g[0] + ' …')); box.appendChild(row);
-    g[1].forEach(function (c) { var b = button('chip', c[1], function () { if (c[0] === 'notMine') s.myTurn = !s.myTurn; else s[c[0]] = !s[c[0]]; if (c[0] === 'out' && s.out) s.prone = true; if (c[0] === 'ashOut' && s.ashOut) s.ashProne = true; at = -1; draw(); }); b.setAttribute('aria-label', g[0] + ' ' + c[1]); chips[c[0]] = b; row.appendChild(b); });
+    g[1].forEach(function (c) { var b = button('chip', c[1], function () { if (c[0] === 'notMine') s.attackersTurn = !s.attackersTurn; else s[c[0]] = !s[c[0]]; if (c[0] === 'bruteUnconscious' && s.bruteUnconscious) s.bruteProne = true; if (c[0] === 'ashUnconscious' && s.ashUnconscious) s.ashProne = true; at = -1; draw(); }); b.setAttribute('aria-label', g[0] + ' ' + c[1]); chips[c[0]] = b; row.appendChild(b); });
   });
-  bench.querySelector('[data-roll]').addEventListener('click', function () { s.d1 = r(20); s.d2 = r(20); s.m1 = r(8); s.m2 = r(8); at = -1; draw(); });
+  bench.querySelector('[data-roll]').addEventListener('click', function () { s.firstDie = r(20); s.secondDie = r(20); s.damageDie = r(8); s.secondDamageDie = r(8); at = -1; draw(); });
   bench.querySelector('[data-reset]').addEventListener('click', function () { s = T.merge(T.START, {}, {}); off = {}; at = -1; draw(); });
   function r(n) { return 1 + Math.floor(Math.random() * n); }
 
@@ -34,20 +34,20 @@ if (bench && T) {
   function draw(said) {
     var p = T.play(s, off), key = T.without(s, off), keys = key.map(function (k) { return k.rule; }), k;
     for (k in inputs) { inputs[k][0].value = s[k]; inputs[k][1].textContent = s[k]; }
-    for (k in chips) chips[k].setAttribute('aria-pressed', String(k === 'notMine' ? !s.myTurn : s[k]));
+    for (k in chips) chips[k].setAttribute('aria-pressed', String(k === 'notMine' ? !s.attackersTurn : s[k]));
     if (at >= p.steps.length) at = p.steps.length - 1;
     var one = at >= 0 ? p.steps[at] : null, last = !one || at === p.steps.length - 1, see = one || p.steps[p.steps.length - 1];
-    full = s.hp;
+    full = s.hitPoints;
     // the picture
-    brute.classList.toggle('dodging', s.dodge); brute.classList.toggle('held', s.held);
-    ac.textContent = 'Armor Class ' + s.armour;
-    var left = see.hp !== undefined ? see.hp : s.hp;
+    brute.classList.toggle('dodging', s.bruteDodging); brute.classList.toggle('held', s.bruteRestrained);
+    ac.textContent = 'Armor Class ' + s.armorClass;
+    var left = see.hp !== undefined ? see.hp : s.hitPoints;
     hp.textContent = 'Hit Points ' + left + ' of ' + full; life.style.transform = 'scaleX(' + left / full + ')';
     dice.textContent = '';
-    if (see.damage && one) { dice.appendChild(die('d8', s.m1)); if (see.twice) dice.appendChild(die('d8', s.m2)); }
+    if (see.damage && one) { dice.appendChild(die('d8', s.damageDie)); if (see.twice) dice.appendChild(die('d8', s.secondDamageDie)); }
     else if (p.kind !== 'refused') {
       var known = !one || one.pick !== undefined;
-      [s.d1, s.d2].forEach(function (v, i) { if (known && !p.two && i) return; var d = die('d20', v); if (known) { d.classList.add(i === p.pick ? 'on' : 'off'); d.lastChild.textContent = i === p.pick ? 'counts' : 'ignored'; } dice.appendChild(d); });
+      [s.firstDie, s.secondDie].forEach(function (v, i) { if (known && !p.two && i) return; var d = die('d20', v); if (known) { d.classList.add(i === p.pick ? 'on' : 'off'); d.lastChild.textContent = i === p.pick ? 'counts' : 'ignored'; } dice.appendChild(d); });
     }
     stage.className = 'stage arena'; stamp.hidden = !see.stamp;
     if (see.stamp) { stamp.textContent = see.stamp; stamp.classList.toggle('no', p.kind === 'miss' || p.kind === 'refused'); }
@@ -63,7 +63,7 @@ if (bench && T) {
       var ol = el('ol', 'chain'); p.steps.slice(1).concat(p.steps.length === 1 ? p.steps : []).forEach(function (x) { ol.appendChild(el('li', '', x.says)); }); answer.appendChild(ol);
       var other = el('div', 'other'); other.appendChild(el('p', '', 'What would have happened otherwise?'));
       if (key.length) other.appendChild(el('p', '', 'Say rule ' + key[0].rule + ' did not exist (“' + T.RULES[key[0].rule].split('. ')[0].replace(/\.$/, '') + '”). Then: ' + words(key[0].then, full).replace(/^It /, 'it ').replace(/^Critical/, 'a Critical').replace(/^Not allowed/, 'not allowed') + '.'));
-      else if (p.die && p.die > 1 && p.die < 20) { var need = s.armour - s.bonus; other.appendChild(el('p', '', need > 19 ? 'Only a 20 on the die would hit.' : 'Ash needed ' + Math.max(2, need) + ' or more on the die that counts. It showed ' + p.die + '.')); }
+      else if (p.die && p.die > 1 && p.die < 20) { var need = s.armorClass - s.attackBonus; other.appendChild(el('p', '', need > 19 ? 'Only a 20 on the die would hit.' : 'Ash needed ' + Math.max(2, need) + ' or more on the die that counts. It showed ' + p.die + '.')); }
       else other.appendChild(el('p', '', 'Take away any one rule, and the answer stays the same.'));
       other.firstChild.style.fontWeight = '700'; answer.appendChild(other);
     }
@@ -85,6 +85,9 @@ if (bench && T) {
       if (isKey) t.appendChild(el('span', 'mark', 'This one decided it')); li.appendChild(t);
       if (T.FIXED.indexOf(n) >= 0) li.appendChild(el('span', 'stay', 'always on'));
       else { var b = button('flip', off[n] ? 'Off' : 'On', function () { if (off[n]) delete off[n]; else off[n] = true; at = -1; draw(); }); b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(!off[n])); b.setAttribute('aria-label', 'Rule ' + n); b.setAttribute('data-rule', n); li.appendChild(b); }
+      if (window.Written) [['js', window.Written.js(T.code(n))], ['specl', window.Written.speclFor(n)]].forEach(function (w) {
+        var id = w[0] + n; w[1].open = !!opened[id]; w[1].addEventListener('toggle', function () { opened[id] = w[1].open; }); (w[0] === 'js' ? li : li.lastChild).appendChild(w[1]);
+      });
       (p.used.indexOf(n) >= 0 || off[n] ? list : rest).appendChild(li);
     });
     rest.parentNode.open = open;

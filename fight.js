@@ -1,4 +1,4 @@
-// Two Fighters, for the mock. This page REPLAYS cases from the checked answer key; no rule is worked out here.
+// Two Fighters: this REPLAYS cases from the checked answer key. Under each case it also shows the rules as JavaScript, and runs them (rules.js) to compare.
 // The numbers and outcomes are those of the answer key's cases 2, 4, 8, 12, 13 and 15. See ../demo-cases.md.
 (function () {
 'use strict';
@@ -11,6 +11,7 @@ var CASES = {
     chain: ['The die shows 8', '8, plus Ash’s attack bonus of 5, is 13', 'Brute’s Armor Class is 13, and equal is enough', 'The attack hits'],
     why: 'It hits because 8 plus 5 is 13, which reaches Brute’s Armor Class of 13.',
     note: LANDED ? 'From our tests.' : 'From the version in testing.',
+    laws: [13, 14, 15], set: { bruteDodging: false, firstDie: 8 },
     specl: ['derive BR-fight.reaches~1 for attack as a: a.counts + a.attacker.attack-bonus >= a.target.armour',
       'derive BR-fight.lands~1 for attack as a: a.counts = 20 or (a.counts != 1 and BR-fight.reaches(a))',
       'does BR-fight.result~1 on CMD-attack.judge for attack as a when BR-fight.lands(a) and not BR-fight.critical(a): result = hit'] },
@@ -19,6 +20,7 @@ var CASES = {
     why: 'It misses because Brute took the Dodge action, so the attack has Disadvantage: the lower die counts, and a 1 always misses.',
     after: 'Then Brute’s next turn starts, and the benefits of the Dodge action end.',
     note: 'From the trial. This version does not ask whether Brute can see Ash; the case says so.',
+    laws: [12, 5, 15], set: { bruteDodging: true, firstDie: 20, secondDie: 1 },
     specl: ['derive BR-fight.disadvantage~1 for attack as a:', '  a.attacker.poisoned = yes or a.attacker.prone = yes or a.attacker.restrained = yes', '  or (a.target.prone = yes and a.near = no)', '  or (a.target.dodging = yes and a.target.unconscious = no and a.target.restrained = no)',
       'does BR-fight.die~1 on CMD-attack.roll for attack as a', '  when BR-fight.disadvantage(a) and not BR-fight.advantage(a) and given.first > given.second: die-that-counts = given.second',
       'does POL-fight.one-misses~1 for each attack as a when a.die-that-counts = 1: result = miss',
@@ -27,6 +29,7 @@ var CASES = {
     chain: ['The dice show 3 and 20', 'Brute is Restrained', 'Attacks against a Restrained target have Advantage', 'With Advantage, the higher die counts: the 20', 'A 20 is a Critical Hit'],
     why: 'It is a Critical Hit because Brute is Restrained, so the attack has Advantage: the higher die counts, and it is a 20.',
     note: 'From the trial.',
+    laws: [10, 5, 14], set: { bruteDodging: false, bruteRestrained: true, firstDie: 3, secondDie: 20 },
     specl: ['derive BR-fight.advantage~1 for attack as a:', '  (a.target.prone = yes and a.near = yes) or a.target.restrained = yes or a.target.unconscious = yes',
       'does BR-fight.die~1 on CMD-attack.roll for attack as a', '  when BR-fight.advantage(a) and not BR-fight.disadvantage(a) and given.first < given.second: die-that-counts = given.second',
       'does POL-fight.twenty-lands~1 for each attack as a when a.die-that-counts = 20: result = critical'] },
@@ -34,6 +37,7 @@ var CASES = {
     chain: ['The dice show 2 and 20', 'Brute took the Dodge action', 'But Brute is Restrained, so the benefits of the Dodge action are lost', 'Attacks against a Restrained target have Advantage', 'With Advantage, the higher die counts: the 20', 'A 20 is a Critical Hit'],
     why: 'It is a Critical Hit because a Restrained fighter loses the benefits of the Dodge action, and attacks against them have Advantage: the higher die counts, and it is a 20.',
     note: 'From the trial.',
+    laws: [12, 10, 5, 14], set: { bruteDodging: true, bruteRestrained: true, firstDie: 2, secondDie: 20 },
     specl: ['derive BR-fight.disadvantage~1 for attack as a:', '  a.attacker.poisoned = yes or a.attacker.prone = yes or a.attacker.restrained = yes', '  or (a.target.prone = yes and a.near = no)', '  or (a.target.dodging = yes and a.target.unconscious = no and a.target.restrained = no)',
       'derive BR-fight.advantage~1 for attack as a:', '  (a.target.prone = yes and a.near = yes) or a.target.restrained = yes or a.target.unconscious = yes',
       'does BR-fight.die~1 on CMD-attack.roll for attack as a', '  when BR-fight.advantage(a) and not BR-fight.disadvantage(a) and given.first < given.second: die-that-counts = given.second',
@@ -42,11 +46,13 @@ var CASES = {
     chain: ['It is Ash’s turn', 'Brute attacks, and it is not a Reaction', 'You attack on your own turn', 'Not allowed'],
     why: 'It is not allowed because it is Ash’s turn, not Brute’s.',
     note: 'From the trial.',
+    laws: [3], set: { bruteDodging: false, attackersTurn: false },
     specl: ['refuse BR-fight.turn~1 on CMD-attack.declare when given.fight.turn-of != given.attacker with ERR-attack.not-your-turn'] },
   damage: { n: 15, dice: [5], small: 1, on: 0, end: 'land', stamp: '8 damage', hp: 3, rule: 17, status: TESTING,
     chain: ['Ash’s attack has hit. The damage die shows 5', '5, plus Ash’s damage bonus of 3, is 8', '11 Hit Points, less 8, is 3', 'Brute has 3 Hit Points left'],
     why: 'Brute goes from 11 Hit Points to 3 because the attack deals 5 plus 3, which is 8.',
     note: (LANDED ? '' : 'From the version in testing. ') + 'Shortened: the steps for penalties, resistance and vulnerability are left out, because none applies here.',
+    laws: [17, 22], set: { bruteDodging: false, firstDie: 10, damageDie: 5 },
     specl: ['derive BR-fight.damage~1 for attack as a gives number: larger(a.rolled + a.attacker.damage-bonus, 0)',
       'does BR-fight.hurt~1 on CMD-attack.roll-damage for attack as a:', '  each creatures of a.fight as c where c = a.target: c.hit-points = larger(c.hit-points - a.dealt, 0)'] }
 };
@@ -138,13 +144,17 @@ function Fight(root) {
       if (c.more) row.appendChild(button('btn slim', 'Make the damage roll', function () { play('damage'); }));
       row.appendChild(button('btn slim' + (c.more ? ' line' : ''), 'Another move', function () { set.dodging = set.held = 0; pick(true); }));
     }
-    var code = el('div'); code.hidden = true; code.id = root.id + '-specl';
-    var pre = el('div', 'code'); pre.setAttribute('role', 'group'); pre.setAttribute('aria-label', 'The rule in SpecL');
-    c.specl.forEach(function (l) { pre.appendChild(el('span', /^\S/.test(l) ? 'l1' : '', l.trim())); });
-    code.appendChild(pre); code.appendChild(el('p', 'status', c.note));
-    var b = button('btn slim line', 'Show the SpecL', function () { code.hidden = !code.hidden; b.textContent = code.hidden ? 'Show the SpecL' : 'Hide the SpecL'; b.setAttribute('aria-expanded', String(!code.hidden)); });
-    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', code.id); row.appendChild(b);
-    box.appendChild(row); box.appendChild(code);
+    var W = window.Written, T = window.TwoFighters, forms = el('div');
+    if (W && T) {
+      var got = T.play(T.merge(T.START, c.set, {})), same = c.hp === undefined ? got.stamp === c.stamp : got.hp === c.hp;
+      var one = W.js(c.laws.map(T.code).join('\n\n')), lines = el('div');
+      if (c.laws.length > 1) one.firstChild.textContent = 'Show the rules as written';
+      one.appendChild(el('p', 'status', (same ? 'This is the JavaScript that this site runs. It ran just now on this case, and gave the same answer. ' : 'This is the JavaScript that this site runs. It ran just now on this case and gave another answer, so one of the two is wrong. ') + 'We wrote it by hand for the site.'));
+      c.specl.forEach(function (l) { lines.appendChild(el('span', /^\S/.test(l) ? 'l1' : '', l.trim())); });
+      var two = W.specl(lines, c.laws.length > 1); two.appendChild(el('p', 'status', c.note));
+      forms.appendChild(one); forms.appendChild(two);
+    }
+    box.appendChild(row); box.appendChild(forms);
     var p = el('p', 'status'); p.appendChild(el('b', '', 'Known case ' + c.n + ' of 28. ')); p.appendChild(document.createTextNode(c.status + ' '));
     var r = el('a', '', 'Read the rule that decided it'); r.href = 'two-fighters-documents.html#rule-' + c.rule; p.appendChild(r);
     box.appendChild(p); panel.appendChild(box);

@@ -8,7 +8,6 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="more.css">
-<link rel="stylesheet" href="bee.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-sums="landed">
@@ -50,7 +49,7 @@
 <fieldset class="set"><legend>The dice</legend><div class="grid2" data-dice></div><div class="btns" style="margin:14px 0 0"><button type="button" class="btn slim" data-roll>Roll them</button><button type="button" class="btn slim line" data-reset>Put it all back</button></div></fieldset>
 <fieldset class="set"><legend>What is going on</legend><div data-chips></div></fieldset>
 <fieldset class="set wide"><legend>The fighters’ numbers</legend><div class="grid2" data-numbers></div></fieldset>
-<fieldset class="set wide"><legend>The rules used this time</legend><p class="status">Switch one off to see the fight without it.</p><ul class="rules"></ul><details><summary>The other rules in this part</summary><ul class="rules" data-rest></ul></details></fieldset>
+<fieldset class="set wide"><legend>The rules used this time</legend><p class="status">Switch one off to see the fight without it. “Show the rule as written” opens the JavaScript that this page is running, not a copy of it.</p><ul class="rules"></ul><details><summary>The other rules in this part</summary><ul class="rules" data-rest></ul></details></fieldset>
 <p class="now-line wide" aria-hidden="true"></p>
 <p class="sprite" data-live aria-live="polite" style="overflow:hidden"></p>
 </div>
@@ -68,8 +67,8 @@
 <p class="small" style="margin:18px 0 0;max-width:46em">These three gaps are real. We found them on 24 December 2026, while writing and trying these thirty rules, and left them out on purpose. The cards were drawn by hand for this page. <a href="questions.html">See question cards a tool wrote itself.</a></p>
 </div></section>
 <section class="sec" id="grid-games"><div class="wrap"><h2>Games on a grid</h2>
-<div class="game-link"><svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#14301f"/><defs><g id="g-bloom"><g fill="#ffd3e4" stroke="#c9517f" stroke-width="2"><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(0 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(60 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(120 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(180 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(240 50 50)"/><ellipse cx="50" cy="28" rx="13" ry="19" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="12" fill="#ffb52e"/></g><g id="g-bud"><path d="M50 88V58" stroke="#5d8a6b" stroke-width="5" stroke-linecap="round"/><path d="M50 76Q34 74 30 62Q46 62 50 76Z" fill="#5d8a6b"/><path d="M50 26Q64 44 57 60H43Q36 44 50 26Z" fill="#6b5163" stroke="#a58a9b" stroke-width="2.5"/><path d="M50 30V58" stroke="#a58a9b" stroke-width="2"/></g><g id="g-bee"><ellipse cx="42" cy="34" rx="11" ry="17" transform="rotate(-24 42 34)" fill="#eaf6ff" stroke="#5b7894" stroke-width="2"/><ellipse cx="60" cy="34" rx="11" ry="17" transform="rotate(24 60 34)" fill="#eaf6ff" stroke="#5b7894" stroke-width="2"/><ellipse cx="50" cy="55" rx="26" ry="17" fill="#ffc531" stroke="#1d1503" stroke-width="3"/><path d="M42 39V71M54 39V71" stroke="#1d1503" stroke-width="7"/><circle cx="68" cy="51" r="3" fill="#1d1503"/></g></defs><rect x="12" y="12" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="16" y="16" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bud"/></svg><rect x="106" y="12" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="110" y="16" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bud"/></svg><rect x="200" y="12" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="204" y="16" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><rect x="12" y="106" width="88" height="88" rx="12" fill="#1b3f29" stroke="#ffb52e" stroke-width="4" stroke-dasharray="9 6"/><svg x="16" y="110" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><rect x="106" y="106" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="110" y="110" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><svg x="110" y="110" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bee"/></svg><rect x="200" y="106" width="88" height="88" rx="12" fill="#1b3f29" stroke="#ffb52e" stroke-width="4" stroke-dasharray="9 6"/><svg x="204" y="110" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><rect x="12" y="200" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="16" y="204" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><rect x="106" y="200" width="88" height="88" rx="12" fill="#1b3f29" stroke="#ffb52e" stroke-width="4" stroke-dasharray="9 6"/><svg x="110" y="204" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg><rect x="200" y="200" width="88" height="88" rx="12" fill="#1b3f29"/><svg x="204" y="204" width="80" height="80" viewBox="0 0 100 100"><use href="#g-bloom"/></svg></svg><div><h3>Bee Before Dusk</h3><p>A small puzzle of our own. A bee visits every flower, and each flower closes behind it. After every move, the rule that decided lights up.</p>
-<p>Every way to play the smallest bed has been tried: 504.</p><div class="btns"><a class="btn" href="bee-before-dusk.html">Play the puzzle</a></div></div></div></div></section>
+<p class="intro">Small games of our own. In each one, the rule that decided lights up after your move.</p>
+<ul class="games" data-games><li><a href="bee-before-dusk.html"><span><strong>Bee Before Dusk</strong><span>Visit every flower. Each one closes behind the bee.</span></span></a></li></ul></div></section>
 <section class="sec"><div class="wrap"><h2>Now see how the rules are written</h2><p class="intro">All thirty, in plain sentences, with the exact lines a program reads beside them.</p>
 <div class="btns"><a class="btn" href="two-fighters-documents.html">Read the rules</a></div><p>An experiment: <a href="run-in-both.html">70 rules of a bigger version, written in two programming languages, side by side</a>.</p></div></section>
 <section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
@@ -93,9 +92,11 @@
 <p><a class="tap" href="https://creativecommons.org/licenses/by/4.0/legalcode">Read the licence</a> <a class="tap" href="how-specforge-works.html#where-it-stands">See where the project stands</a></p>
 <p><a class="tap" href="try-it.html">An earlier, larger example: DogTrainer</a></p></section>
 </div></footer>
-<script src="fight.js"></script>
 <script src="rules.js"></script>
+<script src="written.js"></script>
+<script src="fight.js"></script>
 <script src="bench.js"></script>
 <script src="page.js"></script>
+<script src="games.js"></script>
 </body>
 </html>
