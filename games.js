@@ -7,7 +7,8 @@ var GAMES = [
   { page: 'rooting-vine', name: 'Rooting Vine', what: 'A game of the snake kind. A vine grows toward water, and what withers stays in the way for a while.', shows: 'chance.', art: '<path d="M12 46H48V22H84V40H106" class="w"/><circle cx="106" cy="16" r="8" class="a"/>' },
   { page: 'drowsy-moles', name: 'Drowsy Moles', what: 'A game of the minesweeper kind. Uncover the lawn and wake no mole. A cornered mole snores.', shows: 'hidden things.', art: '<path d="M8 48Q24 14 40 48ZM44 48Q60 14 76 48ZM80 48Q96 14 112 48Z" class="g"/><circle cx="60" cy="40" r="5" class="a"/>' },
   { page: 'driftwood-dam', name: 'Driftwood Dam', what: 'A game of the falling-shapes kind. Pack driftwood into a dam, one piece at a time.', shows: 'falling.', art: '<path d="M10 40H58V54H10ZM62 40H110V54H62ZM26 24H74V38H26Z" class="g"/><path d="M84 4H98V30H84Z" class="a"/>' },
-  { page: 'tactics-fighters', name: 'Tactics Fighters', what: 'Ash and Brute from Two Fighters, on a board. The board works out reach and cover.', shows: 'two sets of rules meeting.', art: '<path d="M10 6H110V54H10ZM35 6V54M60 6V54M85 6V54M10 30H110" class="l"/><circle cx="22" cy="42" r="8" class="a"/><circle cx="98" cy="18" r="8" class="g"/>' }
+  { page: 'tactics-fighters', name: 'Tactics Fighters', what: 'Ash and Brute from Two Fighters, on a board. The board works out reach and cover.', shows: 'two sets of rules meeting.', art: '<path d="M10 6H110V54H10ZM35 6V54M60 6V54M85 6V54M10 30H110" class="l"/><circle cx="22" cy="42" r="8" class="a"/><circle cx="98" cy="18" r="8" class="g"/>' },
+  { page: 'two-fighters-adventure', name: 'A shop, then a fight', what: 'Ash spends a purse in the shop, minds the weight, then meets Brute. 85 rules.', shows: 'where two steps do not join yet.', both: true, art: '<path d="M12 22H52V52H12ZM12 22L32 8L52 22" class="l"/><circle cx="32" cy="38" r="7" class="a"/><path d="M72 50L104 14M96 12H106V22" class="l"/><circle cx="76" cy="46" r="5" class="g"/>' },
 ];
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 function link(cls, text, to) { var a = el('a', cls, text); a.href = to; return a; }
@@ -34,7 +35,7 @@ Promise.all(GAMES.map(function (g) {
   var nav = el('nav', 'next-game wrap'); nav.setAttribute('aria-label', 'More games');
   if (next) nav.appendChild(link('', 'Next game: ' + next.name, next.page + '.html'));
   nav.appendChild(link('', 'All games', 'index.html#grid-games'));
-  nav.appendChild(el('span', '', 'The rules of this game are in JavaScript. Python is still to come.'));
+  if (!GAMES[mine].both) nav.appendChild(el('span', '', 'The rules of this game are in JavaScript. Python is still to come.'));
   var foot = document.querySelector('.foot'); if (foot) foot.insertBefore(nav, foot.firstChild);
 });
 }());
