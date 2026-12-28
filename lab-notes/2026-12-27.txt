@@ -1,0 +1,19 @@
+Headline: Every test passed. Something was still wrong.
+Number: 7
+Number means: Our worked example, Two Fighters, grew from two steps to seven. All seven were written and checked today, and six were in by midnight.
+
+## What we learned today
+- A reader who has only the rules can catch a rule that is unclear, and cannot catch one that is clearly wrong. On the last step such readers matched every answer, while another reader, holding the rules document the step came from, found six rules that went against it.
+- Facts that everyone knows go unwritten. No rule said what kind of damage a weapon does, and two careful readers stopped there. A search then found three more facts of the same kind.
+- Two tools that pass the same tests can still disagree. We gave both about ten thousand made-up rule files. At first the comparison quietly skipped more than half of them. Once it covered nearly all, it found 188 differences. By evening 49 were left.
+- A check that stops early must never say "pass". We found tools of ours doing that, and made it one rule for all of them.
+
+## Something that surprised us
+We made a small page you can play from the first two steps: a shop, then a fight. Building it showed that nothing you buy changes the fight. The rules of each step were fine by themselves. Nothing joined them, and reading had not shown it. The page says so plainly.
+
+## What broke, and what we did about it
+We tidied away old working folders. Some old preview programs still pointed at them and spun in place, which slowed every test run for hours. Two full runs failed because of it. We blamed the wrong thing first. The programs are stopped now, and the runs pass again.
+
+## Picture
+Before: 188 differences between two tools that had both passed every test. Press the button to see what they were.
+Dots: 98 one tool was wrong | 36 the other tool was wrong | 54 the spec did not say
