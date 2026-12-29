@@ -1,0 +1,19 @@
+Headline: Our own measuring tools were flattering us.
+Number: 18
+Number means: Changes that passed the full test run and went in today, by early evening. Most were small: a rule made clearer, or a fault mended with its test.
+
+## What we learned today
+- A tool that measures the work can be wrong in the work's favour. Two of ours could report good news from a run that had not really happened, because their own set-up was damaged. Now a damaged tool stops and counts nothing.
+- "I cannot tell" is not a pass. We wrote that down as a rule today: when a check cannot say, the work counts as unfinished.
+- Two tools built from the same rules keep getting closer when you compare them on made-up input. This afternoon they disagreed on 266 of about 13,900 made-up rule files. By evening it was 12.
+- When a builder says the tests are wrong, ask someone else. One did today, about three failures. A separate checker found it was right about two and wrong about the third.
+
+## Something that surprised us
+A late fault in one tool was caught by nothing we had built. Every prepared case passed, and so did the comparison on thousands of made-up files. Someone trying the tool by hand found it. We added the case, and wrote down what kind of made-up file would have found it, so the comparison can be widened.
+
+## What broke, and what we did about it
+Four tests failed in a full run for no reason we could see, and passed when run alone. We suspected our own clean-up code first, and that was wrong. The computer's own disk cleaner had started in the middle of the run, because the drive was nearly full, and removed things the tests were using. The tests now keep their working copies somewhere the cleaner does not sweep.
+
+## Picture
+The 12 differences left between the two tools this evening. Press the button to see what they were.
+Dots: 2 one tool was wrong | 2 the other tool was wrong | 7 the comparison's own mistake | 1 the spec did not say
