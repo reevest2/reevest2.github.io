@@ -1,0 +1,53 @@
+/* The story "Four players, one van", 29 December 2026. Colours and type come from home.css. The finished, still state comes first. */
+main{counter-reset:chapter}
+.chapter{counter-increment:chapter}
+.chapter h2::before{content:"Chapter " counter(chapter);display:block;font:700 1.1rem/1.2 var(--body);letter-spacing:0;color:var(--ash);margin-bottom:10px}
+.chapter .beside{align-items:start}.chapter .beside p{font-size:1.08rem}
+
+/* drawings: always on the night colour, so a saved picture looks the same */
+.fp-fig{margin:0;min-width:0}.fp-fig svg{display:block;width:100%;height:auto;border-radius:10px}
+.fp-fig figcaption{font-size:16px;color:var(--soft);margin-top:10px}.night .fp-fig figcaption{color:var(--mist)}
+.fp-fig .t text{font:600 16px/1 "Segoe UI",Roboto,system-ui,sans-serif;fill:#eaf1fb}.fp-fig .t .b{font-size:18px;font-weight:700}
+.fp-shot{position:relative}
+.fp-open{display:flex;align-items:center;min-height:44px;font-weight:600}.night .fp-open{color:var(--snow)}
+.fp-open::after{content:"";position:absolute;inset:0;cursor:zoom-in}
+.fp-plain{margin:22px 0 0;border-left:4px solid var(--gold);padding-left:14px;font-size:1.12rem;font-weight:600}
+.fact .fp-fig{margin-bottom:18px}
+
+/* all four at once */
+.fp-four{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.fp-four li{display:grid;align-content:start;background:var(--night2);border:2px solid #ff8a5c;border-radius:10px;overflow:hidden}
+.fp-four li.ruled{border-color:#5fd0d6}
+.fp-four h3{margin:0;padding:10px 14px;font-size:1.5rem;color:#ff8a5c}.fp-four .ruled h3{color:#5fd0d6}
+.fp-four .scene svg{border-radius:0}
+.fp-four dl{margin:0;padding:12px 14px 14px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 14px;align-content:start}
+.fp-four dl div:nth-child(n+4){grid-column:1/-1}
+.fp-four dt{white-space:nowrap;font-size:14px;line-height:1.3;color:var(--mist)}.fp-four dd{margin:0;font-size:16px;line-height:1.3;font-weight:600}
+.fp-four dl div:nth-child(-n+3) dd{font:700 1.5rem/1.1 var(--head);color:var(--gold)}
+@media(min-width:900px){.fp-four{grid-template-columns:1fr 1fr}.fp-four li{grid-template:auto 1fr/1.12fr 1fr}.fp-four h3{grid-column:1/-1}.fp-four dl{padding:4px 14px 14px 16px}.fp-four .scene{align-self:end}}
+
+/* the kitchen, twice */
+.fp-kitchens{display:grid;gap:16px;margin-top:26px}
+.fp-kitchens>div{background:#12233b;color:#eaf1fb;border:2px solid #ff8a5c;border-radius:10px;padding:16px;min-width:0}
+.fp-kitchens>.ruled{border-color:#5fd0d6}
+.fp-kitchens h3{font-size:1.7rem;margin-bottom:6px;color:#ff8a5c}.fp-kitchens .ruled h3{color:#5fd0d6}
+.fp-kitchens p{margin:0 0 12px;line-height:1.4}.fp-kitchens .end{margin:14px 0 0;font-size:1.15rem}.fp-kitchens .end b{color:#ffb52e}
+.fp-again{margin:14px 0 0;min-height:48px}
+@media(min-width:800px){.fp-kitchens{grid-template-columns:1fr 1fr;gap:20px}.fp-kitchens>div{padding:22px;display:flex;flex-direction:column}.fp-kitchens svg{margin-top:auto}}
+
+/* how far each one came */
+.fp-road{list-style:none;margin:26px 0 14px;padding:0;display:grid;gap:12px}
+.fp-road>li{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start;background:#12233b;color:#eaf1fb;border-radius:10px;padding:16px}
+.fp-road>li>svg{width:90px;height:60px;display:block}.fp-road h3{margin-bottom:8px}.fp-road p{margin:0;color:#a9bbd4}
+.fp-road .p{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;margin-top:8px;font-size:16px;line-height:1.35}
+.fp-road .p svg{width:40px;height:44px}.fp-road .p b{display:block}
+@media(min-width:900px){.fp-road{grid-template-columns:repeat(4,1fr)}.fp-road>li{grid-template-columns:1fr;align-content:start;position:relative}.fp-road>li+li::before{content:"";position:absolute;left:-12px;top:42px;width:12px;border-top:4px dashed var(--ring)}}
+.fp-limits{padding-left:1.2em;max-width:42em;font-size:1.08rem}.fp-limits li{margin-bottom:12px}
+
+/* the two walks: three times, then still. Only for people who have not asked for less motion. */
+@media(prefers-reduced-motion:no-preference){
+ .walking .walk-out{animation:fp-out 4.5s linear 3 both}
+ .walking .walk-in{animation:fp-in 1.5s ease-in-out 9 both}
+}
+@keyframes fp-out{0%,8%{transform:translate(126px,-208px)}30%{transform:translate(0,-208px)}72%,100%{transform:none}}
+@keyframes fp-in{0%,30%,70%,100%{transform:none}50%{transform:translateY(9px)}}
