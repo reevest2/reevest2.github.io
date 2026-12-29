@@ -2,14 +2,14 @@ Title: The box that we called a person
 Time: about 17:45
 Tag: Our mistake
 In one line: Our list of what is on the screen was wrong, and Model Rules tried to talk to a box four times.
-Changed by: us, in our own program
+Changed by: Claude, the larger AI that built the program around the players
 Picture: Model Rules stands before a cardboard box. Our list says: a person. The word is crossed out, and below it stands: a box.
 
 ## Where each player stands
 - Script Rules | town | This was about the model players. At 17:12 it was in the first town.
 - Script Raw | house | This was about the model players. At 17:12 it was in the kitchen, stuck.
 - Model Rules | van | In the van, trying to talk to a box.
-- Model Raw | ? | It got the same kind of list. Where it stood is not noted here.
+- Model Raw | van | In the van too, with the same kind of list.
 
 ## What happened
 We gave both model players a list of what is on the screen. The list called a box in the van a person. Model Rules tried to talk to it four times.

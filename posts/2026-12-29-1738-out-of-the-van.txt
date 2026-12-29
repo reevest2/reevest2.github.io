@@ -1,5 +1,5 @@
 Title: Out of the van, and a slow one
-Time: evening
+Time: about 17:38
 Tag: Update
 In one line: Both model players left the van. The one with our rules was slower.
 Changed by: Claude, the larger AI that built the program around the players
