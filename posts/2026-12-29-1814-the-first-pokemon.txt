@@ -1,0 +1,34 @@
+Title: The first Pokémon
+Time: about 18:14
+Tag: Milestone
+In one line: Script Rules got the first Pokémon of the four, and won the first fight, after 9 minutes 43 seconds of game time.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: A time line of 10 minutes of game time. Script Rules: out of the van at 0:01, out of the house at 3:18, first Pokémon and first fight won at 9:43. Script Raw: out of the van at 0:31, out of the house at 4:31, no Pokémon.
+
+## Where each player stands
+- Script Rules | lab | In the laboratory, with its first Pokémon at full health: 19 of 19.
+- Script Raw | town | Upstairs in a house in town. No Pokémon yet.
+- Model Rules | house | Later the same evening: on the upper floor of the house, stuck at a clock on the wall.
+- Model Raw | house | Later the same evening: on the upper floor of the house too, stuck at the same clock.
+
+## What happened
+This was a practice round of 10 minutes of game time.
+
+Script Rules left the van after 1 second and the house after 3 minutes 18 seconds. In its first try, the house took until 5 minutes 34 seconds. At 9 minutes 43 seconds it had its first Pokémon and had won its first fight. No other player had done either before.
+
+Script Raw left the van after 31 seconds and the house after 4 minutes 31 seconds. It was the first time that it got out of the house at all.
+
+Script Rules also lost time. On 18 trips somebody turned it back, and that cost 2 minutes 14 seconds. In one place the same words stopped it nine times in a row. Only then did it look at the thing next to it.
+
+Two things did not come from the scripts. Both script players used the same walking tool, built by Claude. And our program picked which Pokémon to take: the first in the list.
+
+Later the same evening both model players reached the upper floor of the house. No model player had come that far before. Then both got stuck at a clock on the wall. That was our mistake: our program told them that a button goes back, and there it does nothing. We ended that round early. From there on it counts for nobody.
+
+## What changed
+- All four players are now told how many trips in a row the same words stopped them.
+- The two players with rules also get a new rule: then try the nearest thing you have not tried.
+
+We wrote this rule after seeing the round. So it is a lesson from play, not foresight. Script Rules’ own script does not follow it yet: the first 12 tries of the small AI to write that brought nothing.
+
+## What we learned
+An untried place is not a new chance if the same person stops you each time.
