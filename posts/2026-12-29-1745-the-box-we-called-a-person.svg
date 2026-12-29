@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">What our list said</text>
+<path d="M0 540H1200" stroke="#2c4263" stroke-width="6"/>
+<use href="#mr" transform="translate(250 540) scale(6.6)"/>
+<use href="#box" transform="translate(560 540) scale(5.6)"/>
+<path d="M336 210H520a16 16 0 0 1 16 16V286a16 16 0 0 1-16 16H400L352 340 356 302H336a16 16 0 0 1-16-16V226a16 16 0 0 1 16-16Z" fill="#eaf1fb"/><text x="428" y="270" class="m" style="fill:#10243e">. . .</text>
+<text x="428" y="186" class="m gold">4 times</text>
+<rect x="760" y="150" width="380" height="340" rx="14" fill="#12233b" stroke="#ffb52e" stroke-width="5"/>
+<text x="800" y="222" class="soft">On the screen:</text>
+<text x="800" y="318" class="b">a person</text><path d="M790 303H1000" stroke="#ff8a5c" stroke-width="5" stroke-linecap="round"/>
+<text x="800" y="414" class="b" style="fill:#6fe0b4">a box</text>
+<text x="40" y="604" class="s soft">Model Rules, and a cardboard box</text>
+</svg>

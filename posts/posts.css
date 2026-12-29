@@ -1,0 +1,38 @@
+/* The posts from the experiment. Colours and type come from home.css. */
+.ep-h1{font-size:clamp(2.5rem,10vw,4.5rem)}
+.ep-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font-size:16px;color:var(--soft)}.night .ep-meta{color:var(--mist)}
+.ep-tag{font-weight:700;padding:2px 12px;border-radius:14px;color:#10243e;background:#a9bbd4}
+.ep-tag.update{background:#5fd0d6}.ep-tag.learning{background:#ffb52e}.ep-tag.mistake{background:#ff8a5c}.ep-tag.milestone{background:#6fe0b4}.ep-tag.pin{background:var(--ink);color:var(--bg)}
+
+/* the board */
+.ep-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ep-filter button{min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--soft);background:none;color:var(--ink);cursor:pointer;font-size:16px}
+.ep-filter button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#10243e;font-weight:700}
+.ep-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:14px}
+.ep-list li{position:relative;display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.ep-list li>*{min-width:0}
+.ep-list img{display:block;width:100%;height:auto;border-radius:6px}
+.ep-list h2{font-size:1.55rem;line-height:1.12;margin-bottom:6px}.ep-list h2 a{color:var(--ink);text-decoration:none}.ep-list li:hover h2 a{text-decoration:underline}
+.ep-list h2 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.ep-list p:last-child{margin:0}
+.ep-pinned li{border:2px solid var(--ring)}
+.ep-said{color:var(--soft);margin:0}
+@media(min-width:700px){.ep-list li{grid-template-columns:240px 1fr;gap:22px;align-items:center;padding:16px}.ep-list h2{font-size:1.8rem}}
+
+/* one post */
+.ep-post{max-width:900px}
+.ep-post h1{font-size:clamp(2.2rem,8.5vw,3.9rem);line-height:1}
+.sec .ep-post h2{font-size:1.9rem;margin-top:38px}.sec .ep-post h2:first-child{margin-top:0}
+.sec .ep-post>p,.sec .ep-post>ul:not(.ep-four){max-width:42em;font-size:1.08rem}
+.ep-back{margin:0 0 8px}.ep-back a{color:var(--snow)}
+.tap{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+.ep-pic{display:block;margin:22px 0 10px;cursor:zoom-in}.ep-pic img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}
+.night .small{color:var(--mist);margin:0}
+.ep-four{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ep-four li{background:var(--card);border:1px solid var(--line);border-left:6px solid #ff8a5c;border-radius:8px;padding:12px 16px}.ep-four .ruled{border-left-color:#5fd0d6}
+.ep-four strong{display:block;font:700 1.25rem/1.2 var(--head);margin-bottom:4px}
+.ep-by{font-weight:600}
+.ep-steps{display:grid;gap:12px;margin:30px 0 12px}
+.ep-steps a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.ep-steps span{display:block;color:var(--soft);font-size:16px}.ep-steps a:hover strong{text-decoration:underline}
+@media(min-width:700px){.ep-four,.ep-steps{grid-template-columns:1fr 1fr}}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Answers before leaving the van</text>
+<use href="#mw" transform="translate(110 280) scale(3.6)"/>
+<text x="40" y="340">Model Raw</text>
+<circle cx="390" cy="214" r="23" fill="#ff8a5c"/><circle cx="452" cy="214" r="23" fill="#ff8a5c"/><circle cx="514" cy="214" r="23" fill="#ff8a5c"/><circle cx="576" cy="214" r="23" fill="#ff8a5c"/><circle cx="638" cy="214" r="23" fill="#ff8a5c"/>
+<text x="960" y="230" class="b gold">5</text>
+<path d="M40 372H1160" stroke="#2c4263" stroke-width="3"/>
+<use href="#mr" transform="translate(110 530) scale(3.6)"/><rect x="214" y="522" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="512" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="502" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="492" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="482" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="472" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="462" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="452" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="442" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="432" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="422" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="219" y="412" width="92" height="7" rx="2" fill="#eaf1fb"/><rect x="214" y="402" width="92" height="7" rx="2" fill="#eaf1fb"/>
+<text x="40" y="592">Model Rules, with 13 rules to read</text>
+<circle cx="390" cy="428" r="23" fill="#5fd0d6"/><circle cx="452" cy="428" r="23" fill="#5fd0d6"/><circle cx="514" cy="428" r="23" fill="#5fd0d6"/><circle cx="576" cy="428" r="23" fill="#5fd0d6"/><circle cx="638" cy="428" r="23" fill="#5fd0d6"/><circle cx="700" cy="428" r="23" fill="#5fd0d6"/><circle cx="762" cy="428" r="23" fill="#5fd0d6"/><circle cx="824" cy="428" r="23" fill="#5fd0d6"/><circle cx="886" cy="428" r="23" fill="#5fd0d6"/><circle cx="390" cy="490" r="23" fill="#5fd0d6"/><circle cx="452" cy="490" r="23" fill="#5fd0d6"/><circle cx="514" cy="490" r="23" fill="#5fd0d6"/><circle cx="576" cy="490" r="23" fill="#5fd0d6"/><circle cx="638" cy="490" r="23" fill="#5fd0d6"/><circle cx="700" cy="490" r="23" fill="#5fd0d6"/><circle cx="762" cy="490" r="23" fill="#5fd0d6"/><circle cx="824" cy="490" r="23" fill="#5fd0d6"/><circle cx="886" cy="490" r="23" fill="#5fd0d6"/>
+<text x="960" y="476" class="b gold">about 18</text>
+</svg>

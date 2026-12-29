@@ -1,0 +1,25 @@
+Title: Out of the van, and a slow one
+Time: evening
+Tag: Update
+In one line: Both model players left the van. The one with our rules was slower.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Two rows of dots, one dot for each answer before leaving the van. Model Raw has 5 dots. Model Rules has about 18, and carries a pile of 13 rules.
+
+## Where each player stands
+- Script Rules | lab | The furthest of the four that day: it found the professor’s laboratory.
+- Script Raw | house | Last noted: it gave up in the kitchen, at 7 minutes 45 seconds of game time.
+- Model Rules | out | Out of the van, after about 18 answers.
+- Model Raw | out | Out of the van, after 5 answers and 22 seconds of game time.
+
+## What happened
+This was the second round for the model players. Model Raw, the one without rules, left the van after 5 answers. Model Rules needed about 18.
+
+Model Rules read 13 rules at each move. Most of them were about fights and gyms.
+
+It was one round. So it may be luck.
+
+## What changed
+Model Rules now gets only the rules that fit the moment.
+
+## What we learned
+More rules are not always more help. A rule that does not fit the moment still has to be read. One round cannot show that this was the reason.

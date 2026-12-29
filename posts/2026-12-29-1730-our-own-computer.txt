@@ -1,0 +1,23 @@
+Title: When our own computer was the problem
+Time: about 17:30
+Tag: Our mistake
+In one line: All four games stood nearly still. The players were not to blame: too much shared one graphics card.
+Changed by: us, in our own setup
+Picture: Three bars for how fast the small AI wrote. Earlier that day: 60 to 79 tokens a second. With everything running: 1 to 5. With the games closed: 57.
+
+## Where each player stands
+- Script Rules | town | Nearly standing still. At 17:12 it was in the first town.
+- Script Raw | house | Nearly standing still. At 17:12 it was in the kitchen, stuck.
+- Model Rules | out | Nearly standing still. At 17:12 it was just out of the van.
+- Model Raw | van | Nearly standing still. At 17:12 it was in the van, at the box.
+
+## What happened
+All four games stood nearly still. An AI writes in small pieces of words, called tokens. Earlier that day the small AI wrote 60 to 79 of them a second. Now it wrote only 1 to 5.
+
+Four games, script writing and tests all shared one graphics card, and it was full. With the games closed, the small AI wrote 57 a second again.
+
+## What changed
+While the model players play, nothing else may ask the small AI for anything.
+
+## What we learned
+Look at your own computer before you blame the player.

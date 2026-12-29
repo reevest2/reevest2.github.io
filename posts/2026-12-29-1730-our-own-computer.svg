@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">How fast the small AI wrote</text>
+<text x="40" y="124" class="s soft">Tokens (pieces of words) a second</text>
+<text x="40" y="196">Earlier that day</text><rect x="40" y="216" width="840" height="62" rx="8" fill="#12233b"/><rect x="40" y="216" width="630" height="62" rx="8" fill="#5fd0d6"/><rect x="40" y="216" width="830" height="62" rx="8" fill="#5fd0d6" opacity=".45"/><text x="910" y="263" class="b gold">60 to 79</text>
+<text x="40" y="346">Four games, script writing and tests at once</text><rect x="40" y="366" width="840" height="62" rx="8" fill="#12233b"/><rect x="40" y="366" width="11" height="62" rx="8" fill="#ff8a5c"/><rect x="40" y="366" width="53" height="62" rx="8" fill="#ff8a5c" opacity=".45"/><text x="910" y="413" class="b gold">1 to 5</text>
+<text x="40" y="496">With the games closed</text><rect x="40" y="516" width="840" height="62" rx="8" fill="#12233b"/><rect x="40" y="516" width="599" height="62" rx="8" fill="#5fd0d6"/><text x="910" y="563" class="b gold">57</text>
+</svg>
