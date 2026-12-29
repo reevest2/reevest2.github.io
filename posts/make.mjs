@@ -150,7 +150,8 @@ ${paras(p.parts['What we learned'])}
 }
 function board(posts) {
   return page('', 'Posts from the experiment', 'Short posts from an experiment: four copies of the same small AI try to play a Pokémon game. Newest first.', `<section class="night top"><div class="wrap"><p class="for">Four players, one Pokémon game</p><h1 class="ep-h1">Posts from the experiment</h1>
-<p class="intro">Four copies of the same small AI try to play a Pokémon game. Two get clear written rules, two get none. Here is what happens, post by post. It is practice, not proof.</p></div></section>
+<p class="intro">Four copies of the same small AI try to play a Pokémon game. Two get clear written rules, two get none. Here is what happens, post by post. It is practice, not proof.</p>
+<p><a class="tap" href="how-the-players-work.html">How the players work: what they get to see</a></p></div></section>
 <section class="sec"><div class="wrap">
 <div class="ep-filter" id="filter" role="group" aria-label="Show posts with one tag" hidden><button type="button" data-tag="" aria-pressed="true">All</button>${Object.entries(TAGS).map(([n, k]) => `<button type="button" data-tag="${k}" aria-pressed="false">${n}</button>`).join('')}</div>
 <ul class="ep-list ep-pinned"><li><img src="media/four-players-at-once.png" width="2534" height="1462" alt=""><div><p class="ep-meta"><span class="ep-tag pin">Pinned</span> <span>The long read</span></p><h2><a href="four-players-one-van.html">Four players, one van</a></h2><p>The story so far, in chapters: who plays, how all four got stuck beside a box, and one kitchen with two ways through it.</p></div></li></ul>
