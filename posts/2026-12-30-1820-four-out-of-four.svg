@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. Letters 46 or more, for a phone. -->
+<style>.h{font-size:60px;font-weight:700}.t{font-size:48px}.n{font-size:50px;font-weight:700}</style>
+<text x="24" y="70" class="h">Game time to the first badge</text>
+<text x="24" y="160" class="t">Tiny 3</text><rect x="300" y="104" width="540" height="78" rx="12" fill="#ffb52e"/><text x="860" y="161" class="n" fill="#eaf1fb">70:17</text>
+<text x="24" y="258" class="t">Tiny 4</text><rect x="300" y="202" width="558" height="78" rx="12" fill="#ffb52e"/><text x="878" y="259" class="n" fill="#eaf1fb">72:43</text>
+<text x="24" y="356" class="t">Tiny 1</text><rect x="300" y="300" width="607" height="78" rx="12" fill="#ffb52e"/><text x="927" y="357" class="n" fill="#eaf1fb">79:02</text>
+<text x="24" y="454" class="t">Tiny 2</text><rect x="300" y="398" width="666" height="78" rx="12" fill="#ffb52e"/><text x="986" y="455" class="n" fill="#eaf1fb">86:41</text>
+<path d="M24 505h1152" stroke="#2a3b58" stroke-width="5"/><text x="24" y="576" class="t">Best script</text><rect x="300" y="520" width="445" height="78" rx="12" fill="#5fd0d6"/><text x="765" y="577" class="n" fill="#eaf1fb">57:58</text>
+</svg>
