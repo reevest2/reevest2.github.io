@@ -1,0 +1,46 @@
+Title: A better start, and then a worse run
+Time: about 23:12
+Tag: Learning
+In one line: After our mends Model Raw set the clock in half the time. Then it kept going back to it, and we stopped the run.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Two runs of Model Raw on one line of time. First run: clock set at 2:36, out of the house at 3:34, first Pokémon at 11:59. Second run: clock set at 1:15, out of the house at 4:23, stopped at 9:48. By 9:48 the first run had been stuck 3 times, the second 13 times.
+
+## Where each player stands
+- Script Rules | town | Not in this run. Its last full round ended in the second town.
+- Script Raw | town | Not in this run. Its last full round ended on the road outside town.
+- Model Rules | town | Not in this run. We stopped its last full round after 4 minutes 16 seconds.
+- Model Raw | house | Back in its own house when we stopped it, after 9 minutes 48 seconds. No Pokémon this time.
+
+## What happened
+Model Raw played a second time, alone again and with Qwen3.5. It still has no scripts and none of our rules. But our program now told it more: that it is upstairs, which way the stairs go, and which answer it gave.
+
+The start was better. In the first run the mother in the game sent it back upstairs four times. This time once was enough. It set the clock after 1 minute 15 seconds, instead of 2 minutes 36 seconds.
+
+Then it got worse. The clock was set, but in 15 later turns it chose to go to the clock again. In the first run it did that once. It left the house after 4 minutes 23 seconds, instead of 3 minutes 34 seconds. It found the laboratory, and heard there that the professor was out. It never found him.
+
+We count a player as stuck when three turns in a row bring nothing new. That happened 13 times in 9 minutes 48 seconds. In the first run it had happened 3 times by then. So we stopped it. The first run got its Pokémon only after 11 minutes 59 seconds, so we cannot say that this one never would have.
+
+We looked at our own program first. This is what we found:
+
+- “Set the clock” still stood in up to three places in what we told it, after it was done. Our program did mark it as done. But the words were still there to read.
+- Its own notes were one of those places. It had written down that the clock must be set, and we kept showing it that.
+- Six times it wanted to press “up, then A” at the clock. Up was blocked, because the clock hangs there. So our program never pressed A, and did not say so.
+
+Then we looked at its answers. We had kept 61 of its questions by then, and counted 25 wrong answers by fixed rules. 17 of the 25 were rows of three or more buttons, pressed in a menu or on another screen without waiting to see what each one did.
+
+One thing was better all the way: speed. An answer took 2.4 seconds on average, instead of 3.7. This time no other game ran beside it, and nobody else asked the AI. That is the likely reason, but we have not proved it.
+
+## What changed
+These changes were made at the end of this run or just after it, so they did not help it:
+
+- What is done is no longer told again as a request, and old notes about it are left out.
+- What the player answered at a thing now stands next to that thing.
+- A is now pressed when something blocks the step before it. If buttons are left out, the player is told.
+- In a menu, each line is now a move with a name. On screens without such lines it presses one button at a time.
+
+We do not know yet whether this makes a whole run better.
+
+## What we learned
+A better start is not a better run. When we mend one place, we have to look at the whole run again.
+
+These are two runs, with several things changed between them, and we were trying things out. Luck may be part of the difference. It proves nothing.

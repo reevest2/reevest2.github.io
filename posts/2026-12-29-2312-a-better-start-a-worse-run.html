@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A better start, and then a worse run: Specforge</title>
+<meta name="description" content="After our mends Model Raw set the clock in half the time. Then it kept going back to it, and we stopped the run.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-29">29 December 2026, about 23:12</time></p>
+<h1>A better start, and then a worse run</h1>
+<p class="intro">After our mends Model Raw set the clock in half the time. Then it kept going back to it, and we stopped the run.</p>
+<a class="ep-pic" href="2026-12-29-2312-a-better-start-a-worse-run.png"><img src="2026-12-29-2312-a-better-start-a-worse-run.png" width="1200" height="630" alt="Two runs of Model Raw on one line of time. First run: clock set at 2:36, out of the house at 3:34, first Pokémon at 11:59. Second run: clock set at 1:15, out of the house at 4:23, stopped at 9:48. By 9:48 the first run had been stuck 3 times, the second 13 times."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Model Raw played a second time, alone again and with Qwen3.5. It still has no scripts and none of our rules. But our program now told it more: that it is upstairs, which way the stairs go, and which answer it gave.</p>
+<p>The start was better. In the first run the mother in the game sent it back upstairs four times. This time once was enough. It set the clock after 1 minute 15 seconds, instead of 2 minutes 36 seconds.</p>
+<p>Then it got worse. The clock was set, but in 15 later turns it chose to go to the clock again. In the first run it did that once. It left the house after 4 minutes 23 seconds, instead of 3 minutes 34 seconds. It found the laboratory, and heard there that the professor was out. It never found him.</p>
+<p>We count a player as stuck when three turns in a row bring nothing new. That happened 13 times in 9 minutes 48 seconds. In the first run it had happened 3 times by then. So we stopped it. The first run got its Pokémon only after 11 minutes 59 seconds, so we cannot say that this one never would have.</p>
+<p>We looked at our own program first. This is what we found:</p>
+<ul><li>“Set the clock” still stood in up to three places in what we told it, after it was done. Our program did mark it as done. But the words were still there to read.</li><li>Its own notes were one of those places. It had written down that the clock must be set, and we kept showing it that.</li><li>Six times it wanted to press “up, then A” at the clock. Up was blocked, because the clock hangs there. So our program never pressed A, and did not say so.</li></ul>
+<p>Then we looked at its answers. We had kept 61 of its questions by then, and counted 25 wrong answers by fixed rules. 17 of the 25 were rows of three or more buttons, pressed in a menu or on another screen without waiting to see what each one did.</p>
+<p>One thing was better all the way: speed. An answer took 2.4 seconds on average, instead of 3.7. This time no other game ran beside it, and nobody else asked the AI. That is the likely reason, but we have not proved it.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Not in this run. Its last full round ended in the second town.</span></li><li class="bare"><strong>Script Raw</strong><span>Not in this run. Its last full round ended on the road outside town.</span></li><li class="ruled"><strong>Model Rules</strong><span>Not in this run. We stopped its last full round after 4 minutes 16 seconds.</span></li><li class="bare"><strong>Model Raw</strong><span>Back in its own house when we stopped it, after 9 minutes 48 seconds. No Pokémon this time.</span></li></ul>
+<h2>What changed</h2>
+<p>These changes were made at the end of this run or just after it, so they did not help it:</p>
+<ul><li>What is done is no longer told again as a request, and old notes about it are left out.</li><li>What the player answered at a thing now stands next to that thing.</li><li>A is now pressed when something blocks the step before it. If buttons are left out, the player is told.</li><li>In a menu, each line is now a move with a name. On screens without such lines it presses one button at a time.</li></ul>
+<p>We do not know yet whether this makes a whole run better.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>A better start is not a better run. When we mend one place, we have to look at the whole run again.</p>
+<p>These are two runs, with several things changed between them, and we were trying things out. Luck may be part of the difference. It proves nothing.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-29-2246-first-pokemon-no-script-no-rules.html"><span>The post before</span><strong>A first Pokémon, with no script and no rules</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
