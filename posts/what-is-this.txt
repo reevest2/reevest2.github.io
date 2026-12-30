@@ -10,4 +10,4 @@ We want to find out three things. Do clear rules make the scripts better? Does a
 - Small AI only: it chooses every step itself.
 - Both together: scripts do the everyday things, and the small AI chooses where the road forks. This kind is new.
 
-So far no player has come further than the second town and the roads around it. We post what works and what goes wrong. It is practice, not proof.
+So far the best players have won the first badge. We post what works and what goes wrong. It is practice, not proof.
