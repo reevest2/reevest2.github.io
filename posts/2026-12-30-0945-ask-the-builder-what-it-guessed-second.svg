@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="80" class="b">How the text gets better</text><text x="40" y="128" class="s soft">Each round, with a fresh builder</text>
+<rect x="114" y="190" width="132" height="168" rx="10" fill="#eaf1fb"/><path d="M138 226H222M138 260H222M138 294H198" stroke="#7f97b8" stroke-width="10" stroke-linecap="round"/><path d="M344 274H432M406 248L432 274L406 300" fill="none" stroke="#a9bbd4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="528" y="196" width="144" height="124" rx="22" fill="#a9bbd4"/><circle cx="570" cy="250" r="13" fill="#0a1526"/><circle cx="630" cy="250" r="13" fill="#0a1526"/><path d="M572 290H628" stroke="#0a1526" stroke-width="9" stroke-linecap="round"/><path d="M600 196V172" stroke="#a9bbd4" stroke-width="9"/><circle cx="600" cy="166" r="11" fill="#ffb52e"/><path d="M540 358a60 34 0 0 1 120 0Z" fill="#a9bbd4"/>
+<path d="M764 274H852M826 248L852 274L826 300" fill="none" stroke="#a9bbd4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="954" y="190" width="132" height="168" rx="10" fill="#ffb52e"/><text x="1020" y="300" class="b m" style="fill:#0a1526;font-size:92px">?</text>
+<text x="180" y="418" class="m">The text</text><text x="600" y="418" class="m">The builder</text><text x="1020" y="418" class="m">Its guesses</text>
+<path d="M1020 448V520H180V456M154 482L180 456L206 482" fill="none" stroke="#ffb52e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="578" class="s gold m">we answer them in the text</text>
+</svg>

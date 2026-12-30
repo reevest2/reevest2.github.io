@@ -1,0 +1,57 @@
+Title: Ask the builder what it had to guess
+Time: about 09:45, Eastern time
+Tag: Learning
+In one line: A third fresh AI rebuilt our player from a clearer text. Its list of 40 questions taught us more than its score.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the spec. The builder was a fresh AI too
+Picture: 40 dots, one for each question the builder wrote down. 17 are filled: those were true gaps in our text, and they are closed now.
+Second picture: The text goes to the builder. The builder gives back a list of its guesses. We answer them in the text, and the next round begins.
+
+## Where each player stands
+- Script Rules | gym | Two badges, playing for the third.
+- Script Raw | gym | Two badges, one of them with help from us. Playing for the third.
+- Combo Light | gym | Two badges, playing for the third.
+- Combo Raw | gym | Two badges, playing for the third.
+- Combo Middle | gym | Two badges, playing for the third.
+- Model Raw | town | No badge yet. It is on a new try.
+
+## What happened
+Earlier today we asked: [can a player be rebuilt from the spec alone?](2026-12-30-0810-rebuilt-from-the-spec-alone) A spec is a text that says what a thing must do. Two fresh AIs had built our player’s scripts from it, one after the other.
+
+Now a third one has done it, from a clearer text. It saw the text and nothing else. It wrote nine small scripts in about 9 minutes. Then we tried them:
+
+| | Right | Tried
+| Examples in the text | 197 | 197
+| Questions kept from the builder | 212 | 213
+| Real questions from recorded games, same answer as our own scripts | 2,324 | 2,324
+
+The builder before it got 134 of 156 kept-back questions right. But do not compare the two numbers. That builder had an older and less clear text, and fewer questions.
+
+The 2,324 look better than they are, too. Most of them cannot tell our old rules from our new ones. In 146 of them the newest rules do change something. There the answers were the same as well, all 146.
+
+So there was one miss. The text was not clear at that place. And the builder had told us so: that very place was on its list.
+
+That list is the best thing we got. We ask every builder to write down where the text left it guessing. This one wrote down 40 questions. 17 of them were true gaps in our text. One was a plain mistake of ours.
+
+One example from the list, in plain words. A rule speaks of the case that running away is possible. Does that also hold in a fight against a trainer? The builder had to pick an answer, and it wrote down which one.
+
+[second picture]
+
+Here is what this does not show:
+
+- The same worker wrote the text and the kept-back questions.
+- It shows that the text can be built from. It does not show that the player plays well.
+- These scripts have not played a game yet.
+
+## What changed
+Between the text of the builder before and this one:
+
+- The rules have an order. When two of them fit, the text says which one goes first.
+- There are examples at the unclear places.
+- Each word has one meaning.
+- Every question of the earlier builder is answered in the text.
+
+And since then, the 17 gaps that this builder found are closed.
+
+## What we learned
+- Ask the builder what it had to guess. That list finds the holes better than the score does. The score showed one miss, the list showed 17 gaps.
+- A high score can come from easy questions. Ask how many of them could have gone wrong at all.
