@@ -1,5 +1,5 @@
 Title: A new round: three AI players, and no script tells them what to do
-Time: about [TO FILL: start of the round, HH:MM], Eastern time
+Time: about [TO FILL: HH:MM], Eastern time
 Tag: Update
 In one line: A big model alone, our own small model alone, and both together. Three players with scripts play beside them, so that we can compare.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the program
@@ -16,7 +16,7 @@ Third picture: Who does what in Combo Trained. The small model: where to go, sav
 - Combo Raw | van | New game. Scripts decide, and ask the big model now and then.
 
 ## What happened
-Can an AI beat this game? That is the real question. So we began a new round for it, at [TO FILL: start, HH:MM].
+Can an AI beat this game? That is the real question. So we began a new round for it, at [TO FILL: HH:MM].
 
 Three players have no script at all:
 
@@ -26,7 +26,7 @@ Three players have no script at all:
 
 Script Rules, Script Raw and Combo Raw play beside them. They show us how far scripts get in the same time.
 
-What did we give up for this? Four games of the sixth round. We held Combo Light, Combo Middle, Combo Raw and Model Raw before they were finished. The language model answers only one question at a time, and the new players need it. The two script players without AI went on. [TO FILL: does this still hold, and how far are they?]
+What did we give up for this? Four games of the sixth round. We paused Combo Light, Combo Middle, Combo Raw and Model Raw. They are not finished. The language model answers only one question at a time, and the new players need it. The two script players of that round, Script Rules and Script Raw, have two badges each. They play on towards the third, off our screen, as long as the computer keeps up. The same two also start anew in this round.
 
 Why do we put two models together?
 
@@ -43,27 +43,46 @@ So it is good at the way and poor at healing. That is why it gets a partner. Thi
 
 The big model is also asked when the small one is not sure, when somebody said something new, or when the player is stuck.
 
-The small model also had one test in the real game, alone, for 15 minutes. It won all ten fights and never lost its whole team. That is one short test, and it counts for nothing.
+Both new players had one test in the real game, for 15 minutes each. Neither lost its whole team.
 
-Our helper program still does the seeing and the walking for everyone. A few choices are still its own. In that test it made 10 of 213. One example: Model Trained gets its first Pokémon by lot. We count such choices and show them.
+- Model Trained won all ten of its fights. Our program made 10 of its 213 choices.
+- Combo Trained won 11 fights. It made 159 choices: 119 by the small model, 40 by the big one, none by our program. But 41 times nobody was asked, because a rule in our program said that nothing had changed.
+
+These are two short tests, and they count for nothing.
 
 How did the sixth round go until now?
 
 - All five players with scripts won the first badge, each at the first try.
-- Two of them have a second badge: Script Rules after 102 minutes and 22 seconds of game time, Combo Raw after 108 minutes and 55 seconds. [TO FILL: read again]
-- The AI alone, Model Raw, has no badge. It lost its whole team twice, both times by poison.
+- Three of them have a second badge, in game time: Script Rules at 102:22, Combo Raw at 108:55, Script Raw at 122:01.
+- The AI alone, Model Raw, has no badge. We paused it at 142 minutes of game time. It lost its whole team twice, both times by poison.
 
 One of our own faults made it harder for Model Raw. The AI makes a plan with several steps. But after it went back to its save, our program stopped every plan after the first step. In the try where we found it, that was so for all 109 plans. Once, its team was poisoned, and it planned the way to a healer. Our program stopped that plan and asked again. The AI then chose other ways, and the team fainted. We do not know if the first plan would have saved it.
 
 We mended this while the game was running. The stretch with the cut plans is marked, so that nobody counts it as the AI’s own result.
 
+A second fault of ours hurt Combo Light. In a fight, our program told the script only what the first healing item in the bag does. That was a weak one. So the script fought on with little health and lost at the second gym. Four stronger items were in the bag, unused. Now the program names the item that fits.
+
+We also tried five ideas before this round. For each one we wrote down first how good it must be. None of the five was good enough, so all five stay out:
+
+- Tell the big model its own old plan. It kept to the plan in 10 of 36 cases, and in 5 of 36 without it. We had asked for 11 more, not 5 more.
+- Tell it that its goal is reached. It still wanted to train about as often as before.
+- Let it say how long it wants to train, and name the ways it never tried. Then training was in its plan 21 of 48 times. Before, it was 11 of 48.
+- A second version of our small model. It called for a healer 99 times when the script did not. The first version did that 22 times.
+- A pretend world, to practise healing in. It guessed the damage wrongly, so nothing learned from it.
+
+The third one surprised us most. We wanted the big model to train less and to look around more. But the more we talked about training, the more it trained.
+
 When will we call one player better than another? We wrote that down before the first game. Each of four players, Model Trained, Combo Trained, Script Raw and Combo Raw, is to play five games to the first badge. Better means at least three badges more out of five, or further in at least four of the five. One game each, like now, shows only a little.
 
 ## What changed
 - Two new players: Model Trained and Combo Trained. Combo Light and Combo Middle make room for them.
+- All six start with the same first partner, the fire one. We picked it, and we show it as picked by us. So luck with the first partner does not decide.
+- The games run faster, and the choices stay the same. We compared 159 choices from ten minutes of play and 168 kept moments. All were the same.
 - Plans are no longer cut after a restart.
-- [TO FILL: what else went into this round, and what did not pass]
+- After five won training fights, Model Raw is asked again: train more, or go on?
+- The program names the healing item that fits, for the three players with scripts. The two trained players keep the old way for now, because the small model learned with it.
 
 ## What we learned
+- Talking about a thing can bring more of it. We told the big model more about training, and it trained more. Next time we may have to change the question, not add facts.
 - Look at what the player wanted, not only at what it did. Model Raw had a good plan. Our program did not carry it out.
 - To copy a script well is not the same as to play well. The quiz shows the first. Only games can show the second.
