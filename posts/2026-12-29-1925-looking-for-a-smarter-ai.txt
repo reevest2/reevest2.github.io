@@ -1,0 +1,36 @@
+Title: Looking for a smarter AI
+Time: about 19:25
+Tag: Update
+In one line: A bigger AI made 17 good choices of 20, our small one 15. But it needed about 13 seconds for each, not under one.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Three AIs compared. Gemma 3: 15 good choices of 20, 0.6 seconds an answer. Nemotron 3 Nano: 17 of 20, 12.9 seconds an answer. Qwen4: not tested yet.
+
+## Where each player stands
+- Script Rules | lab | Its latest practice round ended in the laboratory. No Pokémon in that round.
+- Script Raw | town | It ended on the first road out of town, two seconds after it heard a call for help.
+- Model Rules | town | Out of the first house by itself, for the first time. No Pokémon yet.
+- Model Raw | town | Out of the first house by itself too, a minute earlier than Model Rules.
+
+## What happened
+Until now all four players used one small AI: Gemma 3, with 4 billion parameters. Those are the numbers it learned. It is quick, but it often sees a mistake and makes it again. Once it wrote that a person kept repeating the same words, and then it went on talking to that person.
+
+So we are trying bigger ones. They run on the same computer at home, like the small one.
+
+- Gemma 3 has 4 billion parameters and uses all of them for each word.
+- Nemotron 3 Nano, by NVIDIA, has 30 billion and uses about 3 billion for each word.
+- Qwen4, by Alibaba, has 35 billion and uses about 3 billion for each word. It came out this month.
+
+The last two are built as a team of experts: only a few of them work on each word. That makes a big AI quicker than its size suggests. But the big ones do not fit on our graphics card, which has 8 GB. Most of their parts have to wait in the slower main memory.
+
+We gave Gemma and Nemotron the same 20 saved moments from the game, without pictures. Gemma made 15 good choices, at 0.6 seconds each. Nemotron made 17, at 12.9 seconds each. That is one test of 20, so the gap of two may be luck.
+
+We also asked both about the person who keeps repeating the same words. Nemotron walked away 5 times out of 5. Gemma did so 7 times out of 25.
+
+## What changed
+- Nemotron is now writing new scripts for both script players. A new script is used only if it passes more tests than the old one.
+- After that all four play the same 10 minutes of game time again, with Nemotron.
+- Then Qwen4 gets the same 20 moments.
+- The AI that does best plays for a whole day.
+
+## What we learned
+One of our own rules seems to have made the small AI worse. It said: try the nearest thing or person you have not tried. Without that sentence Gemma walked away 12 times out of 25, with it only 7 times.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Looking for a smarter AI: Specforge</title>
+<meta name="description" content="A bigger AI made 17 good choices of 20, our small one 15. But it needed about 13 seconds for each, not under one.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag update">Update</span> <time datetime="2026-12-29">29 December 2026, about 19:25</time></p>
+<h1>Looking for a smarter AI</h1>
+<p class="intro">A bigger AI made 17 good choices of 20, our small one 15. But it needed about 13 seconds for each, not under one.</p>
+<a class="ep-pic" href="2026-12-29-1925-looking-for-a-smarter-ai.png"><img src="2026-12-29-1925-looking-for-a-smarter-ai.png" width="1200" height="630" alt="Three AIs compared. Gemma 3: 15 good choices of 20, 0.6 seconds an answer. Nemotron 3 Nano: 17 of 20, 12.9 seconds an answer. Qwen4: not tested yet."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Until now all four players used one small AI: Gemma 3, with 4 billion parameters. Those are the numbers it learned. It is quick, but it often sees a mistake and makes it again. Once it wrote that a person kept repeating the same words, and then it went on talking to that person.</p>
+<p>So we are trying bigger ones. They run on the same computer at home, like the small one.</p>
+<ul><li>Gemma 3 has 4 billion parameters and uses all of them for each word.</li><li>Nemotron 3 Nano, by NVIDIA, has 30 billion and uses about 3 billion for each word.</li><li>Qwen4, by Alibaba, has 35 billion and uses about 3 billion for each word. It came out this month.</li></ul>
+<p>The last two are built as a team of experts: only a few of them work on each word. That makes a big AI quicker than its size suggests. But the big ones do not fit on our graphics card, which has 8 GB. Most of their parts have to wait in the slower main memory.</p>
+<p>We gave Gemma and Nemotron the same 20 saved moments from the game, without pictures. Gemma made 15 good choices, at 0.6 seconds each. Nemotron made 17, at 12.9 seconds each. That is one test of 20, so the gap of two may be luck.</p>
+<p>We also asked both about the person who keeps repeating the same words. Nemotron walked away 5 times out of 5. Gemma did so 7 times out of 25.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Its latest practice round ended in the laboratory. No Pokémon in that round.</span></li><li class="bare"><strong>Script Raw</strong><span>It ended on the first road out of town, two seconds after it heard a call for help.</span></li><li class="ruled"><strong>Model Rules</strong><span>Out of the first house by itself, for the first time. No Pokémon yet.</span></li><li class="bare"><strong>Model Raw</strong><span>Out of the first house by itself too, a minute earlier than Model Rules.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>Nemotron is now writing new scripts for both script players. A new script is used only if it passes more tests than the old one.</li><li>After that all four play the same 10 minutes of game time again, with Nemotron.</li><li>Then Qwen4 gets the same 20 moments.</li><li>The AI that does best plays for a whole day.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>One of our own rules seems to have made the small AI worse. It said: try the nearest thing or person you have not tried. Without that sentence Gemma walked away 12 times out of 25, with it only 7 times.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-29-1814-the-first-pokemon.html"><span>The post before</span><strong>The first Pokémon</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

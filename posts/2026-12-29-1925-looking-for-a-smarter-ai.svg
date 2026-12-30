@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="74" class="b">The same 20 moments from the game</text>
+<text x="40" y="176">Gemma 3</text><text x="1160" y="176" class="s soft" style="text-anchor:end">0.6 seconds an answer</text>
+<rect x="40" y="198" width="1120" height="54" rx="12" fill="#1d3555"/><rect x="40" y="198" width="840" height="54" rx="12" fill="#5fd0d6"/><text x="60" y="238" class="s" style="fill:#0a1526">15 good choices of 20</text>
+<text x="40" y="336">Nemotron 3 Nano</text><text x="1160" y="336" class="s soft" style="text-anchor:end">12.9 seconds an answer</text>
+<rect x="40" y="358" width="1120" height="54" rx="12" fill="#1d3555"/><rect x="40" y="358" width="952" height="54" rx="12" fill="#ffb52e"/><text x="60" y="398" class="s" style="fill:#0a1526">17 good choices of 20</text>
+<text x="40" y="496">Qwen4</text><text x="1160" y="496" class="s soft" style="text-anchor:end">up next</text>
+<rect x="42" y="518" width="1116" height="54" rx="12" fill="none" stroke="#7f97b8" stroke-width="4" stroke-dasharray="14 10"/><text x="60" y="557" class="s soft">not tested yet</text>
+</svg>
