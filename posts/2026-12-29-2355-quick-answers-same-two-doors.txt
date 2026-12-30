@@ -1,0 +1,59 @@
+Title: Quick answers, and the same two doors
+Time: about 23:55
+Tag: Update
+In one line: Qwen4’s middle answer took 2.3 seconds. It went round between two doors, then reached the edge of town. We stopped it too early to know more.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Three doors in the first town, and how often Qwen4 went in. Its own house: 20 times. The neighbours’ house: 18 times. The laboratory: 5 times. Below: the professor was out in the grass.
+
+## Where each player stands
+- Script Rules | town | Not in this run. Its last full round ended in the second town.
+- Script Raw | town | Not in this run. Its last full round ended on the road outside town.
+- Model Rules | town | Not in this run. We stopped its last full round after 4 minutes 16 seconds.
+- Model Raw | house | Played by Qwen4 this time. Back in its own house when we stopped it, after 8 minutes 34 seconds. No Pokémon.
+
+## What happened
+Qwen4 played as Model Raw, with no scripts and none of our rules. No other player asked the AI at the same time. This is how quick it was, next to the two runs of Qwen3.5 tonight:
+
+| | Qwen4 | Qwen3.5, first run | Qwen3.5, second run
+| Middle answer | 2.3 s | 3.5 s | 2.5 s
+| Slowest answer | 6.3 s | 15.8 s | 4.2 s
+| Tokens a second, waiting included | 10.4 | 12.1 | 16.7
+| Tokens read for an answer | 1,178 | 1,048 | 1,258
+| Tokens written for an answer | 24 | 47 | 42
+| Answers in a minute of game time | 16.8 | 9.1 | 15.1
+
+All numbers but the slowest answer and the last line are the middle ones of all answers: 144 for Qwen4, 158 and 148 for Qwen3.5.
+
+So Qwen4 is not quicker with tokens. It is quick because it writes about half as many. We now ask for a reason of at most 8 words. Earlier this evening, with two players asking at once, its middle answer took 10.6 seconds.
+
+This build has more mends than the two runs of Qwen3.5 had.
+
+The start was the quickest of any player so far. It set the clock after 52 seconds and was out of the house after 1 minute 17 seconds. The best of Script Rules is 2 minutes 25 seconds. It had met the professor’s daughter after 2 minutes 4 seconds, and found the laboratory after 4 minutes 3 seconds.
+
+Then it went round and round. It walked into its own house 20 times and into the neighbours’ house 18 times. We counted it as stuck 25 times. Much of that was our fault:
+
+- It walked up to two signs, and our program never read them to it.
+- It was told that the professor lives next door. Our program marked every door that it knew in town as a match for that, its own front door too.
+- In the list of its last steps, both houses were only “wooden house door”. The list of places did say whose house each one was. But in the steps it could not see that it was going round.
+- It could see only its last 3 steps.
+
+Part of it was the AI. The neighbour had said that the professor is often out in the grass. That stood on its page in all 63 questions from 1 minute 42 seconds to 5 minutes 11 seconds, and it did not use it. After that it was gone: it had saved the game, and two lines about saving pushed the hint off its page. That was our fault again.
+
+Near the end it got further. After 8 minutes 23 seconds it stood at the north edge of town, one step from the road out. Somebody there had heard Pokémon outside, and asked it to go and look. It spoke to her once more, and then walked back to its own house. There we stopped it, 11 seconds after it had met her. That was too early. We do not know if it would have taken the road.
+
+In 5 turns its answer held no move that we could use. In 4 of them it named a door and left out the number. In the fifth it only thought aloud. One other answer made no sense at all, and it was asked again.
+
+## What changed
+These changes were made after the run:
+
+- Signs are read to the player when it walks up to them.
+- “Next door” no longer matches every door.
+- Doors are named by what is behind them.
+- The player gets a short history of where it has been, with the doors it used.
+
+We have not seen yet how it plays with them.
+
+## What we learned
+A quick answer helps only if the page in front of the player holds what it needs.
+
+This is one run, we were trying things out, and we stopped it too early to know how far it would have come.

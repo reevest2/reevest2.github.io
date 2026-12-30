@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">How often Qwen4 went in</text>
+<path d="M60 250L210 130L360 250Z" fill="#ff8a5c"/><rect x="85" y="250" width="250" height="180" fill="#27405f"/><rect x="155" y="290" width="110" height="140" rx="8" fill="#ffb52e"/><text x="210" y="380" class="b" style="text-anchor:middle;fill:#10243e">20</text><text x="210" y="480" class="s m">its own house</text>
+<path d="M450 250L600 130L750 250Z" fill="#7f97b8"/><rect x="475" y="250" width="250" height="180" fill="#27405f"/><rect x="545" y="290" width="110" height="140" rx="8" fill="#ffb52e"/><text x="600" y="380" class="b" style="text-anchor:middle;fill:#10243e">18</text><text x="600" y="480" class="s m">the neighbours</text>
+<path d="M840 250L990 130L1140 250Z" fill="#5fd0d6"/><rect x="865" y="250" width="250" height="180" fill="#27405f"/><rect x="935" y="290" width="110" height="140" rx="8" fill="#eaf1fb"/><text x="990" y="380" class="b" style="text-anchor:middle;fill:#10243e">5</text><text x="990" y="480" class="s m">the laboratory</text>
+<path d="M335 405C385 350 425 350 475 405" fill="none" stroke="#ffb52e" stroke-width="7" stroke-dasharray="14 10"/><use href="#mw" transform="translate(405 432) scale(1.7)"/>
+<path d="M40 590l9 -34l9 34l9 -42l9 42l9 -50l9 50l9 -34l9 34l9 -42l9 42l9 -50l9 50l9 -34l9 34l9 -42l9 42l9 -50l9 50l9 -34l9 34l9 -42l9 42l9 -50l9 50l9 -34l9 34l9 -42l9 42l9 -50l9 50" fill="none" stroke="#6fe0b4" stroke-width="6" stroke-linejoin="round"/><text x="345" y="585" class="s">Out in the grass: the professor</text>
+</svg>

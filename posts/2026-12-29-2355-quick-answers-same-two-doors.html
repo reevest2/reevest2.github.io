@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick answers, and the same two doors: Specforge</title>
+<meta name="description" content="Qwen4’s middle answer took 2.3 seconds. It went round between two doors, then reached the edge of town. We stopped it too early to know more.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag update">Update</span> <time datetime="2026-12-29">29 December 2026, about 23:55</time></p>
+<h1>Quick answers, and the same two doors</h1>
+<p class="intro">Qwen4’s middle answer took 2.3 seconds. It went round between two doors, then reached the edge of town. We stopped it too early to know more.</p>
+<a class="ep-pic" href="2026-12-29-2355-quick-answers-same-two-doors.png"><img src="2026-12-29-2355-quick-answers-same-two-doors.png" width="1200" height="630" alt="Three doors in the first town, and how often Qwen4 went in. Its own house: 20 times. The neighbours’ house: 18 times. The laboratory: 5 times. Below: the professor was out in the grass."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Qwen4 played as Model Raw, with no scripts and none of our rules. No other player asked the AI at the same time. This is how quick it was, next to the two runs of Qwen3.5 tonight:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Qwen4</th><th scope="col">Qwen3.5, first run</th><th scope="col">Qwen3.5, second run</th></tr></thead><tbody><tr><th scope="row">Middle answer</th><td>2.3 s</td><td>3.5 s</td><td>2.5 s</td></tr><tr><th scope="row">Slowest answer</th><td>6.3 s</td><td>15.8 s</td><td>4.2 s</td></tr><tr><th scope="row">Tokens a second, waiting included</th><td>10.4</td><td>12.1</td><td>16.7</td></tr><tr><th scope="row">Tokens read for an answer</th><td>1,178</td><td>1,048</td><td>1,258</td></tr><tr><th scope="row">Tokens written for an answer</th><td>24</td><td>47</td><td>42</td></tr><tr><th scope="row">Answers in a minute of game time</th><td>16.8</td><td>9.1</td><td>15.1</td></tr></tbody></table></div>
+<p>All numbers but the slowest answer and the last line are the middle ones of all answers: 144 for Qwen4, 158 and 148 for Qwen3.5.</p>
+<p>So Qwen4 is not quicker with tokens. It is quick because it writes about half as many. We now ask for a reason of at most 8 words. Earlier this evening, with two players asking at once, its middle answer took 10.6 seconds.</p>
+<p>This build has more mends than the two runs of Qwen3.5 had.</p>
+<p>The start was the quickest of any player so far. It set the clock after 52 seconds and was out of the house after 1 minute 17 seconds. The best of Script Rules is 2 minutes 25 seconds. It had met the professor’s daughter after 2 minutes 4 seconds, and found the laboratory after 4 minutes 3 seconds.</p>
+<p>Then it went round and round. It walked into its own house 20 times and into the neighbours’ house 18 times. We counted it as stuck 25 times. Much of that was our fault:</p>
+<ul><li>It walked up to two signs, and our program never read them to it.</li><li>It was told that the professor lives next door. Our program marked every door that it knew in town as a match for that, its own front door too.</li><li>In the list of its last steps, both houses were only “wooden house door”. The list of places did say whose house each one was. But in the steps it could not see that it was going round.</li><li>It could see only its last 3 steps.</li></ul>
+<p>Part of it was the AI. The neighbour had said that the professor is often out in the grass. That stood on its page in all 63 questions from 1 minute 42 seconds to 5 minutes 11 seconds, and it did not use it. After that it was gone: it had saved the game, and two lines about saving pushed the hint off its page. That was our fault again.</p>
+<p>Near the end it got further. After 8 minutes 23 seconds it stood at the north edge of town, one step from the road out. Somebody there had heard Pokémon outside, and asked it to go and look. It spoke to her once more, and then walked back to its own house. There we stopped it, 11 seconds after it had met her. That was too early. We do not know if it would have taken the road.</p>
+<p>In 5 turns its answer held no move that we could use. In 4 of them it named a door and left out the number. In the fifth it only thought aloud. One other answer made no sense at all, and it was asked again.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Not in this run. Its last full round ended in the second town.</span></li><li class="bare"><strong>Script Raw</strong><span>Not in this run. Its last full round ended on the road outside town.</span></li><li class="ruled"><strong>Model Rules</strong><span>Not in this run. We stopped its last full round after 4 minutes 16 seconds.</span></li><li class="bare"><strong>Model Raw</strong><span>Played by Qwen4 this time. Back in its own house when we stopped it, after 8 minutes 34 seconds. No Pokémon.</span></li></ul>
+<h2>What changed</h2>
+<p>These changes were made after the run:</p>
+<ul><li>Signs are read to the player when it walks up to them.</li><li>“Next door” no longer matches every door.</li><li>Doors are named by what is behind them.</li><li>The player gets a short history of where it has been, with the doors it used.</li></ul>
+<p>We have not seen yet how it plays with them.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>A quick answer helps only if the page in front of the player holds what it needs.</p>
+<p>This is one run, we were trying things out, and we stopped it too early to know how far it would have come.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-29-2336-fetching-from-a-slow-drive.html"><span>The post before</span><strong>The big AI was waiting for a slow drive</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
