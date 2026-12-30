@@ -1,0 +1,19 @@
+Headline: We marked a task as done, and kept showing it to the player.
+Number: 29
+Number means: Our example products have 32 tables that we had to write as if they decide something. By our own reading, 29 of them only look something up, such as a price. Only 3 decide.
+
+## What we learned today
+- Facts need a place of their own. The writer of a side experiment had 187 given values and kept them in files outside the spec, where no check of ours looks. We have agreed on a plain form for such facts. Our tools cannot read it yet.
+- Trying a tool for real finds what reading does not. The third real try of our own installed tool left nine small points. Each now has an answer, and some needed no new rule.
+- A rule that is a little too broad can be worse than no rule. In that experiment, copies of a small AI try to play an adventure game. One rule said: do what people asked of you last. The player read a notebook with tips and took it for a task. In 30 of its 153 answers it tried to save the game.
+- Writing and playing are two jobs. A bigger AI wrote good scripts for that game, but was too slow to play it live. A smaller one that fits on our graphics card answered much faster.
+
+## Something that surprised us
+A mend made the start better, and the rest got worse. We told one player more about where it was, and it set a clock in half the time. Then it went back to that clock in 15 later turns. Our program had marked the task as done, but still showed the words “set the clock” in up to three places. These were two practice runs, so luck may be part of it.
+
+## What broke, and what we did about it
+Much of what looked silly in the players was our own doing. Our list called a box a person, and one player tried to talk to it four times. All four games once stood nearly still, because games, script writing and tests shared one graphics card. Now we look at our own program and our own computer first. The box has its right name, and we count a round for nobody when a fault of ours spoiled it.
+
+## Picture
+Before: 32 tables in our example products, all written as decisions. Press the button to see what they really do.
+Dots: 29 only look something up | 3 decide something
