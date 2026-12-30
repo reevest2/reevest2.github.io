@@ -11,7 +11,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), site = dirname(here);
 const TAGS = { 'Update': 'update', 'Learning': 'learning', 'Our mistake': 'mistake', 'Milestone': 'milestone' };
-const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw' };
+const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw' };
+const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw']]; // a post tells of one of these groups, every player once
+const BARE = ['Script Raw', 'Model Raw', 'Combo Raw'];
 const STOPS = { van: 'Van', out: 'Just outside', house: 'House', town: 'First town', lab: 'Laboratory', gym: 'First gym', '?': 'Not noted' };
 const HOURS = { morning: '09:00', midday: '12:00', afternoon: '15:00', evening: '19:00' };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
@@ -41,7 +43,9 @@ function read(file) {
     post.when = `${Number(day[3])} ${MONTHS[day[2] - 1]} ${day[1]}, ${post.Time}`;
   }
   post.stands = (post.parts[PARTS[0]] ?? '').split('\n').filter(Boolean).map((l) => l.replace(/^- /, '').split('|').map((s) => s.trim()));
-  for (const player of Object.keys(PLAYERS)) if (post.stands.filter((s) => s[0] === player).length !== 1) wrong.push(`"${PARTS[0]}" needs one line for ${player}`);
+  post.group = LINEUPS.find((g) => g.length === post.stands.length && g.every((n) => post.stands.some((s) => s[0] === n)));
+  if (!post.group) wrong.push(`"${PARTS[0]}" needs one line for each of: ${LINEUPS.map((g) => g.join(', ')).join('; or: ')}`);
+  post.gaps = text.match(/\[TO FILL[^\]]*\]/g) ?? [];
   for (const s of post.stands) if (s.length !== 3 || !PLAYERS[s[0]] || !STOPS[s[1]]) wrong.push(`write "- Player | place | words", place one of: ${Object.keys(STOPS).join(', ')}. Not: ${s.join(' | ')}`);
   if (existsSync(join(here, `${name}.svg`)) && !post.Picture) wrong.push('it has its own drawing, so "Picture:" must say in words what is on it');
   return { ...post, wrong };
@@ -55,6 +59,8 @@ const FIGURES = `<defs><g id="page"><rect x="3" y="-15" width="12" height="14" r
 <g id="box"><path d="M-17-24H17V0H-17Z" fill="#d9a566"/><path d="M-17-24H17V-17H-17Z" fill="#b98243"/><path d="M-4-24H4V-10H-4Z" fill="#f3d9ae"/></g>
 <g id="van"><path d="M-60-60H20V0H-60ZM20-44H40L60-24V0H20Z" fill="#eaf1fb"/><path d="M27-37H37L50-23H27Z" fill="#12233b"/><circle cx="-36" r="12" fill="#7f97b8"/><circle cx="36" r="12" fill="#7f97b8"/></g></defs>
 <style>text{font:600 40px "Segoe UI",Roboto,system-ui,sans-serif;fill:#eaf1fb}.b{font-weight:700;font-size:48px}.s{font-size:34px}.gold{fill:#ffb52e}.soft{fill:#a9bbd4}.m{text-anchor:middle}</style>`;
+// the combo players: a head half square, half round. Only put in where it is used, so that the older pictures stay as they are
+const COMBO = `<defs><g id="half"><path d="M-11 0V-9a11 9 0 0 1 22 0V0Z"/><path d="M0-37V-17H-7a3 3 0 0 1-3-3V-34a3 3 0 0 1 3-3ZM0-37a10 10 0 0 1 0 20Z"/><path d="M-7-28h4M4-28h.01" stroke="#0a1526" stroke-width="3.8" stroke-linecap="round"/></g><g id="cb"><use href="#half" fill="#5fd0d6"/><use href="#page"/></g><g id="cw"><use href="#half" fill="#ff8a5c"/></g></defs>`;
 function road(post) {
   const keys = Object.keys(STOPS).filter((k) => k !== '?' || post.stands.some((s) => s[1] === '?')), w = 1140 / keys.length;
   let out = `<text x="40" y="78" class="b">Where each player stands</text><path d="M40 400H1160" stroke="#ffb52e" stroke-width="8" stroke-dasharray="26 16"/>`;
@@ -68,7 +74,7 @@ function road(post) {
 }
 function drawing(post) {
   const own = join(here, `${post.name}.svg`), body = existsSync(own) ? readFileSync(own, 'utf8').replace(/\r/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : road(post);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${FIGURES}<rect width="1200" height="630" fill="#0a1526"/>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${FIGURES}${/#c[bw]"/.test(body) ? COMBO : ''}<rect width="1200" height="630" fill="#0a1526"/>${body}</svg>`;
 }
 const words = (post) => post.Picture ?? `A road with the stops on it. ${post.stands.map((s) => `${s[0]}: ${STOPS[s[1]].toLowerCase()}`).join('. ')}.`;
 function browser() {
@@ -138,7 +144,7 @@ function postPage(p, before, after) {
 <section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
 ${paras(p.parts['What happened'])}
 <h2>Where each player stands</h2>
-<ul class="ep-four">${Object.keys(PLAYERS).map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${/Rules/.test(n) ? 'ruled' : 'bare'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
+<ul class="ep-four">${p.group.map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${BARE.includes(n) ? 'bare' : 'ruled'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
 <h2>What changed</h2>
 ${paras(p.parts['What changed'])}
 <p class="ep-by">Who made the change: ${esc(p['Changed by'])}</p>
@@ -176,6 +182,7 @@ const posts = readdirSync(here).filter((f) => f.endsWith('.txt') && f !== ABOUT)
 for (const [pattern, what] of NOT_ALLOWED) if (pattern.test(readFileSync(join(here, ABOUT), 'utf8'))) { console.error(`${ABOUT} holds ${what}. Nothing was made.`); process.exit(1); }
 const bad = posts.filter((p) => p.wrong.length);
 for (const p of bad) console.error(`${p.name}.txt\n${p.wrong.map((w) => `  - ${w}`).join('\n')}`);
+for (const p of posts) if (p.gaps?.length) console.log(`NOT READY, ${p.name}: ${p.gaps.join(' ')}`);
 if (bad.length) { console.error('Nothing was made.'); process.exit(1); }
 if (process.argv.includes('--check')) { console.log(`${posts.length} posts, nothing missing. It cannot tell whether the words are true.`); process.exit(0); }
 const book = join(here, 'pictures.json'), seen = existsSync(book) ? JSON.parse(readFileSync(book, 'utf8')) : {}, marks = {};

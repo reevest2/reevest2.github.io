@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts get places, the AI alone trains: Specforge</title>
+<meta name="description" content="Same game, same start, 20 minutes each. Both scripts reached the second town. The AI alone stayed near home, and one trained up to level 9.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-30">30 December 2026, about 00:55</time></p>
+<h1>Scripts get places, the AI alone trains</h1>
+<p class="intro">Same game, same start, 20 minutes each. Both scripts reached the second town. The AI alone stayed near home, and one trained up to level 9.</p>
+<a class="ep-pic" href="2026-12-30-0055-scripts-against-the-ai-alone.png"><img src="2026-12-30-0055-scripts-against-the-ai-alone.png" width="1200" height="630" alt="One road from the first town to the second. Both script players, level 7, are in the second town. Model Raw, level 9, trains in the grass beside the first town. Model Rules, level 7, stands at home."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Two players follow scripts and never ask an AI. Two have no scripts: Qwen4 decides each step. All four started a new game and played for 20 minutes of game time.</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Script Rules</th><th scope="col">Script Raw</th><th scope="col">Model Raw</th><th scope="col">Model Rules</th></tr></thead><tbody><tr><th scope="row">Out of the house</th><td>1:13</td><td>1:09</td><td>1:42</td><td>2:44</td></tr><tr><th scope="row">First Pokémon</th><td>3:57</td><td>4:30</td><td>6:34</td><td>4:37</td></tr><tr><th scope="row">Second town</th><td>5:48</td><td>8:57</td><td>no</td><td>no</td></tr><tr><th scope="row">First trainer beaten</th><td>12:52</td><td>16:24</td><td>no</td><td>no</td></tr><tr><th scope="row">Level at the end</th><td>7</td><td>7</td><td>9</td><td>7</td></tr><tr><th scope="row">Wild fights won</th><td>6</td><td>3</td><td>17</td><td>6</td></tr><tr><th scope="row">Times made well</th><td>2</td><td>3</td><td>7</td><td>4</td></tr><tr><th scope="row">Times stuck</th><td>1</td><td>0</td><td>27</td><td>44</td></tr></tbody></table></div>
+<p>The scripts got places. The AI alone never got further than the first town and the road beside it.</p>
+<p>But Model Raw trained the most. It won 17 wild fights, went home when its Pokémon was hurt, had it made well, and came back out. The scripts often ran away from wild Pokémon.</p>
+<p>Its luck goes up and down. In the round before, Model Raw was the fastest of all to a first Pokémon, after 3:41. This time it took 6:34.</p>
+<p>Part of the AI’s trouble was ours:</p>
+<ul><li>One of our rules told Model Rules to buy balls and healing items before it sets out. It did not say what to do in a town with no shop. The first town has none. In more than 100 of its turns the reason was that it needed such things, and it walked in and out of the same houses.</li><li>A plan of the AI stopped at each door. After every door it had to think again.</li></ul>
+<p>We compare game time only. In real time the scripts were done in about 9 minutes, because they never wait for an AI. Model Raw needed about 25 minutes, and Model Rules about 29.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>In a building in the second town, after 20 minutes. Level 7.</span></li><li class="bare"><strong>Script Raw</strong><span>In the second town, after 20 minutes. Level 7.</span></li><li class="ruled"><strong>Model Rules</strong><span>Still in the first town, after 20 minutes. Level 7.</span></li><li class="bare"><strong>Model Raw</strong><span>In a fight on the road beside the first town, after 20 minutes. Level 9.</span></li></ul>
+<h2>What changed</h2>
+<p>For this post we changed nothing. We only read what the four players did.</p>
+<p>The next round has players that mix the two: scripts for the everyday things, and the AI for the choices.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>This is what we think:</p>
+<ul><li>The AI is good while somebody in the game tells it what is next. After that it changes its mind. Four times Model Raw said that it was ready for the gym, and a few seconds later that it had to train more.</li><li>Scripts keep going. They try the next new place. But they understand little of what people in the game say.</li></ul>
+<p>So scripts are good at going on, and the AI is good at looking after its Pokémon.</p>
+<p>This is one run for each player, so chance plays a part.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0012-all-four-first-pokemon.html"><span>The post before</span><strong>All four have their first Pokémon</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

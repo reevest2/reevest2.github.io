@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Where they were after 20 minutes</text>
+<g transform="translate(0 -38)"><path d="M40 430H1160" stroke="#ffb52e" stroke-width="8" stroke-dasharray="26 16"/>
+<path d="M40 330L100 262L160 330Z" fill="#7f97b8"/><rect x="52" y="330" width="96" height="86" fill="#27405f"/><rect x="86" y="366" width="28" height="50" fill="#0a1526"/>
+<use href="#mr" transform="translate(212 416) scale(2.7)"/>
+<use href="#mw" transform="translate(420 416) scale(2.7)"/>
+<path d="M310 418l10 -38l10 38l10 -47l10 47l10 -56l10 56l10 -38l10 38l10 -47l10 47l10 -56l10 56l10 -38l10 38l10 -47l10 47l10 -56l10 56l10 -38l10 38l10 -47l10 47" fill="none" stroke="#6fe0b4" stroke-width="6" stroke-linejoin="round"/>
+<path d="M730 330L790 262L850 330Z" fill="#7f97b8"/><rect x="742" y="330" width="96" height="86" fill="#27405f"/><rect x="776" y="366" width="28" height="50" fill="#0a1526"/>
+<path d="M1040 330L1100 262L1160 330Z" fill="#7f97b8"/><rect x="1052" y="330" width="96" height="86" fill="#27405f"/><rect x="1086" y="366" width="28" height="50" fill="#0a1526"/>
+<use href="#sr" transform="translate(900 416) scale(2.7)"/><use href="#sw" transform="translate(995 416) scale(2.7)"/>
+<text x="212" y="280" class="s m">level 7</text>
+<text x="420" y="280" class="s m gold">level 9</text>
+<text x="948" y="280" class="s m">level 7</text>
+<text x="40" y="488" class="s">first town</text><text x="420" y="488" class="s m">in the grass</text><text x="948" y="488" class="s m">second town</text>
+</g><text x="40" y="566" class="s soft">Round heads: the AI alone. Square heads: scripts.</text>
+</svg>
