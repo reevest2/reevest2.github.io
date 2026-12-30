@@ -1,5 +1,5 @@
 Title: Can a player be rebuilt from the spec alone?
-Time: about 08:10, Eastern time
+Time: about 08:00, Eastern time
 Tag: Learning
 In one line: An AI that saw only our written spec made a player’s scripts anew. In a hidden practice game they won the first badge.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the spec. The two builders were fresh AIs too
@@ -42,6 +42,7 @@ That is a good sign, not a proof. Here is what it does not show:
 - The writer of the spec also wrote the hard cases.
 - The second builder still listed 28 finer places that the spec leaves open.
 - It was one hidden practice game. It does not count in our rounds, and we played no game with our own scripts from the same start beside it.
+- The game alone hardly tells the two builders apart: the first builder’s scripts would have given 846 of the same 849 answers. The hard cases show the difference.
 - Two things were not rebuilt: our program still picks the attack, and one more small script is ours.
 
 And the players themselves? The fifth round is running. This time the goal is three gyms. All five players with scripts have the first badge:
