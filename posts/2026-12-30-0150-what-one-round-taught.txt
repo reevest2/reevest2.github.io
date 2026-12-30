@@ -6,7 +6,7 @@ Changed by: Claude, the larger AI that built the program around the players
 Picture: The fastest time of any player for six steps, last round and this round. First Pokémon 3:50, now 3:33. Next town 5:30, now 5:10. First rival beaten 14:20, now 12:16. Pokédex 24:21, now 13:52. First catch 25:43, now 15:04. Third town 40:58, now 27:31.
 
 ## Where each player stands
-- Script Rules | town | Third town after 27:31. Further than any player before. Hangs in a fight since 52:14, by our fault.
+- Script Rules | town | Third town after 27:31. Further than any player before. Hung in a fight at 52:14, by our fault.
 - Combo Light | town | Third town after 31:46. Beat all 9 trainers it fought. Stopped at 46:10.
 - Combo Middle | lab | Beat the first rival after 18:32. Pokédex after 27:43, then three catches. Stopped at 31:42.
 - Combo Heavy | town | Next town after 6:45. Had not fought the rival yet. Stopped at 16:06.
@@ -28,7 +28,7 @@ The first rival is the one we called the first trainer until now. The best time 
 
 Four of the six beat the rival, after 12:16, 13:18, 15:07 and 18:32. Last round it was two. Nobody lost that fight this time. Combo Heavy and Model Raw had not fought the rival yet when we stopped them. We had started these two once more during the round, so they had less time.
 
-Script Rules got further than any player before. It won its first 12 fights against trainers, and its starter reached level 15. It crossed a forest, and was on the way to the town with the first gym. There it met its first fight of two against two. Our program did not know such fights, so the game has hung there since 52:14. That is our fault, not the player’s.
+Script Rules got further than any player before. It won its first 12 fights against trainers, and its starter reached level 15. It crossed a forest, and was on the way to the town with the first gym. There it met its first fight of two against two. Our program did not know such fights, so the game hung there at 52:14. That is our fault, not the player’s.
 
 Do our scripts do anything? We looked at all six after 11 minutes of game time:
 
@@ -48,12 +48,12 @@ Before this round:
 
 What we mend now:
 
-- Fights of two against two. Then Script Rules is meant to go on from where it hangs.
+- Fights of two against two. We kept the hung game, so that we can test on that very fight.
 - The scripts ran from easy fights and gave up levels. Script Rules ran from 27 of 46 wild fights. The new scripts fight the easy ones.
 - We found out why players stood still in the shop last round. They had opened a questionnaire, and our program did not know how to leave it.
 - The players that mix scripts and AI will ask the AI less, so they wait less.
 
-At 01:48 we stopped the other five, so that they can begin anew. Nobody has reached the first gym yet.
+At 01:48 we stopped the other five. All six begin a new game with what we learned. Nobody has reached the first gym yet.
 
 ## What we learned
 - One round of finding mistakes and mending them made the fastest player faster at every step. With one game each, luck plays a part too.
