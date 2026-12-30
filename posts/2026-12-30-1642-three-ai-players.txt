@@ -1,5 +1,5 @@
 Title: A new round: three AI players, and no script tells them what to do
-Time: about [TO FILL: HH:MM], Eastern time
+Time: about 16:42, Eastern time
 Tag: Update
 In one line: A big model alone, our own small model alone, and both together. Three players with scripts play beside them, so that we can compare.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the program
@@ -16,7 +16,7 @@ Third picture: Who does what in Combo Trained. The small model: where to go, sav
 - Combo Raw | van | New game. Scripts decide, and ask the big model now and then.
 
 ## What happened
-Can an AI beat this game? That is the real question. So we began a new round for it, at [TO FILL: HH:MM].
+Can an AI beat this game? That is the real question. So we began a new round for it, at 16:42.
 
 Three players have no script at all:
 
