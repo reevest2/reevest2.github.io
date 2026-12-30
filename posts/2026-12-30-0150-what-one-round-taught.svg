@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="70" class="b">One round of learning</text>
+<rect x="40" y="98" width="28" height="22" fill="#6b7f9e"/><text x="80" y="121" class="s soft">last round</text><rect x="290" y="98" width="28" height="22" fill="#ffb52e"/><text x="330" y="121" class="s gold">this round</text>
+<text x="40" y="192" class="s">First Pokémon</text><rect x="320" y="150" width="65" height="26" fill="#6b7f9e"/><rect x="320" y="180" width="60" height="26" fill="#ffb52e"/><text x="395" y="175" class="s soft">3:50</text><text x="390" y="206" class="s gold">3:33</text>
+<text x="40" y="264" class="s">Next town</text><rect x="320" y="222" width="93" height="26" fill="#6b7f9e"/><rect x="320" y="252" width="87" height="26" fill="#ffb52e"/><text x="423" y="247" class="s soft">5:30</text><text x="417" y="278" class="s gold">5:10</text>
+<text x="40" y="336" class="s">First rival</text><rect x="320" y="294" width="241" height="26" fill="#6b7f9e"/><rect x="320" y="324" width="207" height="26" fill="#ffb52e"/><text x="571" y="319" class="s soft">14:20</text><text x="537" y="350" class="s gold">12:16</text>
+<text x="40" y="408" class="s">Pokédex</text><rect x="320" y="366" width="410" height="26" fill="#6b7f9e"/><rect x="320" y="396" width="234" height="26" fill="#ffb52e"/><text x="740" y="391" class="s soft">24:21</text><text x="564" y="422" class="s gold">13:52</text>
+<text x="40" y="480" class="s">First catch</text><rect x="320" y="438" width="433" height="26" fill="#6b7f9e"/><rect x="320" y="468" width="254" height="26" fill="#ffb52e"/><text x="763" y="463" class="s soft">25:43</text><text x="584" y="494" class="s gold">15:04</text>
+<text x="40" y="552" class="s">Third town</text><rect x="320" y="510" width="690" height="26" fill="#6b7f9e"/><rect x="320" y="540" width="463" height="26" fill="#ffb52e"/><text x="1020" y="535" class="s soft">40:58</text><text x="793" y="566" class="s gold">27:31</text>
+<text x="40" y="612" class="s soft">Fastest player at each step, in minutes of game time.</text>
+</svg>

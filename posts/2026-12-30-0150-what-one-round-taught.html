@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second round of six: what one round of learning did: Specforge</title>
+<meta name="description" content="The second round was faster at every step we time. The third town came more than 13 minutes sooner. Nobody has a badge yet.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-30">30 December 2026, about 01:50</time></p>
+<h1>Second round of six: what one round of learning did</h1>
+<p class="intro">The second round was faster at every step we time. The third town came more than 13 minutes sooner. Nobody has a badge yet.</p>
+<a class="ep-pic" href="2026-12-30-0150-what-one-round-taught.png"><img src="2026-12-30-0150-what-one-round-taught.png" width="1200" height="630" alt="The fastest time of any player for six steps, last round and this round. First Pokémon 3:50, now 3:33. Next town 5:30, now 5:10. First rival beaten 14:20, now 12:16. Pokédex 24:21, now 13:52. First catch 25:43, now 15:04. Third town 40:58, now 27:31."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>After <a href="2026-12-30-0121-the-first-round-of-six.html">the first round of six</a> we mended our program and improved the scripts. Then all six began a new game. These are the fastest times of any player, in minutes and seconds of game time:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">Last round</th><th scope="col">This round</th><th scope="col">Fastest now</th></tr></thead><tbody><tr><th scope="row">First Pokémon</th><td>3:50</td><td>3:33</td><td>Combo Light</td></tr><tr><th scope="row">Next town</th><td>5:30</td><td>5:10</td><td>Combo Light</td></tr><tr><th scope="row">First rival beaten</th><td>14:20</td><td>12:16</td><td>Combo Light</td></tr><tr><th scope="row">Pokédex and balls</th><td>24:21</td><td>13:52</td><td>Combo Light</td></tr><tr><th scope="row">First catch</th><td>25:43</td><td>15:04</td><td>Combo Light</td></tr><tr><th scope="row">Third town</th><td>40:58</td><td>27:31</td><td>Script Rules</td></tr></tbody></table></div>
+<p>The first rival is the one we called the first trainer until now. The best time for that fight in all earlier rounds was 12:52. That is beaten too.</p>
+<p>Four of the six beat the rival, after 12:16, 13:18, 15:07 and 18:32. Last round it was two. Nobody lost that fight this time. Combo Heavy and Model Raw had not fought the rival yet when we stopped them. We had started these two once more during the round, so they had less time.</p>
+<p>Script Rules got further than any player before. It won its first 12 fights against trainers, and its starter reached level 15. It crossed a forest, and was on the way to the town with the first gym. There it met its first fight of two against two. Our program did not know such fights, so the game has hung there since 52:14. That is our fault, not the player’s.</p>
+<p>Do our scripts do anything? We looked at all six after 11 minutes of game time:</p>
+<ul><li>Each had one Pokémon, its starter, at level 6 or 7.</li><li>Model Raw is the small AI alone, with no scripts. It had won 7 wild fights. No player had won more.</li><li>But Model Raw was the only one that had not reached the next town.</li></ul>
+<p>Model Raw had not forgotten its goal: it named the gym again and again. But it kept turning back. It trained, got hurt, and walked home to heal four times.</p>
+<p>So far our scripts add direction, not strength. That is one game for each player. It is a hint, not proof.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Third town after 27:31. Further than any player before. Hangs in a fight since 52:14, by our fault.</span></li><li class="ruled"><strong>Combo Light</strong><span>Third town after 31:46. Beat all 9 trainers it fought. Stopped at 46:10.</span></li><li class="ruled"><strong>Combo Middle</strong><span>Beat the first rival after 18:32. Pokédex after 27:43, then three catches. Stopped at 31:42.</span></li><li class="ruled"><strong>Combo Heavy</strong><span>Next town after 6:45. Had not fought the rival yet. Stopped at 16:06.</span></li><li class="bare"><strong>Combo Raw</strong><span>Beat the first rival after 15:07. No Pokédex yet. Stopped at 30:23.</span></li><li class="bare"><strong>Model Raw</strong><span>First Pokémon after 3:52. Did not reach the next town. Stopped at 11:22.</span></li></ul>
+<h2>What changed</h2>
+<p>Before this round:</p>
+<ul><li>After the rival, the scripts with our rules now go straight back to where they were sent. Script Rules needed 2:18 from the rival to the Pokédex, and Combo Light 1:36. Last round they needed about 10 and 18 minutes.</li><li>It did not work for everybody. Combo Middle has the same script and still took about 9 minutes.</li></ul>
+<p>What we mend now:</p>
+<ul><li>Fights of two against two. Then Script Rules is meant to go on from where it hangs.</li><li>The scripts ran from easy fights and gave up levels. Script Rules ran from 27 of 46 wild fights. The new scripts fight the easy ones.</li><li>We found out why players stood still in the shop last round. They had opened a questionnaire, and our program did not know how to leave it.</li><li>The players that mix scripts and AI will ask the AI less, so they wait less.</li></ul>
+<p>At 01:48 we stopped the other five, so that they can begin anew. Nobody has reached the first gym yet.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<ul><li>One round of finding mistakes and mending them made the fastest player faster at every step. With one game each, luck plays a part too.</li><li>Knowing where to go back to saved the most time.</li><li>Each new place shows us something that our program does not know yet.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0121-the-first-round-of-six.html"><span>The post before</span><strong>The first round of six: who got how far</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
