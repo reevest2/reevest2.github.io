@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three players with three badges: Specforge</title>
+<meta name="description" content="Three of six have the third badge, one of them without our rules. Much of what slowed them down was our own fault.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag update">Update</span> <time datetime="2026-12-30">30 December 2026, about 12:30, Eastern time</time></p>
+<h1>Three players with three badges</h1>
+<p class="intro">Three of six have the third badge, one of them without our rules. Much of what slowed them down was our own fault.</p>
+<a class="ep-pic" href="2026-12-30-1230-three-players-with-three-badges.png"><img src="2026-12-30-1230-three-players-with-three-badges.png" width="1200" height="630" alt="One line of game time for each player, with a shield for each badge. Third badge: Script Rules 297:23, Combo Light 314:04, Script Raw 373:49 with help by hand. Combo Middle and Combo Raw have two badges and still try for the third. Model Raw has none and is in its fifth game."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Since our post on <a href="2026-12-30-1055-the-first-third-badge.html">the first third badge</a>, two more players have it. Combo Light won it at 314:04 of game time. Script Raw won it at 373:49. It is the first one without our rules, and it lost no health at all in that fight.</p>
+<p>Combo Middle and Combo Raw have two badges. Model Raw, the AI with no scripts, has none.</p>
+<p>Now the plain part. Three things that slowed the players down were our fault:</p>
+<ul><li>We stopped their creatures from growing up. In this game a creature can change into a stronger form. On that screen our program did not know what it saw, so it tried one button after the other. One of those buttons stops the change. It hit four of the five players with scripts, and we did not notice. We were told by the person watching.</li><li>We took small talk for errands. Somebody says in passing where a visitor is surely going. Our program wrote that down as something to do. A player’s list of where to go holds twenty places, and it filled up with ways to that one town. That held three players away from the third gym.</li><li>We left a tool in the bag. The players had a move that breaks rocks, and rocks lay in the road. But nothing in our program linked the move to the rock. So it lay there unused.</li></ul>
+<p>Is it a race, then? No, and not a fair one:</p>
+<ul><li>We mended the program while they played, and each player got the mends at another point of its game. The mend for the small talk reached Script Raw 23 seconds of game time before its fight with the third leader.</li><li>Script Raw also got help by hand twice, long before that.</li></ul>
+<p>And what speaks against our rules? This does:</p>
+<ul><li>Script Raw plays without them, and it got there too.</li><li>It lost less health in the leader’s fight: none. Script Rules lost 120 and was healed on the way. Combo Light lost 17.</li><li>We have a new idea for the rules: a team of six strong ones, not one strong one. In its first practice it lost, narrowly, to the second leader.</li></ul>
+<p>But our own fault sits in that comparison too. Script Raw’s fighter had already changed into its stronger form. The fighters of Script Rules and Combo Light had not. All three were at level 37. So we cannot say how much was the player and how much was the form.</p>
+<p>One game each proves nothing, for our rules or against them.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Three badges, the third at 297:23. It plays on.</span></li><li class="bare"><strong>Script Raw</strong><span>Three badges, the third at 373:49. We helped it by hand on the way. It plays on.</span></li><li class="ruled"><strong>Combo Light</strong><span>Three badges, the third at 314:04. It plays on.</span></li><li class="bare"><strong>Combo Raw</strong><span>Two badges, still trying for the third.</span></li><li class="ruled"><strong>Combo Middle</strong><span>Two badges, still trying for the third.</span></li><li class="bare"><strong>Model Raw</strong><span>No badge. It is in its fifth game.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>A creature that changes its form is no longer stopped.</li><li>What somebody says about the place you are already in is no longer an errand.</li><li>Ways to one and the same place can no longer fill the whole list.</li><li>A thing in the way is now linked to the move that removes it, once the player has heard what the move does.</li></ul>
+<p>What comes next? A new start for all six, with everything we learned today. The player without scripts gets a notebook of its own. It may also save its game, which it could not do before its first badge until now. So its new times will not compare with its old ones.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the program</p>
+<h2>What we learned</h2>
+<p>These hold for writing a spec as well:</p>
+<ul><li>Not everything somebody says is something to do. A spec should mark what is a task and what is only talk.</li><li>Say who a sentence is about.</li><li>“Tried” must mean “reached”.</li><li>Never answer an unknown screen by trying buttons. Stop, and say that you do not know it.</li><li>Let somebody watch. The stopped change was seen by a person, not by our checks.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-1055-the-first-third-badge.html"><span>The post before</span><strong>The first third badge</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

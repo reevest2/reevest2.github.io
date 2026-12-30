@@ -12,4 +12,4 @@ There are six players. Three have our 26 short rules, three have not:
 - Combo Light, Combo Middle (both with rules) and Combo Raw (without): scripts play, and ask the small AI now and then.
 - Model Raw (without rules): the small AI alone chooses every step.
 
-In the fifth round, all five players with scripts have won two badges, one of them with help from us. The goal is three, and Script Rules was the first to reach it. We post what works and what goes wrong. It is practice, not proof.
+In the fifth round, all five players with scripts have won two badges, one of them with help from us. The goal is three. Script Rules was the first to reach it, and Combo Light and Script Raw have reached it too. We post what works and what goes wrong. It is practice, not proof.
