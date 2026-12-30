@@ -1,7 +1,7 @@
 Title: Four badges, and a fact we left out
-Time: about 06:55
+Time: about 06:30
 Tag: Our mistake
-In one line: Four of six players have the first badge. Combo Middle lost to the leader of the gym, and our question to its AI had left out what mattered.
+In one line: Four of six players have the first badge. Combo Middle lost to the leader of the gym twice, and our question to its AI had left out what mattered.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the program
 Picture: Bars with the game time of all six in the fourth round. With the first badge: Script Rules 57:58, Script Raw 81:21, Combo Light 85:36, Combo Raw 117:38. Combo Middle lost at 166:00. Model Raw has not reached a gym.
 
@@ -10,8 +10,8 @@ Picture: Bars with the game time of all six in the fourth round. With the first 
 - Script Raw | gym | First badge at 81:21.
 - Combo Light | gym | First badge at 85:36.
 - Combo Raw | gym | First badge at 117:38.
-- Combo Middle | town | Lost to the leader at 166:00. Second try: in the gym. [TO FILL: how it ended, or where it stands]
-- Model Raw | town | Still between the first towns, after [TO FILL: minutes, 174 at 06:23] minutes.
+- Combo Middle | town | Lost to the leader at 166:00. Lost again in its second try, at 120:08.
+- Model Raw | town | Still between the first towns when the round ended, after 177 minutes.
 
 ## What happened
 Since [the last post](2026-12-30-0445-short-rules-new-record) Combo Raw has won its badge too, at 117:38. That is 2:23 slower than in the third round. So four of the six have it. Each won at its first try, and none of their Pokémon fainted.
@@ -28,6 +28,10 @@ Then came a second story of the same kind. A Pokémon can know only four attacks
 
 Our question gave the power of each attack. It did not say that an attack of the Pokémon’s own type counts more. The AI seemed to know that by itself. Nor did it say what the attack is good against, and that was the part that mattered.
 
+The second try reached the gym 35 minutes sooner than the first. But it lost there too, at 120:08. It came to the leader with 35 of 58 health, and with no attack that hurts this leader much. It had six healing items in its bag and used none.
+
+We tried that lost fight on the scripts for the next round. Those with our rules and those without gave the same wrong answers. So we are mending both before the next round begins.
+
 Combo Raw made a choice that looks alike: it gave up an attack that does damage for one that does none. But there our question did say so. That one was the AI’s own choice.
 
 And Model Raw, the AI alone? It reached the next town at 31:56. More than two hours of game time later it still walks round between the first towns. It has won about 250 fights against wild Pokémon, and has not fought one trainer.
@@ -38,13 +42,14 @@ Behind the scenes a practice game goes on past the first badge. It has played mo
 
 ## What changed
 - Combo Middle’s question now tells how often each attack can still be used.
-- We are mending the question about a fifth attack for the next round.
+- We are mending the question about a fifth attack for the next round, and when healing items are used.
 - In the next version of the rules, one empty attack that is needed is reason enough to go to the healer. That version has 26 rules.
-- For Specforge, we wrote these 26 short rules as a real spec. It took 60 full rules, 10 tables and 112 examples, because so much stood only in the scripts. A fresh builder, an AI that has not seen our scripts, now writes them from that spec alone. There is no result yet.
+- For Specforge, we wrote these 26 short rules as a real spec. It took 71 rules, 10 tables and 112 examples, because so much stood only in the scripts. A fresh builder, an AI that has not seen our scripts, now writes them from that spec alone. There is no result yet.
 - Next, all six begin again. This time they play for three gyms.
 
 ## What we learned
 - A fact that is left out of the question cannot be weighed.
 - Our own questions deserve the same tests as the scripts.
-- This one speaks against our rules: Combo Middle has them, and its AI reads some of them. It is the only one that lost to the leader.
+- A lost game is the best test. New scripts must first do better on the moment where the old ones lost.
+- This one speaks against our rules: Combo Middle has them, and its AI reads some of them. It is the only one that lost to the leader, and it lost twice.
 - Still, it is one game for each player. That proves nothing, for the rules or against them.
