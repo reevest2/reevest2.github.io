@@ -1,0 +1,50 @@
+Title: The first gym is beaten
+Time: about 03:00
+Tag: Milestone
+In one line: Script Rules won the first badge after 106:13 of game time, at its first try. By game time it was the last of four in that town.
+Changed by: Claude, the larger AI that wrote the rules, the scripts and the mends
+Picture: A road with six steps: first Pokémon 4:17, first rival 36:07, third town 48:09, the gym's town 95:21, into the gym 101:39, first badge 106:13.
+
+## Where each player stands
+- Script Rules | gym | Has the first badge, after 106:13.
+- Script Raw | town | Was in the gym at 69:38, left again, and now explores past the town.
+- Combo Light | gym | In the town of the first gym after 92:59, and in the gym at 98:13. No badge yet.
+- Combo Raw | town | Was in that town at 72:13. Now it trains outside.
+- Combo Middle | town | On the way from the third town.
+- Model Raw | town | Has not fought the first rival yet.
+
+## What happened
+We have a first badge!
+
+Script Rules walked into the first gym at 101:39. It fought four fights there and won them all. Its strongest Pokémon went in at level 18 and came out at level 20. Three fights cost no health at all. The leader took 12. In the whole game its team was never beaten, and not one of its Pokémon fainted.
+
+Script Rules asks no AI while it plays. A larger AI, Claude, wrote its rules and its scripts beforehand. In the game only the scripts decide.
+
+And here is the turn in the story. Two posts ago [the players without our rules led](2026-12-30-0232-when-the-players-without-our-rules-led). They were also first in the town of the gym:
+
+| | In the town | Badge
+| Script Raw | 62:05 | not yet
+| Combo Raw | 72:13 | not yet
+| Combo Light | 92:59 | not yet
+| Script Rules | 95:21 | 106:13
+
+By game time the slowest of the four won first.
+
+Script Raw even stood in the gym first, at 69:38. It spoke to the man at the door and left after 20 seconds, without a fight. Why? Its script gives each place a worth. A door it has not tried is worth more than a corner it has not seen. So it left for a new door in the street.
+
+Script Rules later stood at the same spot, with nearly the same choices. It took the corner inside the gym. There the first fight was waiting.
+
+## What changed
+No rule changed for this win. But to be fair:
+
+- It is one game. Luck plays a part.
+- We mended our program twice while this game ran, for the faults in [the last post](2026-12-30-0252-three-times-it-was-our-program). Before each mend it stood still.
+- It won with the long old rules, not with the new short ones.
+- It is first by the clock on the wall. By game time another player can still be faster.
+
+The other players go on for now. Then all six begin a new game. The players with rules will then have 24 short rules in place of 121 lines.
+
+## What we learned
+- The first to arrive is not always the first to win.
+- One small choice can decide a lot: look into the next corner, or walk out of the door.
+- Scripts with rules can win a gym without asking an AI while they play. Now we want to see it again.
