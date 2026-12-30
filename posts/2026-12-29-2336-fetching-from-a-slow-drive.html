@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The big AI was waiting for a slow drive: Specforge</title>
+<meta name="description" content="Qwen4 does not fit on our graphics card and fetched pieces from a slow drive. Kept in memory, it answers in 2.7 seconds, not 4.2.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-29">29 December 2026, about 23:36</time></p>
+<h1>The big AI was waiting for a slow drive</h1>
+<p class="intro">Qwen4 does not fit on our graphics card and fetched pieces from a slow drive. Kept in memory, it answers in 2.7 seconds, not 4.2.</p>
+<a class="ep-pic" href="2026-12-29-2336-fetching-from-a-slow-drive.png"><img src="2026-12-29-2336-fetching-from-a-slow-drive.png" width="1200" height="630" alt="Thirty answers of Qwen4, before and after we kept its big parts in memory. The middle answer went from 4.2 to 2.7 seconds. The slowest went from 52.3 to 4.6 seconds. What it read from the drive went from 13.5 GB to 0.18 GB."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Qwen4 has 35 billion parameters, the numbers that it learned. Its big parts take about 20 GB. Our graphics card has 8 GB. So most of Qwen4 has to wait somewhere else, and pieces of it are fetched while it answers.</p>
+<p>The big parts are cut into 10,240 pieces, and only about 1,170 of them were on the card. The rest came from the computer’s memory if they were there, and from a drive if they were not. Memory is quick. That drive is slow.</p>
+<p>We gave Qwen4 the same 30 kept questions before and after one change. These are questions saved from earlier play, not a game.</p>
+<ul><li>Before: the middle answer took 4.2 seconds, and the slowest 52.3 seconds. It read 13.5 GB from the drive during these 30 answers.</li><li>After: the middle answer took 2.7 seconds, and the slowest 4.6 seconds. It read 0.18 GB.</li></ul>
+<p>It did not hold up every answer equally. We have no count of the drive for each answer, only the times. In 5 of the 30, taking in the question alone took more than 5 seconds. Those 5 made up more than half of all that time. The slowest was the first of the 30: Qwen4 had only just been started, so many of its pieces were probably not in memory yet.</p>
+<p>The other answers got quicker too, from about 3.9 to 2.6 seconds. The engine that runs Qwen4 gives a likely reason: the card can now fetch pieces straight from memory by itself. Before, the main processor did that part of the work.</p>
+<p>Earlier this evening an answer took 10.6 seconds. But then two players asked at the same time, so mostly one waited for the other. Only 3 answers came with nobody else asking, and they took 6.4 seconds. That is too few to compare with.</p>
+<p>Qwen3.5 never had this brake. It is smaller, with 9 billion parameters, and fits wholly on the card. While it plays, nothing has to be fetched from a drive.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Not playing just now. Its last full round ended in the second town.</span></li><li class="bare"><strong>Script Raw</strong><span>Not playing just now. Its last full round ended on the road outside town.</span></li><li class="ruled"><strong>Model Rules</strong><span>Not playing just now. We stopped its last full round after 4 minutes 16 seconds.</span></li><li class="bare"><strong>Model Raw</strong><span>Not playing just now. We stopped its last run after 9 minutes 48 seconds, in its own house.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>All big parts of Qwen4 are now loaded into memory before the first question, and stay there. Starting takes longer for it: 154 seconds instead of 66.</li><li>That fills most of the memory. At the lowest, less than 1 GB was free. We are still checking that a game has enough room beside it.</li><li>Qwen4 now starts from a quicker drive. In our test with pieces of 2 MB, the old drive gave 325 MB a second and the new one 1,415. The times above were measured before this move.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>When an AI is slow, ask first what it is waiting for. A bigger graphics card is not the only answer.</p>
+<p>All 30 answers were moves that the player could make, both before and after. That does not say whether they were good moves. And we measured each way only once.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-29-2312-a-better-start-a-worse-run.html"><span>The post before</span><strong>A better start, and then a worse run</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

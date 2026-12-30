@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Qwen4, 30 answers</text><text x="690" y="150" class="s soft" style="text-anchor:middle">before</text><text x="1010" y="150" class="s gold" style="text-anchor:middle">kept in memory</text>
+<rect x="40" y="176" width="1120" height="118" rx="16" fill="#27405f"/><rect x="860" y="176" width="300" height="118" rx="16" fill="#ffb52e"/><text x="70" y="248" class="s">middle answer</text><text x="690" y="252" class="b" style="text-anchor:middle">4.2 s</text><text x="1010" y="252" class="b" style="text-anchor:middle;fill:#10243e">2.7 s</text>
+<rect x="40" y="318" width="1120" height="118" rx="16" fill="#27405f"/><rect x="860" y="318" width="300" height="118" rx="16" fill="#ffb52e"/><text x="70" y="390" class="s">slowest answer</text><text x="690" y="394" class="b" style="text-anchor:middle">52.3 s</text><text x="1010" y="394" class="b" style="text-anchor:middle;fill:#10243e">4.6 s</text>
+<rect x="40" y="460" width="1120" height="118" rx="16" fill="#27405f"/><rect x="860" y="460" width="300" height="118" rx="16" fill="#ffb52e"/><text x="70" y="532" class="s">read from the drive</text><text x="690" y="536" class="b" style="text-anchor:middle">13.5 GB</text><text x="1010" y="536" class="b" style="text-anchor:middle;fill:#10243e">0.18 GB</text>
+</svg>
