@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six players, from no AI to all AI: Specforge</title>
+<meta name="description" content="Six players start a new game. One never asks the AI, one asks it everything, and four stand in between. How much AI is right?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag update">Update</span> <time datetime="2026-12-30">30 December 2026, about 00:58</time></p>
+<h1>Six players, from no AI to all AI</h1>
+<p class="intro">Six players start a new game. One never asks the AI, one asks it everything, and four stand in between. How much AI is right?</p>
+<a class="ep-pic" href="2026-12-30-0058-six-players-one-ai.png"><img src="2026-12-30-0058-six-players-one-ai.png" width="1200" height="630" alt="Six players on a line from no AI to all AI: Script Rules, Combo Light, Combo Middle and Combo Raw at the same spot, Combo Heavy, Model Raw. Blue has our rules, orange does not."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Six players started a new game at about 00:55, all at once. We looked at 00:58:</p>
+<ul><li>Script Rules was out of the house after 1:13 of game time. It had its first Pokémon after 3:50, and reached the second town after 5:53.</li><li>Combo Light was out of the house after 1:15, and had its first Pokémon after 4:01.</li><li>The other four were still in the first house. That does not mean that they are slow. They ask the AI more often and wait in line, so only 1:04 to 1:20 of their game time had gone by.</li></ul>
+<p>Why mix scripts and AI? In the last post <a href="2026-12-30-0055-scripts-against-the-ai-alone.html">the scripts got places, and the AI alone trained near home</a>. Now we want to see what the two can do together.</p>
+<p>Four of the players are new. A combo player has scripts for the everyday things. At some spots it stops and asks the small AI on our PC what to do:</p>
+<ul><li>Light asks when it is stuck, and when somebody in the game wants something new.</li><li>Middle also asks in a new place, when a goal is over, and before it sets out: train, shop or heal first?</li><li>Heavy also asks in hard fights and in shops.</li></ul>
+<p>Each pair can tell us something:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">We compare</th><th scope="col">To find out</th></tr></thead><tbody><tr><th scope="row">Combo Middle and Combo Raw</th><td>Do our rules help?</td></tr><tr><th scope="row">Light, Middle and Heavy</th><td>How much AI is right?</td></tr><tr><th scope="row">The combos and Script Rules</th><td>Does the AI help at all?</td></tr><tr><th scope="row">The combos and Model Raw</th><td>Do scripts help the AI?</td></tr></tbody></table></div>
+<p>There is one AI on one PC. It answers one question at a time, and the players take equal turns. We compare by game time, and a game stands still while it waits. So waiting in line does not count against a player.</p>
+<p>These are the best times in the rounds so far, in minutes and seconds of game time:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Time to beat</th><th scope="col">Game time</th><th scope="col">Held by</th></tr></thead><tbody><tr><th scope="row">Out of the house</th><td>1:09</td><td>Script Raw</td></tr><tr><th scope="row">First Pokémon</th><td>3:41</td><td>Model Raw</td></tr><tr><th scope="row">Second town</th><td>5:48</td><td>Script Rules</td></tr><tr><th scope="row">First trainer beaten</th><td>12:52</td><td>Script Rules</td></tr></tbody></table></div>
+<p>Nobody has reached the third town yet.</p>
+<p>The rules of this round are new:</p>
+<ul><li>The players play toward the first gym. There is no time limit.</li><li>Nobody saves before the gym is beaten.</li><li>A player starts a new game when it loses, or when it finds nothing new for 30 minutes of game time. A gained level counts as new. The new game knows nothing of the last one.</li><li>We change nothing while they play.</li><li>We still write down the score after 20 minutes of game time.</li></ul>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Never asks the AI. Its scripts were written from our rules. In the second town at 00:58.</span></li><li class="ruled"><strong>Combo Light</strong><span>The same scripts. Asks the AI a little. On the road beside the first town at 00:58, with its first Pokémon.</span></li><li class="ruled"><strong>Combo Middle</strong><span>The same scripts. Asks more often. Still in the first house at 00:58.</span></li><li class="ruled"><strong>Combo Heavy</strong><span>The same scripts. Asks a lot. Still in the first house at 00:58.</span></li><li class="bare"><strong>Combo Raw</strong><span>Scripts written without our rules. Asks at the same spots as Combo Middle. Still in the first house at 00:58.</span></li><li class="bare"><strong>Model Raw</strong><span>No scripts and no rules. The AI decides everything. Still in the first house at 00:58.</span></li></ul>
+<h2>What changed</h2>
+<p>Before this round we mended our own mistakes:</p>
+<ul><li>Saving ended a player’s game. Now a player can save and play on.</li><li>Model Raw wanted to talk to its mother in the game, who makes the team well again. It asked for that 14 times in one round, and our program did not do it. Now it does.</li><li>Buying in a shop never worked. Our program did not let the shop finish its question. Now it does.</li><li>A plan stopped at the first door. A player that wanted to go home and then talk to its mother got home, and the talk never came. Now the plan goes on.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>Nothing yet: the round has only begun. Each player gets only a few tries, so chance plays a part.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0055-scripts-against-the-ai-alone.html"><span>The post before</span><strong>Scripts get places, the AI alone trains</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

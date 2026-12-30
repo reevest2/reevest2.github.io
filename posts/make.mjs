@@ -98,7 +98,8 @@ function takePicture(svg, png) {
 /* the pages */
 const cells = (l) => l.replace(/^\| ?/, '').split('|').map((c) => esc(c.trim()));
 const table = (b) => { const [head, ...rows] = b.split('\n').map(cells); return `<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map((c, i) => (i || c ? `<th scope="col">${c}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`; }; // a block whose lines begin with "|"; the first line is the head
-const paras = (t) => t.split(/\n\s*\n/).map((b) => (/^\|/.test(b) ? table(b) : /^- /.test(b) ? `<ul>${b.split(/\n(?=- )/).map((l) => `<li>${esc(l.slice(2).replace(/\n/g, ' '))}</li>`).join('')}</ul>` : `<p>${esc(b.replace(/\n/g, ' '))}</p>`)).join('\n');
+const LINK = /\[([^\]\n]+)\]\(([a-z0-9-]+)\)/g; // [words](name of a post): a link to that post
+const paras = (t) => (t.split(/\n\s*\n/).map((b) => (/^\|/.test(b) ? table(b) : /^- /.test(b) ? `<ul>${b.split(/\n(?=- )/).map((l) => `<li>${esc(l.slice(2).replace(/\n/g, ' '))}</li>`).join('')}</ul>` : `<p>${esc(b.replace(/\n/g, ' '))}</p>`)).join('\n')).replace(LINK, '<a href="$2.html">$1</a>');
 const tag = (p) => `<span class="ep-tag ${TAGS[p.Tag]}">${p.Tag}</span>`;
 function page(up, title, about, main, scripts = '') {
   return `<!doctype html>
@@ -180,6 +181,7 @@ ${posts.map((p) => `<li data-tag="${TAGS[p.Tag]}"><img src="posts/${p.name}.png"
 
 const posts = readdirSync(here).filter((f) => f.endsWith('.txt') && f !== ABOUT).map(read).sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : a.name < b.name ? 1 : -1));
 for (const [pattern, what] of NOT_ALLOWED) if (pattern.test(readFileSync(join(here, ABOUT), 'utf8'))) { console.error(`${ABOUT} holds ${what}. Nothing was made.`); process.exit(1); }
+for (const p of posts) for (const m of Object.values(p.parts).join('\n').matchAll(LINK)) if (!posts.some((q) => q.name === m[2])) p.wrong.push(`it links to a post that is not there: ${m[2]}`);
 const bad = posts.filter((p) => p.wrong.length);
 for (const p of bad) console.error(`${p.name}.txt\n${p.wrong.map((w) => `  - ${w}`).join('\n')}`);
 for (const p of posts) if (p.gaps?.length) console.log(`NOT READY, ${p.name}: ${p.gaps.join(' ')}`);

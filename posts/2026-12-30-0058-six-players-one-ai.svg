@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Who asks the AI, and how much?</text>
+<path d="M70 392H1130" stroke="#ffb52e" stroke-width="8"/><path d="M1112 372L1140 392L1112 412" fill="none" stroke="#ffb52e" stroke-width="8"/>
+<use href="#sr" transform="translate(120 372) scale(3)"/><circle cx="120" cy="392" r="13" fill="#0a1526" stroke="#ffb52e" stroke-width="6"/><text x="120" y="222" class="s m">Rules</text><text x="120" y="184" class="s m">Script</text>
+<use href="#cb" transform="translate(330 372) scale(3)"/><circle cx="330" cy="392" r="13" fill="#0a1526" stroke="#ffb52e" stroke-width="6"/><text x="330" y="222" class="s m">Light</text><text x="330" y="184" class="s m">Combo</text>
+<use href="#cb" transform="translate(570 372) scale(3)"/><circle cx="570" cy="392" r="13" fill="#0a1526" stroke="#ffb52e" stroke-width="6"/><text x="570" y="222" class="s m">Middle</text><text x="570" y="184" class="s m">Combo</text>
+<use href="#cb" transform="translate(830 372) scale(3)"/><circle cx="830" cy="392" r="13" fill="#0a1526" stroke="#ffb52e" stroke-width="6"/><text x="830" y="222" class="s m">Heavy</text><text x="830" y="184" class="s m">Combo</text>
+<use href="#mw" transform="translate(1060 372) scale(3)"/><circle cx="1060" cy="392" r="13" fill="#0a1526" stroke="#ffb52e" stroke-width="6"/><text x="1060" y="222" class="s m">Raw</text><text x="1060" y="184" class="s m">Model</text>
+<use href="#cw" transform="translate(570 540) scale(3)"/><text x="620" y="488" class="s">Combo</text><text x="620" y="526" class="s">Raw</text>
+<text x="120" y="462" class="s gold m">no AI</text><text x="1060" y="462" class="s gold m">all AI</text>
+<text x="40" y="600" class="s soft">Blue has our rules, orange does not.</text>
+</svg>
