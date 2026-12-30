@@ -41,13 +41,13 @@ That is why it gets a partner. This is how the two share the work:
 
 [third picture]
 
-In a test of 15 minutes, the small model made 119 choices, the big one 40, and our program none. But 41 times a rule in our program said that nothing had changed, and nobody was asked. So short a test counts for nothing.
+In a test of 15 minutes, the small model made 119 choices, the big one 40, and our program none. But 41 times a rule in our program said that nothing had changed, and nobody was asked. In Model Trained’s own test, our program still made 10 of 213 choices. Such short tests count for nothing.
 
 How did the sixth round go until now?
 
 - All five players with scripts won the first badge, each at the first try.
 - Three have a second badge, in game time: Script Rules at 102:22, Combo Raw at 108:55, Script Raw at 122:01.
-- Model Raw, the AI alone, has no badge after 142 minutes. It lost its whole team twice, both times by poison.
+- Model Raw, the AI alone, has no badge after 142 minutes. It lost its whole team twice. Both times it was poisoned and fainted on the way, with no fight on.
 
 Two faults of ours made it harder:
 
@@ -64,7 +64,7 @@ We also tried five ideas. We wrote down first how good each must be. None was go
 
 The third one surprised us. We wanted the big model to train less. But the more we talked about training, the more it wanted to train.
 
-What counts as better was written down before: at least three first badges more in five games, or further in at least four of the five. One game each, like now, shows only a little.
+What counts as better was written down before: at least three first badges more in five games, or further in at least four of the five. Only four players take part in that comparison: Model Trained, Combo Trained, Script Raw and Combo Raw. One game each, like now, shows only a little.
 
 ## What changed
 - Two new players: Model Trained and Combo Trained. Combo Light and Combo Middle make room for them.
@@ -75,6 +75,6 @@ What counts as better was written down before: at least three first badges more 
 - The program names the healing item that fits, for the three players with scripts. The two trained players keep the old way for now, because the small model learned with it.
 
 ## What we learned
-- Talking about a thing can bring more of it. We told the big model more about training, and it chose training more often. Next time we may have to change the question, not add facts.
+- Talking about a thing can bring more of it. We told the big model more about training, and it chose training more often. Those were answers to test questions, not played games. Next time we may have to change the question, not add facts.
 - Look at what the player wanted, not only at what it did. Model Raw had a good plan. Our program did not carry it out.
 - To copy a script well is not the same as to play well. The quiz shows the first. Only games can show the second.
