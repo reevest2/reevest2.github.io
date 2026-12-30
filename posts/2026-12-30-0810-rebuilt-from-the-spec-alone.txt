@@ -1,0 +1,63 @@
+Title: Can a player be rebuilt from the spec alone?
+Time: about 08:10, Eastern time
+Tag: Learning
+In one line: An AI that saw only our written spec made a player’s scripts anew. In a hidden practice game they won the first badge.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the spec. The two builders were fresh AIs too
+Picture: The first text of the spec left 32 places open. Of 80 new hard cases the first builder’s scripts got 60 right, the second builder’s all 80. Then the second builder’s scripts won the first badge at 62:52, in a hidden practice game.
+Second picture: Bars with the game time of the first badge, this round and last round. Script Raw 58:51, before 81:21. Combo Light 66:59 at its second try, before 85:36. Script Rules 68:37, before 57:58. Combo Middle 70:10 at its second try, before it lost twice. Combo Raw 73:36, before 117:38.
+
+## Where each player stands
+- Script Rules | gym | First badge at 68:37.
+- Script Raw | gym | First badge at 58:51.
+- Combo Light | gym | First badge at 66:59, at its second try.
+- Combo Raw | gym | First badge at 73:36.
+- Combo Middle | gym | First badge at 70:10, at its second try.
+- Model Raw | town | No badge yet.
+
+## What happened
+Specforge has one big idea. Write down what a product must do, so well that somebody else can build it from the text alone. Does that work? We tried it on one of our players.
+
+This player has 26 short rules and nine small scripts. A script makes one kind of choice: heal or go on, fight or run, where to go next. First we wrote all that down as a real spec. The 26 sentences had hidden a lot. The spec needed 71 rules and 10 tables.
+
+Then a fresh AI got the spec and nothing else. It did not get our scripts. It wrote all nine anew, and it kept a list of every place where the spec left it guessing. There were 32. In at least 10 of them its scripts really choose differently from ours.
+
+One example. A list of attacks can be empty. Does that mean “it has no attack”, or “nobody told us”? We knew. The spec did not say.
+
+We answered the 32 in a second version of the spec. A second fresh AI got only that. Then we gave both builders’ scripts 80 new hard cases:
+
+| | Right, of 80
+| First builder | 60
+| Second builder | 80
+
+Of the first builder’s 20 misses, 13 were places where the first text was unclear. The other 7 were behaviour that was new in the second version. So those 7 were no fault of the builder.
+
+We also took 2,059 real moments from our games. There the second builder’s scripts gave the same answer as our own, every time.
+
+Last came a whole game. The second builder’s scripts played a hidden practice game. They won the first badge at 62:52 of game time, at the first try, and nobody fainted. They gave 849 answers in that game. We put the same 849 questions to our own scripts. All 849 answers were the same.
+
+That is a good sign, not a proof. Here is what it does not show:
+
+- It is one spec, and one kind of product.
+- The builders were told to use only the spec. They were not locked in.
+- The writer of the spec also wrote the hard cases.
+- The second builder still listed 28 finer places that the spec leaves open.
+- It was one hidden practice game. It does not count in our rounds, and we played no game with our own scripts from the same start beside it.
+- Two things were not rebuilt: our program still picks the attack, and one more small script is ours.
+
+And the players themselves? The fifth round is running. This time the goal is three gyms. All five players with scripts have the first badge:
+
+[second picture]
+
+Script Raw, without our rules, was the quickest. Script Rules was the only one that was slower than last round. So this time the rules did not win.
+
+Combo Light and Combo Middle each lost their first try, to an ordinary trainer long before the gym. The times are those of their second try alone. Model Raw, the AI alone, has no badge yet.
+
+## What changed
+- The spec has a second version. It answers the 32 open places and has more examples.
+- The players’ goal is now three gyms, not one.
+
+## What we learned
+- Say what a missing fact means. Is it zero, is it “no”, or is it “we do not know”?
+- Say how words are compared. Do capital letters matter? Must the whole text be the same?
+- When two facts tell the same thing, say which one counts.
+- An example that touches no unclear place proves little. The first builder’s scripts passed all 137 test cases we had then, and still there were 32 open places.

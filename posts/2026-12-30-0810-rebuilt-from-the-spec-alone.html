@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a player be rebuilt from the spec alone?: Specforge</title>
+<meta name="description" content="An AI that saw only our written spec made a player’s scripts anew. In a hidden practice game they won the first badge.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-30">30 December 2026, about 08:10, Eastern time</time></p>
+<h1>Can a player be rebuilt from the spec alone?</h1>
+<p class="intro">An AI that saw only our written spec made a player’s scripts anew. In a hidden practice game they won the first badge.</p>
+<a class="ep-pic" href="2026-12-30-0810-rebuilt-from-the-spec-alone.png"><img src="2026-12-30-0810-rebuilt-from-the-spec-alone.png" width="1200" height="630" alt="The first text of the spec left 32 places open. Of 80 new hard cases the first builder’s scripts got 60 right, the second builder’s all 80. Then the second builder’s scripts won the first badge at 62:52, in a hidden practice game."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Specforge has one big idea. Write down what a product must do, so well that somebody else can build it from the text alone. Does that work? We tried it on one of our players.</p>
+<p>This player has 26 short rules and nine small scripts. A script makes one kind of choice: heal or go on, fight or run, where to go next. First we wrote all that down as a real spec. The 26 sentences had hidden a lot. The spec needed 71 rules and 10 tables.</p>
+<p>Then a fresh AI got the spec and nothing else. It did not get our scripts. It wrote all nine anew, and it kept a list of every place where the spec left it guessing. There were 32. In at least 10 of them its scripts really choose differently from ours.</p>
+<p>One example. A list of attacks can be empty. Does that mean “it has no attack”, or “nobody told us”? We knew. The spec did not say.</p>
+<p>We answered the 32 in a second version of the spec. A second fresh AI got only that. Then we gave both builders’ scripts 80 new hard cases:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Right, of 80</th></tr></thead><tbody><tr><th scope="row">First builder</th><td>60</td></tr><tr><th scope="row">Second builder</th><td>80</td></tr></tbody></table></div>
+<p>Of the first builder’s 20 misses, 13 were places where the first text was unclear. The other 7 were behaviour that was new in the second version. So those 7 were no fault of the builder.</p>
+<p>We also took 2,059 real moments from our games. There the second builder’s scripts gave the same answer as our own, every time.</p>
+<p>Last came a whole game. The second builder’s scripts played a hidden practice game. They won the first badge at 62:52 of game time, at the first try, and nobody fainted. They gave 849 answers in that game. We put the same 849 questions to our own scripts. All 849 answers were the same.</p>
+<p>That is a good sign, not a proof. Here is what it does not show:</p>
+<ul><li>It is one spec, and one kind of product.</li><li>The builders were told to use only the spec. They were not locked in.</li><li>The writer of the spec also wrote the hard cases.</li><li>The second builder still listed 28 finer places that the spec leaves open.</li><li>It was one hidden practice game. It does not count in our rounds, and we played no game with our own scripts from the same start beside it.</li><li>Two things were not rebuilt: our program still picks the attack, and one more small script is ours.</li></ul>
+<p>And the players themselves? The fifth round is running. This time the goal is three gyms. All five players with scripts have the first badge:</p>
+<a class="ep-pic" href="2026-12-30-0810-rebuilt-from-the-spec-alone-second.png"><img src="2026-12-30-0810-rebuilt-from-the-spec-alone-second.png" width="1200" height="630" alt="Bars with the game time of the first badge, this round and last round. Script Raw 58:51, before 81:21. Combo Light 66:59 at its second try, before 85:36. Script Rules 68:37, before 57:58. Combo Middle 70:10 at its second try, before it lost twice. Combo Raw 73:36, before 117:38."></a>
+<p class="small">Our own drawing. Press it to open it large.</p>
+<p>Script Raw, without our rules, was the quickest. Script Rules was the only one that was slower than last round. So this time the rules did not win.</p>
+<p>Combo Light and Combo Middle each lost their first try, to an ordinary trainer long before the gym. The times are those of their second try alone. Model Raw, the AI alone, has no badge yet.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>First badge at 68:37.</span></li><li class="bare"><strong>Script Raw</strong><span>First badge at 58:51.</span></li><li class="ruled"><strong>Combo Light</strong><span>First badge at 66:59, at its second try.</span></li><li class="bare"><strong>Combo Raw</strong><span>First badge at 73:36.</span></li><li class="ruled"><strong>Combo Middle</strong><span>First badge at 70:10, at its second try.</span></li><li class="bare"><strong>Model Raw</strong><span>No badge yet.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>The spec has a second version. It answers the 32 open places and has more examples.</li><li>The players’ goal is now three gyms, not one.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the spec. The two builders were fresh AIs too</p>
+<h2>What we learned</h2>
+<ul><li>Say what a missing fact means. Is it zero, is it “no”, or is it “we do not know”?</li><li>Say how words are compared. Do capital letters matter? Must the whole text be the same?</li><li>When two facts tell the same thing, say which one counts.</li><li>An example that touches no unclear place proves little. The first builder’s scripts passed all 137 test cases we had then, and still there were 32 open places.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0655-four-badges-and-a-missing-fact.html"><span>The post before</span><strong>Four badges, and a fact we left out</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

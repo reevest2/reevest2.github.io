@@ -48,6 +48,9 @@ function read(file) {
   post.gaps = text.match(/\[TO FILL[^\]]*\]/g) ?? [];
   for (const s of post.stands) if (s.length !== 3 || !PLAYERS[s[0]] || !STOPS[s[1]]) wrong.push(`write "- Player | place | words", place one of: ${Object.keys(STOPS).join(', ')}. Not: ${s.join(' | ')}`);
   if (existsSync(join(here, `${name}.svg`)) && !post.Picture) wrong.push('it has its own drawing, so "Picture:" must say in words what is on it');
+  // a second drawing: posts/<name>-second.svg, its words in "Second picture:", its place a line [second picture] in What happened
+  const two = [existsSync(join(here, `${name}-second.svg`)), Boolean(post['Second picture']), /^\[second picture\]$/m.test(post.parts['What happened'] ?? '')];
+  if (two.some(Boolean) && !two.every(Boolean)) wrong.push('a second drawing needs all three: the file <name>-second.svg, "Second picture:" and a line [second picture] in What happened');
   return { ...post, wrong };
 }
 
@@ -72,8 +75,8 @@ function road(post) {
   });
   return out + '<text x="40" y="592" class="s soft">Blue has our rules. Square heads play by script.</text>';
 }
-function drawing(post) {
-  const own = join(here, `${post.name}.svg`), body = existsSync(own) ? readFileSync(own, 'utf8').replace(/\r/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : road(post);
+function drawing(post, name = post.name) {
+  const own = join(here, `${name}.svg`), body = existsSync(own) ? readFileSync(own, 'utf8').replace(/\r/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : road(post);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${FIGURES}${/#c[bw]"/.test(body) ? COMBO : ''}<rect width="1200" height="630" fill="#0a1526"/>${body}</svg>`;
 }
 const words = (post) => post.Picture ?? `A road with the stops on it. ${post.stands.map((s) => `${s[0]}: ${STOPS[s[1]].toLowerCase()}`).join('. ')}.`;
@@ -143,7 +146,7 @@ function postPage(p, before, after) {
 <a class="ep-pic" href="${p.name}.png"><img src="${p.name}.png" width="1200" height="630" alt="${esc(words(p))}"></a>
 <p class="small">Our own drawing. Press it to open it large.</p></div></section>
 <section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
-${paras(p.parts['What happened'])}
+${paras(p.parts['What happened']).replace('<p>[second picture]</p>', () => `<a class="ep-pic" href="${p.name}-second.png"><img src="${p.name}-second.png" width="1200" height="630" alt="${esc(p['Second picture'])}"></a>\n<p class="small">Our own drawing. Press it to open it large.</p>`)}
 <h2>Where each player stands</h2>
 <ul class="ep-four">${p.group.map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${BARE.includes(n) ? 'bare' : 'ruled'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
 <h2>What changed</h2>
@@ -189,9 +192,11 @@ if (bad.length) { console.error('Nothing was made.'); process.exit(1); }
 if (process.argv.includes('--check')) { console.log(`${posts.length} posts, nothing missing. It cannot tell whether the words are true.`); process.exit(0); }
 const book = join(here, 'pictures.json'), seen = existsSync(book) ? JSON.parse(readFileSync(book, 'utf8')) : {}, marks = {};
 posts.forEach((p, i) => {
-  const svg = drawing(p), png = join(here, `${p.name}.png`), mark = createHash('sha256').update(svg).digest('hex').slice(0, 16);
-  if (seen[p.name] !== mark || !existsSync(png)) { takePicture(svg, png); console.log(`picture  ${p.name}`); }
-  marks[p.name] = mark;
+  for (const name of p['Second picture'] ? [p.name, `${p.name}-second`] : [p.name]) {
+    const svg = drawing(p, name), png = join(here, `${name}.png`), mark = createHash('sha256').update(svg).digest('hex').slice(0, 16);
+    if (seen[name] !== mark || !existsSync(png)) { takePicture(svg, png); console.log(`picture  ${name}`); }
+    marks[name] = mark;
+  }
   writeFileSync(join(here, `${p.name}.html`), postPage(p, posts[i + 1], posts[i - 1]));
 });
 writeFileSync(book, `${JSON.stringify(marks, null, 1)}\n`);
