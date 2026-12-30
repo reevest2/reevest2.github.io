@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fast enough to play: Specforge</title>
+<meta name="description" content="Qwen3.5 fits on our graphics card and answers in about 1.5 seconds. Nemotron needed about 19. But nobody got a Pokémon.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-29">29 December 2026, about 20:45</time></p>
+<h1>Fast enough to play</h1>
+<p class="intro">Qwen3.5 fits on our graphics card and answers in about 1.5 seconds. Nemotron needed about 19. But nobody got a Pokémon.</p>
+<a class="ep-pic" href="2026-12-29-2045-fast-enough-to-play.png"><img src="2026-12-29-2045-fast-enough-to-play.png" width="1200" height="630" alt="Seconds for one answer while both model players ask. Qwen3.5: about 1.5. Nemotron 3 Nano: about 19. Below: out of the first house, Model Raw after 3:18, Model Rules not within 10 minutes."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>First we had to stop Nemotron, the big AI from the last posts. It wrote good scripts, but playing live it needed about 19 seconds for each answer. Most of it has to wait in the slower main memory. We also found a mistake of ours: in menus some answers did nothing. So the two model players’ round with Nemotron counts for nobody.</p>
+<p>Then we tried Qwen3.5, by Alibaba, from this year. It has 9 billion parameters, more than twice as many as our first small AI. It just fits on a graphics card with 8 GB. With two players asking at the same time, an answer took about 1.5 seconds. Ten minutes of game time took about 15 minutes.</p>
+<p>It also made 20 usable choices in our 20 saved moments. Gemma made 15 and Nemotron 17. That test is easy to pass: it only asks for a first move that works and is no known mistake.</p>
+<p>Then all four played with it, and nobody got a Pokémon in 10 minutes.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>Out of the house after 2 minutes 48 seconds. No Pokémon this time.</span></li><li class="bare"><strong>Script Raw</strong><span>Out of the van after 1 minute 59 seconds, but not out of the house.</span></li><li class="ruled"><strong>Model Rules</strong><span>Ten minutes, and never out of the first house. One of our rules led it astray.</span></li><li class="bare"><strong>Model Raw</strong><span>Out of the house after 3 minutes 18 seconds, the best of any model player so far.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>Qwen3.5 wrote its own scripts. For Script Rules, none of its tries could find a way around things. A plain script of ours played there, and it only walks straight.</li><li>The next scripts will be written by an even newer AI: Qwen4. The best script stays, whoever wrote it.</li><li>The rule that went wrong is being rewritten. This time it is tested before anyone plays with it.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>A rule that is a little too broad can be worse than no rule. Ours said: do what people asked of you last. Model Rules read a notebook with tips about the menu and took it for a task. In 30 of its 153 answers it tried to save the game. Model Raw has no such rule. It read tips too, and walked on.</p>
+<p>So in this round the live player without our rules did better than the one with them.</p>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-29-2005-two-goals-in-ten-minutes.html"><span>The post before</span><strong>Two goals in ten minutes</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

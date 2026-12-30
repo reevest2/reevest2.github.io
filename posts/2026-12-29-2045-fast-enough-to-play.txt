@@ -1,0 +1,31 @@
+Title: Fast enough to play
+Time: about 20:45
+Tag: Learning
+In one line: Qwen3.5 fits on our graphics card and answers in about 1.5 seconds. Nemotron needed about 19. But nobody got a Pokémon.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Seconds for one answer while both model players ask. Qwen3.5: about 1.5. Nemotron 3 Nano: about 19. Below: out of the first house, Model Raw after 3:18, Model Rules not within 10 minutes.
+
+## Where each player stands
+- Script Rules | town | Out of the house after 2 minutes 48 seconds. No Pokémon this time.
+- Script Raw | house | Out of the van after 1 minute 59 seconds, but not out of the house.
+- Model Rules | house | Ten minutes, and never out of the first house. One of our rules led it astray.
+- Model Raw | town | Out of the house after 3 minutes 18 seconds, the best of any model player so far.
+
+## What happened
+First we had to stop Nemotron, the big AI from the last posts. It wrote good scripts, but playing live it needed about 19 seconds for each answer. Most of it has to wait in the slower main memory. We also found a mistake of ours: in menus some answers did nothing. So the two model players’ round with Nemotron counts for nobody.
+
+Then we tried Qwen3.5, by Alibaba, from this year. It has 9 billion parameters, more than twice as many as our first small AI. It just fits on a graphics card with 8 GB. With two players asking at the same time, an answer took about 1.5 seconds. Ten minutes of game time took about 15 minutes.
+
+It also made 20 usable choices in our 20 saved moments. Gemma made 15 and Nemotron 17. That test is easy to pass: it only asks for a first move that works and is no known mistake.
+
+Then all four played with it, and nobody got a Pokémon in 10 minutes.
+
+## What changed
+- Qwen3.5 wrote its own scripts. For Script Rules, none of its tries could find a way around things. A plain script of ours played there, and it only walks straight.
+- The next scripts will be written by an even newer AI: Qwen4. The best script stays, whoever wrote it.
+- The rule that went wrong is being rewritten. This time it is tested before anyone plays with it.
+
+## What we learned
+A rule that is a little too broad can be worse than no rule. Ours said: do what people asked of you last. Model Rules read a notebook with tips about the menu and took it for a task. In 30 of its 153 answers it tried to save the game. Model Raw has no such rule. It read tips too, and walked on.
+
+So in this round the live player without our rules did better than the one with them.
