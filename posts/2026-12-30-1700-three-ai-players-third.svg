@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. Letters 46 or more, for a phone. -->
+<style>.h{font-size:58px;font-weight:700}.n{font-size:47px;font-weight:700}.t{font-size:47px}</style>
+<text x="24" y="64" class="h">Combo Trained: who does what</text>
+<rect x="16" y="92" width="520" height="522" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><use href="#mt" transform="translate(92 206) scale(3.4)"/><text x="162" y="186" class="n gold">Small model</text><text x="56" y="306" class="t">where to go</text><text x="56" y="388" class="t">saving</text><text x="56" y="470" class="t">fights</text>
+<rect x="552" y="92" width="632" height="522" rx="18" fill="#12233b" stroke="#eaf1fb" stroke-width="5"/><use href="#round" fill="#eaf1fb" transform="translate(628 206) scale(2.6)"/><text x="698" y="186" class="n">Big model</text><text x="592" y="306" class="t">healing, training</text><text x="592" y="388" class="t">buying, catching</text><text x="592" y="470" class="t">what people said</text><text x="592" y="552" class="t">“not sure”, “stuck”</text>
+</svg>

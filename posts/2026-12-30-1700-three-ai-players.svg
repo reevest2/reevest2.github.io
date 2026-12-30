@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. Letters 46 or more, for a phone. -->
+<style>.h{font-size:58px;font-weight:700}.n{font-size:47px;font-weight:700}.t{font-size:47px}</style>
+<text x="24" y="64" class="h">Who decides?</text>
+<rect x="16" y="92" width="384" height="254" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><use href="#mw" transform="translate(208 208) scale(2.7)"/><text x="208" y="264" class="n m">Model Raw</text><text x="208" y="322" class="t m gold">big model</text>
+<rect x="408" y="92" width="384" height="254" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><use href="#mt" transform="translate(600 208) scale(2.7)"/><text x="600" y="264" class="n m">Model Trained</text><text x="600" y="322" class="t m gold">small model</text>
+<rect x="800" y="92" width="384" height="254" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><use href="#ct" transform="translate(992 208) scale(2.7)"/><text x="992" y="264" class="n m">Combo Trained</text><text x="992" y="322" class="t m gold">both models</text>
+<rect x="16" y="360" width="384" height="254" rx="18" fill="#12233b" stroke="#7f97b8" stroke-width="5"/><use href="#sr" transform="translate(208 476) scale(2.7)"/><text x="208" y="532" class="n m">Script Rules</text><text x="208" y="590" class="t m soft">scripts</text>
+<rect x="408" y="360" width="384" height="254" rx="18" fill="#12233b" stroke="#7f97b8" stroke-width="5"/><use href="#sw" transform="translate(600 476) scale(2.7)"/><text x="600" y="532" class="n m">Script Raw</text><text x="600" y="590" class="t m soft">scripts</text>
+<rect x="800" y="360" width="384" height="254" rx="18" fill="#12233b" stroke="#7f97b8" stroke-width="5"/><use href="#cw" transform="translate(992 476) scale(2.7)"/><text x="992" y="532" class="n m">Combo Raw</text><text x="992" y="590" class="t m soft">scripts + big</text>
+</svg>

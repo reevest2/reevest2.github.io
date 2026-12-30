@@ -12,9 +12,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), site = dirname(here);
 const TAGS = { 'Update': 'update', 'Learning': 'learning', 'Our mistake': 'mistake', 'Milestone': 'milestone' };
-const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw' };
-const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw'], ['Script Rules', 'Script Raw', 'Combo Light', 'Combo Raw', 'Combo Middle', 'Model Raw']]; // a post tells of one of these groups, every player once
+const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw', 'Model Trained': 'mt', 'Combo Trained': 'ct' };
+const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw'], ['Script Rules', 'Script Raw', 'Combo Light', 'Combo Raw', 'Combo Middle', 'Model Raw'], ['Model Raw', 'Model Trained', 'Combo Trained', 'Script Rules', 'Script Raw', 'Combo Raw']]; // a post tells of one of these groups, every player once
 const BARE = ['Script Raw', 'Model Raw', 'Combo Raw'];
+const TRAINED = ['Model Trained', 'Combo Trained']; // they learned from scripts with and without rules, so they are neither blue nor orange
 const STOPS = { van: 'Van', out: 'Just outside', house: 'House', town: 'First town', lab: 'Laboratory', gym: 'First gym', '?': 'Not noted' };
 const HOURS = { morning: '09:00', midday: '12:00', afternoon: '15:00', evening: '19:00' };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
@@ -68,6 +69,8 @@ const FIGURES = `<defs><g id="page"><rect x="3" y="-15" width="12" height="14" r
 <style>text{font:600 40px "Segoe UI",Roboto,system-ui,sans-serif;fill:#eaf1fb}.b{font-weight:700;font-size:48px}.s{font-size:34px}.gold{fill:#ffb52e}.soft{fill:#a9bbd4}.m{text-anchor:middle}</style>`;
 // the combo players: a head half square, half round. Only put in where it is used, so that the older pictures stay as they are
 const COMBO = `<defs><g id="half"><path d="M-11 0V-9a11 9 0 0 1 22 0V0Z"/><path d="M0-37V-17H-7a3 3 0 0 1-3-3V-34a3 3 0 0 1 3-3ZM0-37a10 10 0 0 1 0 20Z"/><path d="M-7-28h4M4-28h.01" stroke="#0a1526" stroke-width="3.8" stroke-linecap="round"/></g><g id="cb"><use href="#half" fill="#5fd0d6"/><use href="#page"/></g><g id="cw"><use href="#half" fill="#ff8a5c"/></g></defs>`;
+// the players with our own small model: gold. Alone a small round head; as a pair a large one with the small one beside it
+const OWN = `<defs><g id="mt" fill="#ffb52e"><path d="M-8 0V-7a8 7 0 0 1 16 0V0Z"/><circle cy="-20" r="7"/><path d="M-3-21h.01M3-21h.01" stroke="#0a1526" stroke-width="3" stroke-linecap="round"/></g><g id="ct"><use href="#round" x="-9" fill="#eaf1fb"/><use href="#mt" x="14"/></g></defs>`;
 function road(post) {
   const keys = Object.keys(STOPS).filter((k) => k !== '?' || post.stands.some((s) => s[1] === '?')), w = 1140 / keys.length;
   let out = `<text x="40" y="78" class="b">Where each player stands</text><path d="M40 400H1160" stroke="#ffb52e" stroke-width="8" stroke-dasharray="26 16"/>`;
@@ -81,7 +84,7 @@ function road(post) {
 }
 function drawing(post, name = post.name) {
   const own = join(here, `${name}.svg`), body = existsSync(own) ? readFileSync(own, 'utf8').replace(/\r/g, '').replace(/^[^]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '') : road(post);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${FIGURES}${/#c[bw]"/.test(body) ? COMBO : ''}<rect width="1200" height="630" fill="#0a1526"/>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">${FIGURES}${/#c[bw]"/.test(body) ? COMBO : ''}${/#[cm]t"/.test(body) ? OWN : ''}<rect width="1200" height="630" fill="#0a1526"/>${body}</svg>`;
 }
 const words = (post) => post.Picture ?? `A road with the stops on it. ${post.stands.map((s) => `${s[0]}: ${STOPS[s[1]].toLowerCase()}`).join('. ')}.`;
 function browser() {
@@ -164,7 +167,7 @@ function postPage(p, before, after) {
 <section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
 ${EXTRA.reduce((h, n) => h.replace(`<p>[${n} picture]</p>`, () => `<a class="ep-pic" href="${p.name}-${n}.png"><img src="${p.name}-${n}.png" width="1200" height="630" alt="${esc(p[key(n)])}"></a>\n<p class="small">Our own drawing. Press it to open it large.</p>`), paras(p.parts['What happened']))}
 <h2>Where each player stands</h2>
-<ul class="ep-four">${p.group.map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${BARE.includes(n) ? 'bare' : 'ruled'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
+<ul class="ep-four">${p.group.map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${TRAINED.includes(n) ? 'trained' : BARE.includes(n) ? 'bare' : 'ruled'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
 <h2>What changed</h2>
 ${paras(p.parts['What changed'])}
 <p class="ep-by">Who made the change: ${esc(p['Changed by'])}</p>

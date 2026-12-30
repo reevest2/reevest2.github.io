@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. Letters 46 or more, for a phone. -->
+<style>.h{font-size:58px;font-weight:700}.n{font-size:47px;font-weight:700}.t{font-size:47px}</style>
+<text x="24" y="64" class="h">Why put them together?</text>
+<rect x="16" y="92" width="384" height="522" rx="18" fill="#12233b" stroke="#7f97b8" stroke-width="5"/><use href="#mt" transform="translate(208 232) scale(3.2)"/><text x="208" y="306" class="n m">Small alone</text><text x="208" y="380" class="t m soft">quick,</text><text x="208" y="442" class="t m soft">finds its way,</text><text x="208" y="504" class="t m soft">heals too</text><text x="208" y="566" class="t m soft">rarely</text>
+<rect x="408" y="92" width="384" height="522" rx="18" fill="#12233b" stroke="#7f97b8" stroke-width="5"/><use href="#mw" transform="translate(600 232) scale(3.2)"/><text x="600" y="306" class="n m">Big alone</text><text x="600" y="380" class="t m soft">reads what</text><text x="600" y="442" class="t m soft">people say,</text><text x="600" y="504" class="t m soft">but is slow</text>
+<rect x="800" y="92" width="384" height="522" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><use href="#ct" transform="translate(992 232) scale(3.2)"/><text x="992" y="306" class="n m gold">Both</text><text x="992" y="380" class="t m soft">small one for</text><text x="992" y="442" class="t m soft">quick things,</text><text x="992" y="504" class="t m soft">big one for</text><text x="992" y="566" class="t m soft">the rest</text>
+</svg>
