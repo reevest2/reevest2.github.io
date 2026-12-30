@@ -47,5 +47,5 @@ Would more training have helped? We tried that in a simulation, a small made-up 
 ## What we learned
 - A rule cannot choose what it is never shown. “Go where the errand sends you” is no use when the errand is gone from the list.
 - Say when an errand is over. Otherwise it is lost too soon, or it stays for ever.
-- Going back to people we already know brings almost nothing. We counted 277 such visits, and one of them changed something.
+- Going back to people we already know brings almost nothing. We counted 277 such visits after the first badge, and one of them changed something.
 - It is one game for each player, and we changed things on the way. The badges are real. The order of the five proves nothing.

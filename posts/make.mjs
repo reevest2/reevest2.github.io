@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, rmSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { inflateSync, deflateSync, crc32 } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -87,13 +88,25 @@ function browser() {
   if (!found) throw new Error('No Chrome or Edge found to take the picture with.');
   return found;
 }
+// The browser now and then draws less than the window is high and repeats the top below it. So the window is higher than the drawing, and the rest is cut off here.
+// In a PNG each row leans only on the rows above it, so the first rows can be kept as they are.
+function cutBelow(png, rows) {
+  const old = readFileSync(png), data = []; let head;
+  for (let at = 8; at < old.length;) { const n = old.readUInt32BE(at), kind = old.toString('latin1', at + 4, at + 8), body = old.subarray(at + 8, at + 8 + n); if (kind === 'IHDR') head = Buffer.from(body); if (kind === 'IDAT') data.push(body); at += 12 + n; }
+  const all = inflateSync(Buffer.concat(data)), high = head.readUInt32BE(4);
+  if (high < rows || head[12]) throw new Error(`The picture cannot be cut: ${png}`);
+  head.writeUInt32BE(rows, 4);
+  const part = (kind, body) => { const b = Buffer.concat([Buffer.from(kind, 'latin1'), body]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(body.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([n, b, c]); };
+  writeFileSync(png, Buffer.concat([old.subarray(0, 8), part('IHDR', head), part('IDAT', deflateSync(all.subarray(0, (all.length / high) * rows), { level: 9 })), part('IEND', Buffer.alloc(0))]));
+}
 function takePicture(svg, png) {
   const work = mkdtempSync(join(tmpdir(), 'post-'));
   try {
     const page = join(work, 'p.html'); rmSync(png, { force: true });
     writeFileSync(page, `<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}svg{display:block}</style>${svg}`);
-    spawnSync(browser(), ['--headless', '--disable-gpu', '--no-first-run', `--user-data-dir=${join(work, 'u')}`, '--force-device-scale-factor=2', '--window-size=1200,630', `--screenshot=${png}`, pathToFileURL(page).href], { timeout: 90000 });
+    spawnSync(browser(), ['--headless', '--disable-gpu', '--no-first-run', `--user-data-dir=${join(work, 'u')}`, '--force-device-scale-factor=2', '--window-size=1200,900', `--screenshot=${png}`, pathToFileURL(page).href], { timeout: 90000 });
     if (!existsSync(png)) throw new Error(`The picture was not made: ${png}`);
+    cutBelow(png, 1260);
     const size = readFileSync(png); if (size.readUInt32BE(16) !== 2400 || size.readUInt32BE(20) !== 1260) throw new Error(`The picture has the wrong size: ${png}`);
   } finally { try { rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* the browser may still hold it; it is only a temporary folder */ } }
 }
