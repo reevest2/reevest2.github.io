@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI wasn’t wrong. We were.: Specforge</title>
+<meta name="description" content="Our helper program told the players things that were not true. We found three false sentences, and one false belief of our own.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag mistake">Our mistake</span> <time datetime="2026-12-30">30 December 2026, about 17:35, Eastern time</time></p>
+<h1>The AI wasn’t wrong. We were.</h1>
+<p class="intro">Our helper program told the players things that were not true. We found three false sentences, and one false belief of our own.</p>
+<a class="ep-pic" href="2026-12-30-1735-the-ai-was-not-wrong.png"><img src="2026-12-30-1735-the-ai-was-not-wrong.png" width="1200" height="630" alt="What we said, in short, and what was true. “Healing: 20 each.” Better ones gave 50. “Button A: nothing.” A question came up. “Your hit: nothing.” The hit had worked. “New dice each time.” They were the old dice."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Our players do not see the game as you do. Our helper program tells them in words what is there, and what their last step did. They have to believe it. So when a player did something odd, we looked at what we had told it.</p>
+<p>One: the healing items. In the last round, one player was a script that asks an AI now and then. It had five healing items in its bag. A weak one gives 20 health, and the four better ones give 50 each. Our program told it only what the first one gives, the weak one. It fought on with 12 of 64 health, and it lost the second gym.</p>
+<p>Two: the clock. Early in the game, a clock must be set. Duo pressed button A, and a question came up: is this time right? Our program then wrote about button A that “nothing changed”. That was false. Duo answered no three times, and yes at the fourth. It lost about 24 seconds there.</p>
+<p>Three: the hits. Big attacked, and the other side lost health. Our program compared only Big’s own side, and wrote: “That changed nothing.” We went through nine older games of Big. In 202 places we could check that sentence after an attack. In 111 of them it was false.</p>
+<p>Big did not stop attacking. After those 111 false lines it used the same attack again 102 times, and another attack 9 times. But once it wrote in its notebook that its last two hits had changed nothing, and guessed at reasons. There was nothing to explain. Both hits had worked.</p>
+<p>Four: the dice. This one we told ourselves. We thought each new game had its own dice. It did not, and two new games were the old game once more. That story is in <a href="2026-12-30-1715-meet-tiny.html">Meet Tiny</a>.</p>
+<p>Was the AI always right? No, it was wrong too. At the clock, one of its reasons for “no” was simply made up. And we do not know that the lost gym would have been won with the right words.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="trained"><strong>Tiny</strong><span>Playing at 17:28, with one badge.</span></li><li class="bare"><strong>Big</strong><span>Paused.</span></li><li class="trained"><strong>Duo</strong><span>Paused.</span></li><li class="ruled"><strong>Rulebook</strong><span>Paused.</span></li><li class="bare"><strong>Script</strong><span>Paused.</span></li><li class="bare"><strong>Script + Big</strong><span>Paused.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>Healing: our program now names the item that fits best. Tiny and Duo still hear the old sentence, because Tiny learned with it.</li><li>The clock: the new words say that a question came up. We asked the large AI about three such moments, two times with each text. It said yes in 5 of 6 with the new words, and in 4 of 6 with the old ones. That is one answer more, so it does not show that the new words help. But they are no longer false.</li><li>The hits: the program now also looks at the other side’s health. Big is paused, so we have not seen it in a long game yet.</li><li>The dice: each new game waits a different time at the start. We are still checking that this is enough.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the program</p>
+<h2>What we learned</h2>
+<ul><li>When an AI does something odd, first read what you told it.</li><li>“We did not see a change” is not the same as “nothing changed”. Write only what you know.</li><li>This is also a lesson for writing specs, the exact descriptions an AI builds from. If the description is false, good work still goes wrong.</li><li>A true sentence is worth having, even when we cannot measure that it helps.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-1715-meet-tiny.html"><span>The post before</span><strong>Meet Tiny</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
