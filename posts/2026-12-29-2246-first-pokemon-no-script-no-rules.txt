@@ -1,0 +1,42 @@
+Title: A first Pokémon, with no script and no rules
+Time: about 22:46
+Tag: Milestone
+In one line: Model Raw got its first Pokémon after 11 minutes 59 seconds. Much of what looked silly on the way was our fault.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: What our program told Model Raw, and what it left out. It said: a dark stairway. It left out: you are upstairs. It said: the screen changed. It left out: you answered NO. It said: a wooden house door. It left out: this is your own house.
+
+## Where each player stands
+- Script Rules | town | Not in this run. Its last full round ended in the second town.
+- Script Raw | town | Not in this run. Its last full round ended on the road outside town.
+- Model Rules | town | Not in this run. We stopped its last full round after 4 minutes 16 seconds.
+- Model Raw | town | On the first road outside town, in a fight, when the log ends at 17 minutes 24 seconds.
+
+## What happened
+Model Raw played alone, with Qwen3.5 choosing live. It has no scripts and none of our rules. Like all players it uses our program, which lists what is in view and walks to the place that it picks.
+
+From outside, some of it looked silly. But much of that was our fault. We had not told it what any player can see:
+
+- It was already upstairs. The mother in the game wanted it to set the clock in its room. It stood in that room, thought that it had to go upstairs, and took the stairs. They went down. The mother sent it back four times. Our list said “dark stairway” and “leads to place 2”. It did not say “down”.
+- It had answered NO. The clock asks if the time is right, and the arrow stands on NO. It pressed many buttons at once and said NO twice. Our list did show where the arrow stood. But afterwards we told it only that the screen had changed, not that it had said NO. Then it chose YES.
+- A door led to its own house. It was looking for the professor next door, and walked back into its own home twice within a few seconds. Our list said “wooden house door” and “leads to place 2”. It did not say that this was its home.
+
+It still got on. It left the house after 3 minutes 34 seconds. After 11 minutes 59 seconds it had its first Pokémon and had won its first fight. No model player had done that before. The best time of Script Rules is 6 minutes.
+
+Part of the trouble was its own:
+
+- It named roads, a town and a tunnel that nobody in our log had told it of. It has them from memory. Twice it looked for a professor who belongs to another Pokémon game.
+- After it had its Pokémon, it still went looking for its first one. It walked in and out of the laboratory, though our list told it what it had.
+
+After 16 minutes 44 seconds it lost. Its only Pokémon had been poisoned in a fight and fainted on the way. That is not the end of the game: the player wakes up at home, with half of its money gone. It went out again, and was in its next fight when the log ends.
+
+## What changed
+These changes were made while it played, so they did not help it in this run:
+
+- The list now says when a player is upstairs, and whether known stairs go up or down.
+- A player is now told which answer it gave to a yes-or-no question. When a new box opens, the buttons that were left over are not pressed.
+- That a door leads to the player’s own house is still being mended.
+
+## What we learned
+Before we call a player silly, we should ask what it was told.
+
+This is one run, and we were trying things out. It does not show that Model Raw would do it again.
