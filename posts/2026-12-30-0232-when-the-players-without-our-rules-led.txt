@@ -43,7 +43,7 @@ To be fair:
 - The players with rules caught more. Each had five Pokémon, the others had two. The strongest one was at level 16 in all four teams.
 
 ## What changed
-Nothing while they played. A mend is written for the next round: somebody who gave no answer was not met yet, so speak to them again.
+Nothing in the rules while they played. A mend is written for the next round: somebody who gave no answer was not met yet, so speak to them again.
 
 But the script that decides where to go is now full. It may have 16,000 letters. With this mend it has 15,989. We kept adding a rule for each mistake, and there is no room for one more.
 
