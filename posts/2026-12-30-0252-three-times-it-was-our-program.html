@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three times it was our program, not the player: Specforge</title>
+<meta name="description" content="Four players hung because of our program. We mended it and they went on. Three of them reached the town of the first gym.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag mistake">Our mistake</span> <time datetime="2026-12-30">30 December 2026, about 02:52</time></p>
+<h1>Three times it was our program, not the player</h1>
+<p class="intro">Four players hung because of our program. We mended it and they went on. Three of them reached the town of the first gym.</p>
+<a class="ep-pic" href="2026-12-30-0252-three-times-it-was-our-program.png"><img src="2026-12-30-0252-three-times-it-was-our-program.png" width="1200" height="630" alt="Three boxes. The potion: chosen 28 times, never taken. The fifth move: a question our program could not answer. Two against two: a fight our program did not know. Below: all three are mended, and the players went on."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>This is still the third round, the one in <a href="2026-12-30-0232-when-the-players-without-our-rules-led.html">the last post</a>. All times are minutes and seconds of game time.</p>
+<p>First: the potion. Combo Light came out of a fight with little health left. Its script did the right thing and chose a potion. Our program did not give it. The player chose it again after almost every fight, 28 times from 54:33 to 72:08, and it did not work once. All that time its strongest Pokémon had 8 of 46 health or less. The cause: our program pressed the button before the screen was ready for it.</p>
+<p>Second: the fifth move. A Pokémon can know four moves. When it could learn a fifth, the game asks which one it should forget. Our program could not answer that question. So Combo Raw, Script Raw and Script Rules stood still.</p>
+<p>Third: two against two. Script Rules hung in such a fight in the round before, because our program did not know them. In this round four players came to the same fight, and all four hung there.</p>
+<p>From outside, all this looked like bad play. It was not.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>In the town of the first gym after 95:21. No badge yet.</span></li><li class="bare"><strong>Script Raw</strong><span>In the town of the first gym after 62:05, the first player ever. No badge yet.</span></li><li class="ruled"><strong>Combo Light</strong><span>Won its hard fight at 79:43. On the way to that town.</span></li><li class="bare"><strong>Combo Raw</strong><span>In the town of the first gym after 72:13. No badge yet.</span></li><li class="ruled"><strong>Combo Middle</strong><span>Reached the third town after 78:36. It did not hang.</span></li><li class="bare"><strong>Model Raw</strong><span>Has not fought the first rival yet. Our three faults did not touch it.</span></li></ul>
+<h2>What changed</h2>
+<p>We kept the games and paused them. We repeated the faults on hidden copies, mended our program, and let the players go on from where they stood. Nobody had to begin a new game.</p>
+<ul><li>The potion: our program now waits, and presses until a potion is really gone. It works in the running game too. Combo Light took one in its next fight and went from 5 to 25 health.</li><li>The fifth move: our program now answers the question. All three went on, and their strongest Pokémon evolved right after.</li><li>Two against two: our program can now play such fights. All four players won it. For Combo Light it was close: its strongest Pokémon was down at the end, and the small ones finished the fight.</li></ul>
+<p>Then came the best news of the night. Three players reached the town of the first gym. No player had been there before:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Time</th><th scope="col">Of that, standing still</th></tr></thead><tbody><tr><th scope="row">Script Raw</th><td>62:05</td><td>more than 10 minutes</td></tr><tr><th scope="row">Combo Raw</th><td>72:13</td><td>almost 11 minutes</td></tr><tr><th scope="row">Script Rules</th><td>95:21</td><td>about 11 minutes</td></tr></tbody></table></div>
+<p>Nearly all of the standing still was our fault, so these times are longer than they should be.</p>
+<p>Two more things we found:</p>
+<ul><li>We gave the AI half a fact. When Combo Raw had to give up a move, it asked the AI. We showed that its only fire attack had 0 uses left. We did not say that the uses come back when the team is healed. So the AI gave that attack up. That is our mistake too. Now the question says it.</li><li>One button press was partly our fault. Script Rules pressed once in front of the first rival and got no answer. Our program reported just that. But it was the script that took it for done, and that cost almost 19 minutes. So this one we share.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<ul><li>When a player does the same thing again and again, look at our program first. The player may be choosing well, and nobody carries it out.</li><li>Keep the game at the spot where it hangs. There the fault can be repeated, and the mend can be tested.</li><li>An AI can only choose as well as the facts we give it.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0232-when-the-players-without-our-rules-led.html"><span>The post before</span><strong>When the players without our rules pulled ahead</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

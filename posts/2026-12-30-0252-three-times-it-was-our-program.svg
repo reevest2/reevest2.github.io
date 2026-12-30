@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Our program, not the player</text>
+<g fill="none" stroke="#2a3b58" stroke-width="5"><rect x="40" y="130" width="350" height="400" rx="18"/><rect x="425" y="130" width="350" height="400" rx="18"/><rect x="810" y="130" width="350" height="400" rx="18"/></g>
+<text x="215" y="185" class="s gold m">The potion</text><text x="600" y="185" class="s gold m">The fifth move</text><text x="985" y="185" class="s gold m">Two against two</text>
+<path d="M200 222h30v32l34 52a22 22 0 0 1 -18 34h-62a22 22 0 0 1 -18 -34l34 -52z" fill="none" stroke="#eaf0fb" stroke-width="7" stroke-linejoin="round"/><path d="M182 296h66l14 22a10 10 0 0 1 -8 14h-78a10 10 0 0 1 -8 -14z" fill="#5fd0d6"/><path d="M190 217h50" stroke="#eaf0fb" stroke-width="9" stroke-linecap="round"/>
+<g fill="#5fd0d6"><rect x="475" y="225" width="115" height="42" rx="8"/><rect x="610" y="225" width="115" height="42" rx="8"/><rect x="475" y="277" width="115" height="42" rx="8"/><rect x="610" y="277" width="115" height="42" rx="8"/></g><rect x="542" y="331" width="115" height="42" rx="8" fill="none" stroke="#ffb52e" stroke-width="5" stroke-dasharray="12 8"/><text x="600" y="364" class="s gold m">?</text>
+<g fill="#5fd0d6"><circle cx="890" cy="262" r="28"/><circle cx="890" cy="334" r="28"/></g><g fill="#ff8a5c"><circle cx="1080" cy="262" r="28"/><circle cx="1080" cy="334" r="28"/></g><path d="M945 298h80M960 282l-16 16l16 16M1010 282l16 16l-16 16" fill="none" stroke="#eaf0fb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215" y="440" class="s m">chosen 28 times,</text><text x="215" y="482" class="s m">never taken</text>
+<text x="600" y="440" class="s m">a question it</text><text x="600" y="482" class="s m">could not answer</text>
+<text x="985" y="440" class="s m">a fight it</text><text x="985" y="482" class="s m">did not know</text>
+<text x="40" y="592" class="s soft">All three are mended, and the players went on.</text>
+</svg>
