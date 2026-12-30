@@ -12,10 +12,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), site = dirname(here);
 const TAGS = { 'Update': 'update', 'Learning': 'learning', 'Our mistake': 'mistake', 'Milestone': 'milestone' };
-const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw', 'Model Trained': 'mt', 'Combo Trained': 'ct' };
-const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw'], ['Script Rules', 'Script Raw', 'Combo Light', 'Combo Raw', 'Combo Middle', 'Model Raw'], ['Model Raw', 'Model Trained', 'Combo Trained', 'Script Rules', 'Script Raw', 'Combo Raw']]; // a post tells of one of these groups, every player once
-const BARE = ['Script Raw', 'Model Raw', 'Combo Raw'];
-const TRAINED = ['Model Trained', 'Combo Trained']; // they learned from scripts with and without rules, so they are neither blue nor orange
+const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw', 'Model Trained': 'mt', 'Combo Trained': 'ct', 'Tiny': 'mt', 'Big': 'mw', 'Duo': 'ct', 'Rulebook': 'sr', 'Script': 'sw', 'Script + Big': 'cw' }; // the last six are new names from 30 December 2026, for the players of the seventh round
+const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw'], ['Script Rules', 'Script Raw', 'Combo Light', 'Combo Raw', 'Combo Middle', 'Model Raw'], ['Model Raw', 'Model Trained', 'Combo Trained', 'Script Rules', 'Script Raw', 'Combo Raw'], ['Tiny', 'Big', 'Duo', 'Rulebook', 'Script', 'Script + Big']]; // a post tells of one of these groups, every player once
+const BARE = ['Script Raw', 'Model Raw', 'Combo Raw', 'Script', 'Big', 'Script + Big'];
+const TRAINED = ['Model Trained', 'Combo Trained', 'Tiny', 'Duo']; // they learned from scripts with and without rules, so they are neither blue nor orange
 const STOPS = { van: 'Van', out: 'Just outside', house: 'House', town: 'First town', lab: 'Laboratory', gym: 'First gym', '?': 'Not noted' };
 const HOURS = { morning: '09:00', midday: '12:00', afternoon: '15:00', evening: '19:00' };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');

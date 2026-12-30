@@ -6,16 +6,16 @@ Scripts can help it: how to walk, fight, heal and shop. They are written before 
 
 We want to find out three things. Do clear rules make the scripts better? Does a small AI play better with scripts than alone? And how far can any of them get?
 
-Six players play in the round that runs now. Three have no script:
+Six players began the seventh round. We gave them new names on 30 December. Three have no script:
 
-- Model Raw: the small AI alone. It is a language model, so it can read.
-- Model Trained: a much smaller model of our own, alone. It learned from choices of our scripts.
-- Combo Trained: both of them together.
+- Tiny (was Model Trained): a very small AI of our own, alone. It learned from choices of our scripts. It cannot read.
+- Big (was Model Raw): the small AI from above, alone. It is a language model, so it can read. Beside Tiny it is very big.
+- Duo (was Combo Trained): both of them together.
 
 Three play with scripts, to compare:
 
-- Script Rules (with our 26 short rules) and Script Raw (without): scripts only. No AI is asked while the game runs.
-- Combo Raw (without rules): scripts play, and ask the language model now and then.
+- Rulebook (was Script Rules, with our 26 short rules) and Script (was Script Raw, without): scripts only. No AI is asked while the game runs.
+- Script + Big (was Combo Raw, without rules): scripts play, and ask Big now and then.
 
 Combo Light and Combo Middle, both with rules, played in earlier rounds.
 

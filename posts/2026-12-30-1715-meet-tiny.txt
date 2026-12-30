@@ -1,0 +1,58 @@
+Title: Meet Tiny
+Time: about 17:15, Eastern time
+Tag: Update
+In one line: Our own small AI fits in a very small file, and it plays on alone. It was the first of six players in the second town. That is an early sign, not a proof.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: The new names, with the old ones below. Tiny was Model Trained. Big was Model Raw. Duo was Combo Trained. Rulebook was Script Rules. Script was Script Raw. Script + Big was Combo Raw.
+Second picture: The Tiny family we want to try next. Tiny Fast: the quickest win. Tiny 100: see and do it all. Tiny Fresh: starts blank. New Duo: the large AI is the boss of Tiny.
+
+## Where each player stands
+- Tiny | ? | Plays on, alone. At 49:36 of game time: 14 trainers beaten, no badge yet.
+- Big | ? | Paused. No trainer beaten yet. It lost its team once, by poison.
+- Duo | ? | Paused at 35:14 of game time. 3 trainers beaten, no badge yet.
+- Rulebook | ? | Paused at 42:11 of game time. 9 trainers beaten, no badge yet.
+- Script | ? | Paused at 37:00 of game time. 8 trainers beaten, no badge yet.
+- Script + Big | ? | Paused at 36:10 of game time. 5 trainers beaten, no badge yet.
+
+## What happened
+Tiny is our own small AI. Until today it was called Model Trained. It really is tiny: its file is about 235 kilobytes, smaller than most phone photos.
+
+Tiny learned from about 32,000 choices in earlier games. About nine in ten were made by our scripts, the rest by our own program. All were in this same game. Tiny cannot read what people say. Our helper program lists the choices, and Tiny gives each one a score.
+
+How is it doing? This is the game time of all six players at two places:
+
+| | First trainer beaten | Second town |
+| Tiny | 14:56 | 26:44 |
+| Script | 14:30 | 27:34 |
+| Script + Big | 14:42 | 28:24 |
+| Rulebook | 14:30 | 29:54 |
+| Duo | 20:06 | not yet |
+| Big | not yet | not yet |
+
+Tiny came to the second town first. At 49:36 it had beaten 14 trainers and lost to none, and its team had never fainted.
+
+But look closely. This is one game for each player, so it may be luck. And Script and Rulebook played their last game over again, the same choices at the same times. So each of their times is an old game seen twice, not a second result.
+
+Now only Tiny plays on. The other five are paused, and their saves are kept. The owner of this site decided that. Big had lost its team at 14:23: it was poisoned and fainted on the way to heal.
+
+What would it show if Tiny beats the game? That a very small AI can do it, once, with a lot of help. Our helper program reads the screen and walks. It also made 48 of the 772 choices so far. And Tiny learned from scripts that had played this same game. So it would not show that Tiny can play a game it has never seen.
+
+The Tiny family we want to try next:
+
+[second picture]
+
+- Tiny Fast looks for the quickest win.
+- Tiny 100 tries to see and do as much as it can.
+- Tiny Fresh starts blank. It learns only from its own play.
+- Duo, turned round. Today the small AI leads and asks the large one. In the new Duo, the large AI is the boss. It gives Tiny a job, and Tiny does it and calls back.
+
+These are ideas of the owner. We are working on them. None has played yet.
+
+## What changed
+- Six players have new names. The picture at the top shows them, with the old names below. The players are the same.
+- Only Tiny plays on. Five players are paused.
+- Every new game now gets its own dice, so that no player repeats an old game.
+
+## What we learned
+- Two equal times can be one game seen twice. Look at the choices before you count it as a second result.
+- A good name says what a player is. “Model Trained” and “Combo Trained” did not.
