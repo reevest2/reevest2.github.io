@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="74" class="b">Five players past the second gym</text>
+<text x="40" y="118" class="s soft">Game time until the second badge</text>
+<text x="40" y="176" class="s">Combo Middle</text><rect x="320" y="140" width="405" height="50" rx="9" fill="#5fd0d6"/><text x="747" y="176" class="s gold">115:47</text>
+<text x="40" y="246" class="s">Combo Light</text><rect x="320" y="210" width="429" height="50" rx="9" fill="#5fd0d6"/><text x="771" y="246" class="s gold">122:42</text>
+<text x="40" y="316" class="s">Script Raw</text><rect x="323" y="283" width="424" height="44" rx="7" fill="none" stroke="#ff8a5c" stroke-width="6" stroke-dasharray="16 12"/><text x="772" y="316" class="s gold">122:54, with help</text>
+<text x="40" y="386" class="s">Script Rules</text><rect x="320" y="350" width="462" height="50" rx="9" fill="#5fd0d6"/><text x="804" y="386" class="s gold">132:02</text>
+<text x="40" y="456" class="s">Combo Raw</text><rect x="320" y="420" width="505" height="50" rx="9" fill="#ff8a5c"/><text x="847" y="456" class="s gold">144:22, second fight</text>
+<text x="40" y="526" class="s">Model Raw</text><text x="320" y="526" class="s soft">no badge yet</text>
+<rect x="40" y="576" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="84" y="603" class="s soft">with our rules</text><rect x="370" y="576" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="414" y="603" class="s soft">without</text><rect x="623" y="579" width="42" height="24" rx="5" fill="none" stroke="#ff8a5c" stroke-width="5" stroke-dasharray="10 7"/><text x="680" y="603" class="s soft">helped by hand</text>
+</svg>
