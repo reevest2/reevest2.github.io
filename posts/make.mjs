@@ -18,6 +18,7 @@ const BARE = ['Script Raw', 'Model Raw', 'Combo Raw'];
 const STOPS = { van: 'Van', out: 'Just outside', house: 'House', town: 'First town', lab: 'Laboratory', gym: 'First gym', '?': 'Not noted' };
 const HOURS = { morning: '09:00', midday: '12:00', afternoon: '15:00', evening: '19:00' };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+const EXTRA = ['second', 'third'], key = (n) => `${n[0].toUpperCase()}${n.slice(1)} picture`;
 const PARTS = ['Where each player stands', 'What happened', 'What changed', 'What we learned'];
 const NOT_ALLOWED = [[/\b[a-z]:[\\/]/i, 'a path'], [/https?:|www\./i, 'an address'], [/\S@\S/, 'a mail address'], [/\b\d+\.\d+\.\d+\.\d+\b/, 'a machine address']];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -49,9 +50,11 @@ function read(file) {
   post.gaps = text.match(/\[TO FILL[^\]]*\]/g) ?? [];
   for (const s of post.stands) if (s.length !== 3 || !PLAYERS[s[0]] || !STOPS[s[1]]) wrong.push(`write "- Player | place | words", place one of: ${Object.keys(STOPS).join(', ')}. Not: ${s.join(' | ')}`);
   if (existsSync(join(here, `${name}.svg`)) && !post.Picture) wrong.push('it has its own drawing, so "Picture:" must say in words what is on it');
-  // a second drawing: posts/<name>-second.svg, its words in "Second picture:", its place a line [second picture] in What happened
-  const two = [existsSync(join(here, `${name}-second.svg`)), Boolean(post['Second picture']), /^\[second picture\]$/m.test(post.parts['What happened'] ?? '')];
-  if (two.some(Boolean) && !two.every(Boolean)) wrong.push('a second drawing needs all three: the file <name>-second.svg, "Second picture:" and a line [second picture] in What happened');
+  // one or two more drawings: posts/<name>-second.svg and -third.svg, the words in "Second picture:", the place a line [second picture] in What happened
+  for (const n of EXTRA) {
+    const all = [existsSync(join(here, `${name}-${n}.svg`)), Boolean(post[key(n)]), new RegExp(`^\\[${n} picture\\]$`, 'm').test(post.parts['What happened'] ?? '')];
+    if (all.some(Boolean) && !all.every(Boolean)) wrong.push(`a ${n} drawing needs all three: the file <name>-${n}.svg, "${key(n)}:" and a line [${n} picture] in What happened`);
+  }
   return { ...post, wrong };
 }
 
@@ -159,7 +162,7 @@ function postPage(p, before, after) {
 <a class="ep-pic" href="${p.name}.png"><img src="${p.name}.png" width="1200" height="630" alt="${esc(words(p))}"></a>
 <p class="small">Our own drawing. Press it to open it large.</p></div></section>
 <section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
-${paras(p.parts['What happened']).replace('<p>[second picture]</p>', () => `<a class="ep-pic" href="${p.name}-second.png"><img src="${p.name}-second.png" width="1200" height="630" alt="${esc(p['Second picture'])}"></a>\n<p class="small">Our own drawing. Press it to open it large.</p>`)}
+${EXTRA.reduce((h, n) => h.replace(`<p>[${n} picture]</p>`, () => `<a class="ep-pic" href="${p.name}-${n}.png"><img src="${p.name}-${n}.png" width="1200" height="630" alt="${esc(p[key(n)])}"></a>\n<p class="small">Our own drawing. Press it to open it large.</p>`), paras(p.parts['What happened']))}
 <h2>Where each player stands</h2>
 <ul class="ep-four">${p.group.map((n) => { const s = p.stands.find((x) => x[0] === n); return `<li class="${BARE.includes(n) ? 'bare' : 'ruled'}"><strong>${n}</strong><span>${esc(s[2])}</span></li>`; }).join('')}</ul>
 <h2>What changed</h2>
@@ -205,7 +208,7 @@ if (bad.length) { console.error('Nothing was made.'); process.exit(1); }
 if (process.argv.includes('--check')) { console.log(`${posts.length} posts, nothing missing. It cannot tell whether the words are true.`); process.exit(0); }
 const book = join(here, 'pictures.json'), seen = existsSync(book) ? JSON.parse(readFileSync(book, 'utf8')) : {}, marks = {};
 posts.forEach((p, i) => {
-  for (const name of p['Second picture'] ? [p.name, `${p.name}-second`] : [p.name]) {
+  for (const name of [p.name, ...EXTRA.filter((n) => p[key(n)]).map((n) => `${p.name}-${n}`)]) {
     const svg = drawing(p, name), png = join(here, `${name}.png`), mark = createHash('sha256').update(svg).digest('hex').slice(0, 16);
     if (seen[name] !== mark || !existsSync(png)) { takePicture(svg, png); console.log(`picture  ${name}`); }
     marks[name] = mark;

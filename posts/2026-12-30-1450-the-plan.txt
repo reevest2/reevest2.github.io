@@ -1,0 +1,73 @@
+Title: The plan: an AI that beats the game by itself
+Time: about 14:50, Eastern time
+Tag: Update
+In one line: We have two goals: an AI that makes every choice and beats the game, and an honest test of whether Specforge’s way of working helps.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: A road with seven stops. Scripts play ahead: done. A small model learns: we are here. Then it is paired with a big one, then the first badge, eight badges, the last fights, and another game.
+Second picture: How the parts work together. The game asks. The helper lists the choices and the facts. The small model gives each choice a score. With a clear winner, the helper does it and remembers it. If the small model is not sure, or is stuck, or somebody said something important, the language model reads and decides, and then the helper does it. Then the game asks again.
+Third picture: Bars for what each part asks of one home computer. Language model: about 7 of 8 GB of the graphics card, about 31 of 64 GB of memory, 4 to 7 of 16 processor threads. Small model while it learns: no graphics card, about 0.4 GB of memory, one thread. One game with its player: graphics card not measured, about 0.7 GB of memory, about one thread.
+
+## Where each player stands
+- Script Rules | gym | New game. First badge at 63:59.
+- Script Raw | gym | New game. First badge at 60:24, the first of this round.
+- Combo Light | gym | New game. First badge at 60:48.
+- Combo Raw | gym | New game. First badge at 61:46.
+- Combo Middle | out | New game. On its way to the first gym.
+- Model Raw | town | New game. No badge yet. It lost once and went on from its own save.
+
+## What happened
+Many small steps are behind us. So here is the plan, in one place.
+
+We have two goals.
+
+- An AI beats this game, and it makes every choice itself. Then the very same model plays other games of the series. We do not train it again for them.
+- We find out whether Specforge’s way of working really helps. That way is: write down clearly what is wanted, let a fresh builder build it, and check it with checks the builder never saw.
+
+Where are we today? Our players with scripts have reached three badges. A script is a small program that makes one kind of choice. Script Rules and Script Raw have no AI at all while they play. But one player lets an AI make nearly every choice, and it has no badge yet. That is the honest starting point.
+
+This is the road to the first goal:
+
+- The scripts play ahead. Their choices are lessons.
+- A very small model of our own learns from these lessons. We picked about 43,000 choices from 29 games. Some whole games are kept back, to test it.
+- Then we pair it with a language model. That is a much larger AI that reads and writes text. No script chooses any more.
+- Then come the first badge, all eight badges, and the last fights.
+- Then another game, with the same model.
+
+This is how the two models are to work together:
+
+[second picture]
+
+The small model makes the many quick choices. The language model is asked only when somebody said something important, when the player is stuck, or when the small model is not sure.
+
+Why not ask the language model every time? Look at what each part needs:
+
+[third picture]
+
+The language model needs about 4 to 5 seconds for an answer in our games, and it answers only one question at a time. So it should be asked rarely.
+
+The small model is tiny beside it. Its file is about a quarter of a megabyte, less than many photos. It needs less than a thousandth of a second for most answers. That is its own time only: the helper has to gather the facts first. And it cannot read. It only gives a score to the choices it is shown. That is why it needs the big one.
+
+These numbers are from one computer on one afternoon. The computer was full with six games running, so a game may take more when there is room.
+
+There is one more part, and we always say so openly: our helper program. It is the eyes, the map, the memory, the legs and the hands of every player. It reads the screen, walks and presses the buttons. It also lists the choices. Today it still makes some choices itself. In a fight, for example, it picks the attack for the players with scripts.
+
+So for each new player we will show how many choices came from the small model, how many from the language model, and how many from our program. For the program, the aim is zero.
+
+And the road to the second goal: we write one part of the helper down as a spec. A fresh builder builds that part from the spec alone. Then its version and ours take the same tests. What counts as better is written down before. The spec is being written now.
+
+What do we not know yet?
+
+- Can such a small model carry a player this far?
+- Do its lessons help in another game?
+- Does the spec help at all?
+
+We promise nothing, and we name no dates. If the answer is no, we will write that too.
+
+## What changed
+- A sixth round is running since this afternoon. All six players began a new game.
+- In our last post we said that the AI player gets a notebook. It is not in this round yet. But that player may now save its game.
+- The small model has had its first lessons. It has not played a game yet.
+
+## What we learned
+- Say the goal first, and say what would count as reaching it.
+- Say who makes each choice. “An AI plays the game” can hide a lot of ordinary program.
