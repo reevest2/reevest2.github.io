@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">All four: a first Pokémon</text>
+<use href="#sr" transform="translate(74 198) scale(1.7)"/><text x="118" y="179" class="s">Script Rules</text><rect x="370" y="132" width="438" height="70" rx="10" fill="#5fd0d6"/><circle cx="766" cy="167" r="23" fill="#ffb52e" stroke="#10243e" stroke-width="5"/><text x="728" y="184" class="b" style="text-anchor:end;fill:#10243e">3:57</text>
+<use href="#mw" transform="translate(74 296) scale(1.7)"/><text x="118" y="277" class="s">Model Raw</text><rect x="370" y="230" width="466" height="70" rx="10" fill="#ff8a5c"/><circle cx="794" cy="265" r="23" fill="#ffb52e" stroke="#10243e" stroke-width="5"/><text x="756" y="282" class="b" style="text-anchor:end;fill:#10243e">4:12</text>
+<use href="#sw" transform="translate(74 394) scale(1.7)"/><text x="118" y="375" class="s">Script Raw</text><rect x="370" y="328" width="500" height="70" rx="10" fill="#ff8a5c"/><circle cx="828" cy="363" r="23" fill="#ffb52e" stroke="#10243e" stroke-width="5"/><text x="790" y="380" class="b" style="text-anchor:end;fill:#10243e">4:30</text>
+<use href="#mr" transform="translate(74 492) scale(1.7)"/><text x="118" y="473" class="s">Model Rules</text><rect x="370" y="426" width="651" height="70" rx="10" fill="#5fd0d6"/><circle cx="979" cy="461" r="23" fill="#ffb52e" stroke="#10243e" stroke-width="5"/><text x="941" y="478" class="b" style="text-anchor:end;fill:#10243e">5:52</text>
+<path d="M1036 118V524" stroke="#eaf1fb" stroke-width="5" stroke-dasharray="14 10"/><text x="1054" y="172" class="s">old best</text><text x="1054" y="214" class="s">6:00</text>
+<text x="40" y="590" class="s soft">Minutes of game time. One round, practice.</text>
+</svg>

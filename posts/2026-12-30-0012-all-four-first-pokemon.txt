@@ -1,0 +1,46 @@
+Title: All four have their first Pokémon
+Time: about 00:12
+Tag: Milestone
+In one line: For the first time, all four players got a Pokémon in the same round. Even the slowest beat the old best of 6 minutes.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Four lanes, one for each player, with a ball at the end. Script Rules 3:57, Model Raw 4:12, Script Raw 4:30, Model Rules 5:52. A dashed line behind them shows the old best, 6:00.
+
+## Where each player stands
+- Script Rules | lab | First Pokémon after 3:57. Ended at its first save, by our fault.
+- Script Raw | lab | First Pokémon after 4:30. Ended at its first save, by our fault.
+- Model Rules | house | First Pokémon after 5:52. Ended at its first save, by our fault.
+- Model Raw | house | First Pokémon after 4:12. We stopped it after 9:03, because all four start over.
+
+## What happened
+All four players started a new game together. Each got its first Pokémon and won its first fight with it. These are minutes and seconds of game time:
+
+| | First Pokémon | Its best before | Out of the house
+| Script Rules | 3:57 | 6:00 | 1:13
+| Model Raw | 4:12 | 11:59 | 1:21
+| Script Raw | 4:30 | 7:30 | 1:09
+| Model Rules | 5:52 | none | 2:38
+
+Game time is not real time. The game stands still while the AI thinks, and the two AI players take turns to ask. Model Raw needed about 7 real minutes for its 4:12. The scripts ask no AI, so their game can run faster than the clock: the whole round of Script Rules, 4:38 of game time, took 2:26.
+
+In the last post Model Raw went round between two doors. This time it got out of town.
+
+Model Rules took longer. When the two met the professor, both had found 8 places. Model Rules had talked to 9 people, Model Raw to 8. Exploring is not bad. But part of its extra time went on repeats:
+
+- In its room it went back to the clock three times after the clock was set, and once more to the computer.
+- One of our rules says: when someone moves, try closed ways again. It seems to have read this as: talk to people again. Before it met the professor, it gave “someone moved” as its reason 14 times.
+
+Then came our own mistake. Three players ended at their first save: both script players and Model Rules. Our program could not store the new names of the doors, and it stopped the round. Model Raw had not saved yet.
+
+## What changed
+New in this round:
+
+- Claude wrote the scripts for both script players. Before, smaller AIs wrote them.
+- Qwen4 played for both AI players.
+- Signs are read out, doors have names, and the AI players get a short history of where they have been.
+
+After the round we mended the saving. All four start over.
+
+## What we learned
+Many things were new at once, so we cannot say which of them made the players quicker. It is also only one round.
+
+A new part can break an old one. We gave the doors names, and the saving broke.
