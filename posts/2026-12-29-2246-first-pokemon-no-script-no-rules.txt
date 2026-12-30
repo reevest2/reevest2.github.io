@@ -27,7 +27,7 @@ Part of the trouble was its own:
 - It named roads, a town and a tunnel that nobody in our log had told it of. It has them from memory. Twice it looked for a professor who belongs to another Pokémon game.
 - After it had its Pokémon, it still went looking for its first one. It walked in and out of the laboratory, though our list told it what it had.
 
-After 16 minutes 44 seconds it lost. Its only Pokémon had been poisoned in a fight and fainted on the way. That is not the end of the game: the player wakes up at home, with half of its money gone. It went out again, and was in its next fight when the log ends.
+After 16 minutes 44 seconds it lost. Its only Pokémon had been poisoned in a fight and fainted on the way. The game itself goes on after that: the player wakes up at home, with half of its money gone. By our own rule the try is over. It was already in its next fight when we closed it.
 
 ## What changed
 These changes were made while it played, so they did not help it in this run:
