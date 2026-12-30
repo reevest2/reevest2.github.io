@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="74" class="b">Four of six have the badge</text>
+<text x="40" y="118" class="s soft">Game time in the fourth round</text>
+<text x="40" y="176" class="s">Script Rules</text><rect x="320" y="140" width="197" height="50" rx="9" fill="#5fd0d6"/><text x="539" y="176" class="s gold">57:58</text>
+<path d="M682 136l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M671 165l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="246" class="s">Script Raw</text><rect x="320" y="210" width="277" height="50" rx="9" fill="#ff8a5c"/><text x="619" y="246" class="s gold">81:21</text>
+<path d="M762 206l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M751 235l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="316" class="s">Combo Light</text><rect x="320" y="280" width="291" height="50" rx="9" fill="#5fd0d6"/><text x="633" y="316" class="s gold">85:36</text>
+<path d="M776 276l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M765 305l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="386" class="s">Combo Raw</text><rect x="320" y="350" width="400" height="50" rx="9" fill="#ff8a5c"/><text x="742" y="386" class="s gold">117:38</text>
+<path d="M904 346l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M893 375l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="456" class="s">Combo Middle</text><rect x="323" y="423" width="558" height="44" rx="7" fill="none" stroke="#5fd0d6" stroke-width="6"/><text x="906" y="456" class="s">lost, 166:00</text>
+<text x="40" y="526" class="s">Model Raw</text><rect x="323" y="493" width="572" height="44" rx="7" fill="none" stroke="#ff8a5c" stroke-width="6" stroke-dasharray="16 12"/><text x="920" y="526" class="s">no gym yet</text>
+<rect x="40" y="576" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="84" y="603" class="s soft">with our rules</text><rect x="380" y="576" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="424" y="603" class="s soft">without</text><text x="1160" y="603" class="s soft" style="text-anchor:end">first try of each</text>
+</svg>
