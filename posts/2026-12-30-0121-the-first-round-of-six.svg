@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="70" class="b">Who got how far?</text>
+<text x="345" y="132" class="s soft m">Out of</text><text x="345" y="168" class="s soft m">house</text>
+<text x="495" y="132" class="s soft m">First</text><text x="495" y="168" class="s soft m">Pokémon</text>
+<text x="645" y="132" class="s soft m">Second</text><text x="645" y="168" class="s soft m">town</text>
+<text x="795" y="132" class="s soft m">First</text><text x="795" y="168" class="s soft m">trainer</text>
+<text x="945" y="168" class="s soft m">Pokédex</text>
+<text x="1095" y="132" class="s soft m">Third</text><text x="1095" y="168" class="s soft m">town</text>
+<text x="40" y="226" class="s">Script Rules</text><path d="M290 240H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 240H1095" stroke="#5fd0d6" stroke-width="10"/>
+<use href="#sr" transform="translate(1095 240) scale(1.4)"/>
+<text x="40" y="290" class="s">Combo Light</text><path d="M290 304H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 304H945" stroke="#5fd0d6" stroke-width="10"/>
+<circle cx="1095" cy="304" r="6" fill="#2a3b58"/>
+<use href="#cb" transform="translate(945 304) scale(1.4)"/>
+<text x="40" y="354" class="s">Combo Middle</text><path d="M290 368H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 368H645" stroke="#5fd0d6" stroke-width="10"/>
+<circle cx="795" cy="368" r="6" fill="#2a3b58"/>
+<circle cx="945" cy="368" r="6" fill="#2a3b58"/>
+<circle cx="1095" cy="368" r="6" fill="#2a3b58"/>
+<use href="#cb" transform="translate(645 368) scale(1.4)"/>
+<text x="40" y="418" class="s">Combo Heavy</text><path d="M290 432H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 432H645" stroke="#5fd0d6" stroke-width="10"/>
+<circle cx="795" cy="432" r="6" fill="#2a3b58"/>
+<circle cx="945" cy="432" r="6" fill="#2a3b58"/>
+<circle cx="1095" cy="432" r="6" fill="#2a3b58"/>
+<use href="#cb" transform="translate(645 432) scale(1.4)"/>
+<path d="M780 398l30 30m0 -30l-30 30" stroke="#ffb52e" stroke-width="8"/><text x="829" y="422" class="s gold">lost here</text>
+<text x="40" y="482" class="s">Combo Raw</text><path d="M290 496H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 496H645" stroke="#ff8a5c" stroke-width="10"/>
+<circle cx="795" cy="496" r="6" fill="#2a3b58"/>
+<circle cx="945" cy="496" r="6" fill="#2a3b58"/>
+<circle cx="1095" cy="496" r="6" fill="#2a3b58"/>
+<use href="#cw" transform="translate(645 496) scale(1.4)"/>
+<text x="40" y="546" class="s">Model Raw</text><path d="M290 560H1150" stroke="#2a3b58" stroke-width="4"/><path d="M290 560H495" stroke="#ff8a5c" stroke-width="10"/>
+<circle cx="645" cy="560" r="6" fill="#2a3b58"/>
+<circle cx="795" cy="560" r="6" fill="#2a3b58"/>
+<circle cx="945" cy="560" r="6" fill="#2a3b58"/>
+<circle cx="1095" cy="560" r="6" fill="#2a3b58"/>
+<use href="#mw" transform="translate(495 560) scale(1.4)"/>
+<text x="40" y="612" class="s soft">Not equal time: the top two played about 50 minutes, the others 10 to 19.</text>
+</svg>

@@ -1,0 +1,64 @@
+Title: The first round of six: who got how far
+Time: about 01:21
+Tag: Update
+In one line: Script Rules, with no AI, reached the third town. Combo Light got the Pokédex. Combo Heavy lost to the first trainer. Nobody has a badge.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Six lanes, one for each player, with the furthest point of each. Script Rules: third town. Combo Light: Pokédex. Combo Middle and Combo Raw: second town. Combo Heavy: second town, then an X at the first trainer, where it lost. Model Raw: first Pokémon.
+
+## Where each player stands
+- Script Rules | town | Reached the third town after 40:58. Beat all 6 trainers it fought. Three Pokémon, the best at level 11. Played 49:17.
+- Combo Light | town | Got the Pokédex after 35:16. Three Pokémon, the best at level 10. Played 50:22.
+- Combo Middle | town | Reached the second town after 8:29. One Pokémon, level 7. Played 15:03.
+- Combo Heavy | town | Reached the second town after 7:45. Lost to the first trainer at 11:04 and started a new game by itself.
+- Combo Raw | town | Reached the second town after 6:24. One Pokémon, level 6. Played 19:15.
+- Model Raw | town | First Pokémon after 6:16, now at level 7. Did not reach the second town. Played 10:04.
+
+## What happened
+The round began at about 00:55. We stopped it ourselves at about 01:21 to put in mends. So five of the six were still playing. Only Combo Heavy had lost.
+
+All times are minutes and seconds of game time:
+
+| | First Pokémon | 2nd town | Beat trainer | Pokédex
+| Script Rules | 3:50 | 5:53 | 14:20 | 24:10
+| Combo Light | 4:01 | 5:30 | 17:19 | 35:16
+| Combo Middle | 6:43 | 8:29 | no | no
+| Combo Heavy | 5:08 | 7:45 | lost | no
+| Combo Raw | 3:57 | 6:24 | no | no
+| Model Raw | 6:16 | no | no | no
+
+The 5:30 of Combo Light is a new best time to the second town.
+
+Is this fair? Not as it stands. Players that ask the AI often wait in line, so they played much less: 10 to 19 minutes, against about 50 for the other two. So we also look at all six after the same time:
+
+- After 10 minutes, five of them had reached the second town. Only Model Raw had not. Nobody had beaten the first trainer.
+- After 15 minutes, four were still in the comparison. Script Rules had beaten the first trainer. Combo Light, Combo Middle and Combo Raw had not.
+
+So the big lead of the first two is partly just more time to play.
+
+What each one did:
+
+- Script Rules went into the gym of the third town. The leader there is the player’s father in the game. He does not fight yet. He says that the first gym to beat is in another town, further on.
+- Combo Light asked the AI only 11 times in 50 minutes. After its Pokédex it caught two Pokémon.
+- Combo Middle asked 88 times. It trained, healed and shopped, and had not lost.
+- Combo Heavy met the first trainer with 15 of 21 health. That was the first lost fight against a trainer in this round.
+- Combo Raw ran away from 23 of 27 wild fights. So it gained only one level.
+- Model Raw went into the neighbor’s house five times and got stuck five times, all before its first Pokémon. After that it was not stuck again. It trained, and went home to its mother in the game, who made its Pokémon well.
+
+## What changed
+All six started a new game at about 01:22, with these mends:
+
+- A player can now open the storage of the computer in its room and take out the potion that lies there.
+- All scripts now train more, and look sooner after a hurt Pokémon.
+- The scripts written from our rules go back to a place when somebody in the game sends them there.
+- Combo Middle and Combo Raw ask the AI less often, so they wait less.
+- We now also write down the Pokédex, the first catch and a team of six.
+
+The next aim is the first gym. Then all six should beat it, then three gyms, and then the whole game.
+
+## What we learned
+This is one round, and it is practice. These are first signs, not proof:
+
+- Come strong and healthy to the first trainer. Two players won, at level 7 and level 8, both with full health. One lost, at level 6 and already hurt. We cannot tell yet which of the two matters more.
+- Asking the AI little did better than asking it a lot, so far. The two that asked least were first in the second town.
+- The AI alone went round in circles until it had its first Pokémon.
+- Our own program cost time. The storage could not be opened. And three players stood still for a minute on one and the same spot in a shop, five times in all. We do not know the cause yet.
