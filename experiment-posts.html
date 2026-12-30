@@ -13,14 +13,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="lab-notes.html">Lab notes</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="experiment-posts.html" aria-current="page">Pokémon posts</a><a href="lab-notes.html">Lab notes</a></nav></header>
 <main id="main">
 <section class="night top"><div class="wrap"><p class="for">Four players, one Pokémon game</p><h1 class="ep-h1">Posts from the experiment</h1>
-<p class="intro">Four copies of the same small AI try to play a Pokémon game. Two get clear written rules, two get none. Here is what happens, post by post. It is practice, not proof.</p>
+<p class="intro">Short posts on how small AIs get on in the game. Newest first.</p>
 <p><a class="tap" href="how-the-players-work.html">How the players work: what they get to see</a></p></div></section>
 <section class="sec"><div class="wrap">
+<section class="ep-about" aria-labelledby="about"><h2 id="about">What is this?</h2>
+<p>Can a small AI on a home computer beat a whole Pokémon game? It plays without the internet. Our program tells it only what a player could see.</p>
+<p>Scripts can help it: how to walk, fight, heal and shop. They are written before the game. At first small AIs wrote them; now Claude, a big AI, writes them. Claude never plays.</p>
+<p>We want to find out three things. Do clear rules make the scripts better? Does a small AI play better with scripts than alone? And how far can any of them get?</p>
+<ul><li><strong>Scripts only:</strong> no AI is asked while the game runs.</li><li><strong>Small AI only:</strong> it chooses every step itself.</li><li><strong>Both together:</strong> scripts do the everyday things, and the small AI chooses where the road forks. This kind is new.</li></ul>
+<p>So far no player has come further than the second town and the roads around it. We post what works and what goes wrong. It is practice, not proof.</p>
+<p class="small"><a class="tap" href="four-players-one-van.html">The whole story, in chapters</a></p></section>
 <div class="ep-filter" id="filter" role="group" aria-label="Show posts with one tag" hidden><button type="button" data-tag="" aria-pressed="true">All</button><button type="button" data-tag="update" aria-pressed="false">Update</button><button type="button" data-tag="learning" aria-pressed="false">Learning</button><button type="button" data-tag="mistake" aria-pressed="false">Our mistake</button><button type="button" data-tag="milestone" aria-pressed="false">Milestone</button></div>
-<ul class="ep-list ep-pinned"><li><img src="media/four-players-at-once.png" width="2534" height="1462" alt=""><div><p class="ep-meta"><span class="ep-tag pin">Pinned</span> <span>The long read</span></p><h2><a href="four-players-one-van.html">Four players, one van</a></h2><p>The story so far, in chapters: who plays, how all four got stuck beside a box, and one kitchen with two ways through it.</p></div></li></ul>
 <ul class="ep-list" id="posts">
 <li data-tag="learning"><img src="posts/2026-12-29-2336-fetching-from-a-slow-drive.png" width="1200" height="630" alt="" loading="lazy"><div><p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-29">29 December 2026, about 23:36</time></p><h2><a href="posts/2026-12-29-2336-fetching-from-a-slow-drive.html">The big AI was waiting for a slow drive</a></h2><p>Qwen4 does not fit on our graphics card and fetched pieces from a slow drive. Kept in memory, it answers in 2.7 seconds, not 4.2.</p></div></li>
 <li data-tag="learning"><img src="posts/2026-12-29-2312-a-better-start-a-worse-run.png" width="1200" height="630" alt="" loading="lazy"><div><p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-29">29 December 2026, about 23:12</time></p><h2><a href="posts/2026-12-29-2312-a-better-start-a-worse-run.html">A better start, and then a worse run</a></h2><p>After our mends Model Raw set the clock in half the time. Then it kept going back to it, and we stopped the run.</p></div></li>

@@ -108,7 +108,7 @@ function page(up, title, about, main, scripts = '') {
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="bar"><nav aria-label="Pages"><a href="${up}index.html">Specforge</a><a href="${up}demo.html">Try it</a><a href="${up}two-fighters-documents.html">Documents</a><a href="${up}how-specforge-works.html">How it works</a><a href="${up}lab-notes.html">Lab notes</a></nav></header>
+<header class="bar"><nav aria-label="Pages"><a href="${up}index.html">Specforge</a><a href="${up}demo.html">Try it</a><a href="${up}two-fighters-documents.html">Documents</a><a href="${up}how-specforge-works.html">How it works</a><a href="${up}experiment-posts.html" aria-current="page">Pokémon posts</a><a href="${up}lab-notes.html">Lab notes</a></nav></header>
 <main id="main">
 ${main}
 </main>
@@ -148,13 +148,21 @@ ${paras(p.parts['What we learned'])}
 </div></section>
 </article>`);
 }
+/* the words at the top of the list: posts/what-is-this.txt. A bullet's words before ":" are made bold */
+const ABOUT = 'what-is-this.txt';
+function blurb() {
+  const [head, ...body] = readFileSync(join(here, ABOUT), 'utf8').replace(/^\uFEFF/, '').replace(/\r/g, '').trim().split(/\n\s*\n/);
+  return `<section class="ep-about" aria-labelledby="about"><h2 id="about">${esc(head.replace(/^Heading: */, ''))}</h2>
+${paras(body.join('\n\n')).replace(/<li>([^:<]+:)/g, '<li><strong>$1</strong>')}
+<p class="small"><a class="tap" href="four-players-one-van.html">The whole story, in chapters</a></p></section>`;
+}
 function board(posts) {
   return page('', 'Posts from the experiment', 'Short posts from an experiment: four copies of the same small AI try to play a Pokémon game. Newest first.', `<section class="night top"><div class="wrap"><p class="for">Four players, one Pokémon game</p><h1 class="ep-h1">Posts from the experiment</h1>
-<p class="intro">Four copies of the same small AI try to play a Pokémon game. Two get clear written rules, two get none. Here is what happens, post by post. It is practice, not proof.</p>
+<p class="intro">Short posts on how small AIs get on in the game. Newest first.</p>
 <p><a class="tap" href="how-the-players-work.html">How the players work: what they get to see</a></p></div></section>
 <section class="sec"><div class="wrap">
+${blurb()}
 <div class="ep-filter" id="filter" role="group" aria-label="Show posts with one tag" hidden><button type="button" data-tag="" aria-pressed="true">All</button>${Object.entries(TAGS).map(([n, k]) => `<button type="button" data-tag="${k}" aria-pressed="false">${n}</button>`).join('')}</div>
-<ul class="ep-list ep-pinned"><li><img src="media/four-players-at-once.png" width="2534" height="1462" alt=""><div><p class="ep-meta"><span class="ep-tag pin">Pinned</span> <span>The long read</span></p><h2><a href="four-players-one-van.html">Four players, one van</a></h2><p>The story so far, in chapters: who plays, how all four got stuck beside a box, and one kitchen with two ways through it.</p></div></li></ul>
 <ul class="ep-list" id="posts">
 ${posts.map((p) => `<li data-tag="${TAGS[p.Tag]}"><img src="posts/${p.name}.png" width="1200" height="630" alt="" loading="lazy"><div><p class="ep-meta">${tag(p)} <time datetime="${p.day}">${esc(p.when)}</time></p><h2><a href="posts/${p.name}.html">${esc(p.Title)}</a></h2><p>${esc(p['In one line'])}</p></div></li>`).join('\n')}
 </ul>
@@ -162,7 +170,8 @@ ${posts.map((p) => `<li data-tag="${TAGS[p.Tag]}"><img src="posts/${p.name}.png"
 </div></section>`, '<script src="posts/filter.js"></script>\n');
 }
 
-const posts = readdirSync(here).filter((f) => f.endsWith('.txt')).map(read).sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : a.name < b.name ? 1 : -1));
+const posts = readdirSync(here).filter((f) => f.endsWith('.txt') && f !== ABOUT).map(read).sort((a, b) => (a.sort < b.sort ? 1 : a.sort > b.sort ? -1 : a.name < b.name ? 1 : -1));
+for (const [pattern, what] of NOT_ALLOWED) if (pattern.test(readFileSync(join(here, ABOUT), 'utf8'))) { console.error(`${ABOUT} holds ${what}. Nothing was made.`); process.exit(1); }
 const bad = posts.filter((p) => p.wrong.length);
 for (const p of bad) console.error(`${p.name}.txt\n${p.wrong.map((w) => `  - ${w}`).join('\n')}`);
 if (bad.length) { console.error('Nothing was made.'); process.exit(1); }

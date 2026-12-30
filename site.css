@@ -213,3 +213,5 @@ summary{padding:9px 0}.in>details{margin-bottom:18px}.steps .flow{margin-bottom:
 .guide.holds{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);display:flex;flex-direction:column}.guide.holds>*{flex:none}.guide.holds .rulebox{flex:0 1 auto;min-height:0;overflow:auto;border-bottom:1px solid var(--line)}
 .wfoot .btn:disabled{opacity:.75}
 @media(max-width:759px){.stage .made.two{line-height:1.35}.stage .made.two .frame{line-height:1.38}.stage .made.two .guideline{padding:4px 10px}.stage .made.two .frame .app{padding:6px}}
+/* a phone: the links stand in two rows, and the bar does not follow the reader */
+@media(max-width:599px){.bar{position:static}.bar nav{display:grid;grid-template-columns:repeat(6,1fr);padding:4px 6px}.bar a{grid-column:span 2;min-height:44px;font-size:16px}.bar a:nth-child(n+4){grid-column:span 3}}

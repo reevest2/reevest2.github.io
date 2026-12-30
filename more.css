@@ -1,6 +1,6 @@
 /* Pieces added 26 December 2026. Colours and type come from home.css. Everything here is the finished, still state. */
-@media(max-width:479px){.bar a{font-size:14.5px;padding:0 3px}.bar nav{padding:4px 6px}}
-@media(max-width:345px){.bar a{font-size:12.5px;padding:0 1px;min-width:0}}
+/* a phone: the links stand in two rows, and the bar does not follow the reader */
+@media(max-width:599px){.bar{position:static}.bar nav{display:grid;grid-template-columns:repeat(3,1fr);padding:4px 6px}.bar a{min-height:44px;font-size:16px}}
 
 /* opening: three sentences, one picture */
 .first h1{margin-bottom:12px}

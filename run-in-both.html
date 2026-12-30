@@ -108,6 +108,7 @@ html { scroll-padding-top: 68px; -webkit-text-size-adjust: 100%; } a { color: va
 .site-foot section { margin: 0; min-width: 0; } .site-foot h2 { font-size: 1.5rem; color: #eaf1fb; margin-bottom: 14px; } .site-foot section > h2 + p { color: inherit; margin-top: 0; } .site-foot p + p { margin-top: 14px; } .site-foot a { color: #eaf1fb; display: inline-flex; min-height: 44px; align-items: center; margin-right: 18px; } .site-foot .credit { overflow-wrap: anywhere; }
 .site-bar :focus-visible, .site-foot :focus-visible { outline-color: #ffb52e; }
 @media (min-width: 800px) { .site-bar nav { padding: 4px 28px; justify-content: flex-start; gap: 10px; } .site-bar a { padding: 0 14px; font-size: 17px; letter-spacing: 0; } .site-bar a:first-child { margin-right: auto; } .site-foot > div { padding: 0 32px; grid-template-columns: 1fr 1.3fr; gap: 56px; } }
+@media (max-width: 599px) { .site-bar { position: static; } .site-bar nav { display: grid; grid-template-columns: repeat(6, 1fr); padding: 4px 6px; } .site-bar a { grid-column: span 2; min-height: 44px; } .site-bar a:nth-child(n+4) { grid-column: span 3; } }
 @media (max-width: 345px) { .site-bar a { font-size: 14px; padding: 0 3px; } }
 [hidden] { display: none !important; }
 @media (max-width: 760px) { main { padding: 26px 16px 48px; } .views, .changes, .pair, .codes { grid-template-columns: minmax(0, 1fr); } .strip, .play { padding: 18px 16px; } .views button { padding: 10px 14px; } .bar .btn { flex: 1; } .bar select { flex-basis: 100%; } th, td { padding: 9px 10px; font-size: .93rem; } .asked .bar { width: 100%; margin: 0; } }
@@ -116,7 +117,7 @@ html { scroll-padding-top: 68px; -webkit-text-size-adjust: 100%; } a { color: va
 </head>
 <body>
 <a class="site-skip" href="#main">Skip to the page</a>
-<header class="site-bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a></nav></header>
+<header class="site-bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="experiment-posts.html">Pokémon posts</a></nav></header>
 <main id="main">
   <h1>The same rules, in two languages</h1>
   <p class="lede">This is an experiment from Specforge, a project that writes a product’s rules down so a computer can check them. The same 70 rules were written separately in two programming languages, Python and JavaScript, to see whether the two agree.</p>

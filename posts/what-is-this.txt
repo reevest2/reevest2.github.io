@@ -1,0 +1,13 @@
+Heading: What is this?
+
+Can a small AI on a home computer beat a whole Pokémon game? It plays without the internet. Our program tells it only what a player could see.
+
+Scripts can help it: how to walk, fight, heal and shop. They are written before the game. At first small AIs wrote them; now Claude, a big AI, writes them. Claude never plays.
+
+We want to find out three things. Do clear rules make the scripts better? Does a small AI play better with scripts than alone? And how far can any of them get?
+
+- Scripts only: no AI is asked while the game runs.
+- Small AI only: it chooses every step itself.
+- Both together: scripts do the everyday things, and the small AI chooses where the road forks. This kind is new.
+
+So far no player has come further than the second town and the roads around it. We post what works and what goes wrong. It is practice, not proof.
