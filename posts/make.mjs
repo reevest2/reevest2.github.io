@@ -166,8 +166,8 @@ ${paras(body.join('\n\n')).replace(/<li>([^:<]+:)/g, '<li><strong>$1</strong>')}
 <p class="small"><a class="tap" href="four-players-one-van.html">The whole story, in chapters</a></p></section>`;
 }
 function board(posts) {
-  return page('', 'Posts from the experiment', 'Short posts from an experiment: four copies of the same small AI try to play a Pokémon game. Newest first.', `<section class="night top"><div class="wrap"><p class="for">Four players, one Pokémon game</p><h1 class="ep-h1">Posts from the experiment</h1>
-<p class="intro">Short posts on how small AIs get on in the game. Newest first.</p>
+  return page('', 'Posts from the experiment', 'Short posts from an experiment: six players try to beat a Pokémon game, with scripts, with a small AI, or with both. Newest first.', `<section class="night top"><div class="wrap"><p class="for">Six players, one Pokémon game</p><h1 class="ep-h1">Posts from the experiment</h1>
+<p class="intro">Short posts on how scripts and a small AI get on in the game. Newest first.</p>
 <p><a class="tap" href="how-the-players-work.html">How the players work: what they get to see</a></p></div></section>
 <section class="sec"><div class="wrap">
 ${blurb()}

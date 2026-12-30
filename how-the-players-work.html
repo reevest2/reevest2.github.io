@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How the players work: Specforge</title>
-<meta name="description" content="What the four players of our experiment get to see: the picture, the words made from the game’s data, the scripts, and what we do not give them.">
+<meta name="description" content="Who the six players of our experiment are, what each one gets to see, a question, a script, and what we do not give them.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="more.css">
@@ -22,6 +22,7 @@
 <g id="sw"><use href="#square" fill="#ff8a5c"/></g>
 <g id="mr"><use href="#round" fill="#5fd0d6"/><use href="#page"/></g>
 <g id="mw"><use href="#round" fill="#ff8a5c"/></g>
+<g id="half"><path d="M-11 0V-9a11 9 0 0 1 22 0V0Z"/><path d="M0-37V-17H-7a3 3 0 0 1-3-3V-34a3 3 0 0 1 3-3ZM0-37a10 10 0 0 1 0 20Z"/><path d="M-7-28h4M4-28h.01" stroke="#0a1526" stroke-width="3.8" stroke-linecap="round"/></g><g id="cb"><use href="#half" fill="#5fd0d6"/><use href="#page"/></g><g id="cw"><use href="#half" fill="#ff8a5c"/></g>
 <g id="mom"><path d="M-14 0 -8-19H8L14 0Z" fill="#c9b6f2"/><circle cy="-26" r="9" fill="#c9b6f2"/><circle cy="-37" r="5" fill="#c9b6f2"/><path d="M-3-26h.01M4-26h.01" stroke="#0a1526" stroke-width="3" stroke-linecap="round"/></g>
 <g id="box"><path d="M-17-24H17V0H-17Z" fill="#d9a566"/><path d="M-17-24H17V-17H-17Z" fill="#b98243"/><path d="M-4-24H4V-10H-4Z" fill="#f3d9ae"/></g>
 <g id="tv"><rect x="-17" y="-26" width="34" height="24" rx="3" fill="#5d7596"/><rect x="-13" y="-22" width="26" height="16" fill="#bfe6ee"/></g>
@@ -30,108 +31,98 @@
 <a class="skip" href="#main">Skip to the page</a>
 <header class="bar"><nav aria-label="Pages"><a href="index.html">Specforge</a><a href="demo.html">Try it</a><a href="two-fighters-documents.html">Documents</a><a href="how-specforge-works.html">How it works</a><a href="experiment-posts.html">Pokémon posts</a><a href="lab-notes.html">Lab notes</a></nav></header>
 <main id="main">
-<section class="night top"><div class="wrap"><p class="for">Four players, one Pokémon game</p><h1 class="pw-h1">How the players work</h1>
-<p class="intro">What does a player see: pictures, or data from the game? With the first small AI, the model players got both. With the one that plays now, they get only words made from the data. The script players get only the data. Here is how it works, as of 29 December 2026.</p>
-<figure class="fp-fig"><div class="fp-shot"><svg class="pw-loop" viewBox="0 0 1200 860" role="img" aria-label="The game goes to our program, which reads what is in view. The program gives the player what there is to choose. The player, a script or the small AI, gives back one choice. The program walks and presses the buttons in the game. Then it starts again."><rect width="1200" height="860" fill="#0a1526"/><rect x="30" y="40" width="500" height="320" rx="18" fill="#12233b" stroke="#a9bbd4" stroke-width="5"/><rect x="670" y="40" width="500" height="320" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><rect x="330" y="540" width="540" height="290" rx="18" fill="#12233b" stroke="#5fd0d6" stroke-width="5"/><text x="280" y="98" class="B m">The game</text><rect x="110" y="126" width="340" height="206" rx="8" fill="#27405f"/><rect x="432" y="190" width="18" height="70" fill="#ffb52e"/><use href="#box" transform="translate(190 262) scale(2.2)"/><use href="#round" fill="#eaf1fb" transform="translate(340 270) scale(2.4)"/><text x="920" y="98" class="B m">Our program</text><text x="920" y="172" class="m">reads what is in view</text><text x="920" y="224" class="m">keeps a map as it goes</text><text x="920" y="276" class="m">walks to a chosen place</text><text x="920" y="328" class="m">presses the buttons</text><text x="600" y="600" class="B m">The player</text><use href="#sr" transform="translate(410 730) scale(2.5)"/><use href="#sw" transform="translate(490 730) scale(2.5)"/><use href="#mr" transform="translate(710 730) scale(2.5)"/><use href="#mw" transform="translate(790 730) scale(2.5)"/><text x="450" y="782" class="m">a script</text><text x="750" y="782" class="m">the small AI</text><path d="M540 150H656M632 128 658 150 632 172" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M660 270H544M568 248 542 270 568 292" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M950 372V690H886M910 668 884 690 910 712" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M760 530V376M738 400 760 374 782 400" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="975" y="440" class="g">what there</text><text x="975" y="482" class="g">is to choose</text><text x="736" y="462" class="g e">one choice</text></svg><a class="fp-open" href="media/how-the-players-work.png">Open this picture large</a></div><figcaption>Round and round: the game, our program, the player, and back again. Our own drawing.</figcaption></figure></div></section>
+<section class="night top"><div class="wrap"><p class="for">Six players, one Pokémon game</p><h1 class="pw-h1">How the players work</h1>
+<p class="intro">What does a player see: pictures, or data from the game? Today no player gets a picture. The scripts get facts and numbers. The small AI gets words made from the same data. Here is how it works, as of the fourth round, 30 December 2026.</p>
+<figure class="fp-fig"><div class="fp-shot"><svg class="pw-loop" viewBox="0 0 1200 860" role="img" aria-label="The game goes to our program, which reads what is in view. The program gives the player what there is to choose. The player gives back one choice. It is a script, or the small AI, or both together. The program walks and presses the buttons in the game. Then it starts again."><rect width="1200" height="860" fill="#0a1526"/><rect x="30" y="40" width="500" height="320" rx="18" fill="#12233b" stroke="#a9bbd4" stroke-width="5"/><rect x="670" y="40" width="500" height="320" rx="18" fill="#12233b" stroke="#ffb52e" stroke-width="5"/><rect x="330" y="540" width="540" height="290" rx="18" fill="#12233b" stroke="#5fd0d6" stroke-width="5"/><text x="280" y="98" class="B m">The game</text><rect x="110" y="126" width="340" height="206" rx="8" fill="#27405f"/><rect x="432" y="190" width="18" height="70" fill="#ffb52e"/><use href="#box" transform="translate(190 262) scale(2.2)"/><use href="#round" fill="#eaf1fb" transform="translate(340 270) scale(2.4)"/><text x="920" y="98" class="B m">Our program</text><text x="920" y="172" class="m">reads what is in view</text><text x="920" y="224" class="m">keeps a map as it goes</text><text x="920" y="276" class="m">walks to a chosen place</text><text x="920" y="328" class="m">presses the buttons</text><text x="600" y="600" class="B m">The player</text><use href="#sr" transform="translate(385 730) scale(2.2)"/><use href="#sw" transform="translate(453 730) scale(2.2)"/><use href="#cb" transform="translate(532 730) scale(2.2)"/><use href="#cb" transform="translate(600 730) scale(2.2)"/><use href="#cw" transform="translate(668 730) scale(2.2)"/><use href="#mw" transform="translate(785 730) scale(2.2)"/><text x="419" y="786" class="m">scripts</text><text x="600" y="786" class="m">both</text><text x="785" y="786" class="m">small AI</text><path d="M540 150H656M632 128 658 150 632 172" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M660 270H544M568 248 542 270 568 292" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M950 372V690H886M910 668 884 690 910 712" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M760 530V376M738 400 760 374 782 400" fill="none" stroke="#ffb52e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="975" y="440" class="g">what there</text><text x="975" y="482" class="g">is to choose</text><text x="736" y="462" class="g e">one choice</text></svg><a class="fp-open" href="media/how-the-players-work.png">Open this picture large</a></div><figcaption>Round and round: the game, our program, the player, and back again. Our own drawing.</figcaption></figure></div></section>
 
-<section class="sec" id="model-players"><div class="wrap"><h2>What a model player gets</h2>
-<p class="intro">Model Rules and Model Raw are asked a question at each turn. Our program makes a text from the game’s data. The first small AI, Gemma 3, also got the picture of the screen. Qwen3.5, the one that plays now, gets no picture, only the text.</p>
-<p>This is a real question to Model Rules from the time of Gemma 3, on the evening of 29 December. It has two halves. It is shortened. <span class="pw-cut">[…]</span> marks where something is left out.</p>
-<div class="pw-two"><div class="pw-stick"><h3>Half one: the picture</h3><figure class="fp-fig"><svg viewBox="0 0 580 480" role="img" aria-label="Our drawing of the van from above. The player stands on the way out, on the right. A box stands two tiles to its left, with the numbers 3 and 4. Another box has number 5. Three other things have the numbers 7, 8 and 9."><g class="t"><rect width="580" height="480" fill="#0a1526"/><rect x="30" y="96" width="528" height="330" fill="#27405f"/><path d="M96 96V426M162 96V426M228 96V426M294 96V426M360 96V426M426 96V426M492 96V426M30 162H558M30 228H558M30 294H558M30 360H558" stroke="#3a5478" stroke-width="2"/><rect x="430" y="166" width="58" height="58" rx="6" fill="#6f7f3a"/><rect x="430" y="232" width="58" height="58" rx="6" fill="#6f7f3a"/><rect x="430" y="298" width="58" height="58" rx="6" fill="#6f7f3a"/><rect x="492" y="96" width="66" height="330" fill="#12233b"/><use href="#box" transform="translate(323.0 352) scale(1.6)"/><use href="#box" transform="translate(389.0 418) scale(1.6)"/><rect x="170" y="236" width="46" height="50" rx="6" fill="#5d7596"/><rect x="170" y="170" width="46" height="50" rx="6" fill="#5d7596"/><rect x="236" y="104" width="46" height="50" rx="6" fill="#5d7596"/><use href="#mr" transform="translate(453.0 354) scale(1.6)"/><circle cx="479" cy="241" r="14" fill="#ffb52e"/><text x="479" y="247" text-anchor="middle" style="fill:#10243e">1</text><circle cx="479" cy="307" r="14" fill="#ffb52e"/><text x="479" y="313" text-anchor="middle" style="fill:#10243e">2</text><circle cx="413" cy="373" r="14" fill="#ffb52e"/><text x="413" y="379" text-anchor="middle" style="fill:#10243e">5</text><circle cx="479" cy="175" r="14" fill="#ffb52e"/><text x="479" y="181" text-anchor="middle" style="fill:#10243e">6</text><circle cx="215" cy="241" r="14" fill="#ffb52e"/><text x="215" y="247" text-anchor="middle" style="fill:#10243e">7</text><circle cx="215" cy="175" r="14" fill="#ffb52e"/><text x="215" y="181" text-anchor="middle" style="fill:#10243e">8</text><circle cx="281" cy="109" r="14" fill="#ffb52e"/><text x="281" y="115" text-anchor="middle" style="fill:#10243e">9</text><rect x="314" y="292" width="48" height="28" rx="14" fill="#ffb52e"/><text x="338" y="312" text-anchor="middle" style="fill:#10243e">3, 4</text><text x="30" y="62" class="b">Inside the van, seen from above</text><text x="30" y="458">The numbers are those of the list. They are not on the screen.</text></g></svg><figcaption>Our own drawing. The player gets the real picture of the screen; we do not show it here.</figcaption></figure></div>
-<div><h3>Half two: the words</h3><ul class="pw-parts">
-<li><h3>Where it stands</h3><pre tabindex="0">You can walk now.
-You are in place 1 of the 1 places you know. <span class="pw-cut">[…]</span></pre></li>
-<li><h3>What is beside it</h3><pre tabindex="0"><span class="pw-cut">[…]</span> Beside you: up a way out, down closed, left open, right closed.</pre></li>
-<li><h3>A numbered list</h3><pre tabindex="0">1: mat at the way out, 1 up
-2: mat at the way out, where you stand
-3: person, 2 left (you were there 4 times; <span class="pw-cut">[…]</span>
+<section class="sec" id="the-six"><div class="wrap"><h2>Who the six are</h2>
+<p class="intro">Three players have our short rules, three have not. And they differ in how much they ask the small AI.</p>
+<div class="pw-table" tabindex="0" role="region" aria-label="The six players"><table><thead><tr><th scope="col">Player</th><th scope="col">Our rules</th><th scope="col">Does it ask the small AI?</th></tr></thead><tbody>
+<tr><th scope="row">Script Rules</th><td>With rules</td><td>Never. Its scripts choose.</td></tr>
+<tr><th scope="row">Combo Light</th><td>With rules</td><td>A little: when it is stuck, or when somebody in the game asks for something new.</td></tr>
+<tr><th scope="row">Combo Middle</th><td>With rules</td><td>More often: also before it goes on. Should it train, shop or heal first?</td></tr>
+<tr><th scope="row">Script Raw</th><td>Without rules</td><td>Never. Its scripts choose.</td></tr>
+<tr><th scope="row">Combo Raw</th><td>Without rules</td><td>A little, at the same moments as Combo Light.</td></tr>
+<tr><th scope="row">Model Raw</th><td>Without rules</td><td>Always. It has no scripts; the AI alone chooses.</td></tr></tbody></table></div>
+<p>The three combos also ask the AI which first Pokémon to take, and which move to give up for a new one.</p>
+<p>The rules are 25 short sentences in one order. When two of them fit, the one with the lower number wins. Two of them:</p>
+<ul class="pw-no"><li><strong>Rule 8.</strong> When the strongest is below half its health, use a healing item at once; without one, go to the healer.</li><li><strong>Rule 16.</strong> When somebody sends us back to a place, go there.</li></ul>
+</div></section>
+<section class="sec" id="model-players"><div class="wrap"><h2>What Model Raw gets</h2>
+<p class="intro">Model Raw is the small AI alone. It is asked again and again: 440 times in its first 48 minutes of game time. Our program makes a text from the game’s data. There is no picture.</p>
+<p>This is a real question from the fourth round, after 33 minutes of game time. It is much shortened. <span class="pw-cut">[…]</span> marks where something is left out.</p>
+<ul class="pw-parts">
+<li><h3>What it can do</h3><pre tabindex="0">- GO TO &lt;number&gt;: walk there; <span class="pw-cut">[…]</span>
+- TALK TO &lt;number&gt; or LOOK AT &lt;number&gt;: walk there and press A
+- TRAIN: walk to and fro in the nearest known tall grass</pre></li>
+<li><h3>What it did so far</h3><pre tabindex="0">- YOUR HOUSE (place B, you are here): in 17 times, nothing new since 24:48; <span class="pw-cut">[…]</span></pre></li>
+<li><h3>How its team is</h3><pre tabindex="0">You have 1 Pokemon: <span class="pw-cut">[…]</span> level 10, 26 of 30 health. Money 3000, balls 0, healing items 0, badges 0.</pre></li>
+<li><h3>A numbered list of places</h3><pre tabindex="0">25: television, 1 down, 4 left (not looked at yet)
 <span class="pw-cut">[…]</span>
-7: sign, shelf or other thing to look at, 1 up, 4 left
-<span class="pw-cut">[…]</span></pre><p>Number 3 is really a box. This was <a href="posts/2026-12-29-1745-the-box-we-called-a-person.html">our mistake</a>.</p></li>
-<li><h3>Named moves</h3><pre tabindex="0">- GO TO &lt;number&gt;: walk to that place of the list; <span class="pw-cut">[…]</span>
-- TALK TO &lt;number&gt; or LOOK AT &lt;number&gt;: walk there and press A</pre><p>It may also name the buttons to press, ten at most.</p></li>
-<li class="only"><h3>The rules</h3><pre tabindex="0">- Walk the shortest way. <span class="pw-cut">[…]</span>
-- If you press a direction twice and do not move, that way is closed. Go another way.
-<span class="pw-cut">[…]</span></pre><p><strong>Only Model Rules gets this part.</strong> Here it got four rules. Model Raw gets all the other parts, but no rules.</p></li>
-<li><h3>Its own note, and its last moves</h3><pre tabindex="0">Your note to yourself: Let’s try the right door to see if we can find the gym.
+8: woman with brown hair, 3 down, 6 left (<span class="pw-cut">[…]</span> tried 3 times; makes the team well; <span class="pw-cut">[…]</span>)</pre></li>
+<li><h3>Its last steps</h3><pre tabindex="0">- you did: GO TO 26 -&gt; Not done: there is no 26 in the list now. That changed nothing.</pre><p>It also gets its own notes, its last fights, what people asked of it, and the last words it was told.</p></li>
+<li><h3>The form of the answer</h3><pre tabindex="0">WHY: &lt;at most 8 words&gt;
+PLAN: &lt;1 to 5 moves, in order, with ; between them. <span class="pw-cut">[…]</span>&gt;</pre></li>
+</ul>
+<h3 class="pw-gap">Its answer</h3>
+<pre class="pw-answer" id="answer" tabindex="0">WHY: <span class="pw-cut">[…]</span> is nearly out of health; need healing first.
+PLAN: GO TO 8; TALK TO 8</pre>
+<p>That was not so: the question says 26 of 30 health. The small AI does not always use what it reads.</p>
+</div></section>
+<section class="sec" id="combo-players"><div class="wrap"><h2>What a combo player gets</h2>
+<p class="intro">Its scripts play. Now and then they stop and ask the small AI one short question with a few options.</p>
+<p>A real question to Combo Middle, shortened. Only Combo Middle gets rules in the question itself: the few that fit. Combo Light has them only in its scripts. Combo Raw has none.</p>
+<pre class="pw-answer" tabindex="0">The player is about to go on. Should it do something for its team first?
 <span class="pw-cut">[…]</span>
-- you did: UP -&gt; You did not move. UP: closed. Nothing happened.
-- you did: DOWN -&gt; You moved 1 down.
+Rules for playing well:
+- When a healer is within 10 steps and health is below four fifths, heal.
 <span class="pw-cut">[…]</span>
-- you did: RIGHT -&gt; You moved 1 right.</pre><p>It also gets the last words it was told in the game. Here they said, in short, that the box belongs to a moving company.</p></li>
-<li><h3>The form of the answer</h3><pre tabindex="0">NOTE: &lt;a short note to yourself: what to do next&gt;
-WHY: &lt;one short sentence&gt;
-DO: &lt;one named move, or the names of the buttons to press now, in order, ten at most&gt;</pre></li>
-</ul></div></div>
-<h3 class="pw-gap">One answer</h3>
-<p>The file does not hold an answer to this question. This is the answer Model Rules gave one turn before it:</p>
-<pre class="pw-answer" id="answer" tabindex="0">NOTE: Let’s try the right door to see if we can find the gym.
-WHY: The current situation doesn’t offer any new information or options, so exploring a different path seems logical.
-DO: RIGHT</pre>
-<p>Our program then pressed the button RIGHT. The player moved one tile.</p>
+- In every other case, go on. What brought nothing twice is not done a third time.
+
+The options:
+1: train in the tall grass, 23 steps away, until a level rises; the strongest is level 7, 23 of 26 health
+2: go to the shop, 16 steps away; money 1700, healing items 5, balls 0; <span class="pw-cut">[…]</span>
+3: go on with the journey, no stop for the team</pre>
+<p>The AI answered: 3. The scripts then went on.</p>
 </div></section>
 <section class="sec" id="script-players"><div class="wrap"><h2>What a script player gets</h2>
-<p class="intro">No picture, and no question. The small AI wrote the scripts before the game. While the game runs, no AI is asked anything.</p>
-<p>A script gets the same kind of facts, mostly as numbers: how far a place is, how often it was tried, how much health is left. It gives back one choice. Between two tries, the small AI may mend a script that went wrong.</p>
-<div class="facts"><div class="fact"><h3>“Where next”</h3><p>It goes through the list and looks for a near corner that was not seen yet, or for a place that was tried less often.</p>
-<p>This is an early version. It passed 6 of its 8 tests. Both script players had this very same script. Both have a mended one now.</p><details class="pw-code"><summary>Show the script</summary><pre id="script-where" tabindex="0">function piece(input) {
-  // Find the nearest unseen place or the least tried place.
-  let bestPlaceIndex = 0;
-  let lowestDistance = Infinity;
-  let lowestTimesTried = Infinity;
-
-  for (let i = 0; i &lt; input.places.length; i++) {
-    const place = input.places[i];
-    if (place.kind === 'unseen') {
-      if (place.distance &lt; lowestDistance) {
-        lowestDistance = place.distance;
-        bestPlaceIndex = i;
-      }
-    } else if (place.timesTried &lt; lowestTimesTried) {
-      lowestTimesTried = place.timesTried;
-      bestPlaceIndex = i;
-    }
-  }
-
-  return bestPlaceIndex;
+<p class="intro">No picture, and no question. Claude, a larger AI, wrote the scripts before the game. While the game runs, a script player asks no AI anything.</p>
+<p>A script gets the same kind of facts, mostly as numbers: how far a place is, how often it was tried, how much health is left. It gives back one choice. There are two sets of scripts: one written from our 25 rules, one written without them. The combo players use the same two sets.</p>
+<div class="facts"><div class="fact"><h3>“After a fight”</h3><p>This script comes from the rules. It asks: is the strongest Pokémon fit to go on? The first line that fits decides: cure it, use an item, go and heal, or go on.</p><details class="pw-code"><summary>Show the script</summary><pre id="script-care" tabindex="0">// After a battle: is the strongest fit to go on? The first line that fits decides.
+const num = (v, other) =&gt; typeof v === 'number' &amp;&amp; isFinite(v) ? v : other;
+function piece(input) {
+  const own = (input.facts || {}).own || {}, team = (own.team || []).filter(Boolean);
+  const best = team.reduce((a, b) =&gt; !a || num(b.level, 0) &gt; num(a.level, 0) ? b : a, null) || {}, state = best.state || 'well';
+  const health = num(input.health, 0), full = num(input.fullHealth, health), low = health * 2 &lt; full, uses = num(input.usesLeft, 5);
+  const cure = (own.medicine || []).some(x =&gt; x &amp;&amp; num(x.count, 1) &gt; 0 &amp;&amp; (x.cures || []).includes(state));
+  if (state !== 'well' &amp;&amp; cure) return 'cure it';                            // 1
+  if (low &amp;&amp; health &gt; 0 &amp;&amp; uses &gt;= 5 &amp;&amp; num(input.healingItems, 0) &gt; 0) return 'use an item'; // 2
+  const known = [input.wayOn, input.wayBack, ((input.facts || {}).healer || {}).steps].some(v =&gt; num(v, null) !== null);
+  if (known &amp;&amp; (low || uses &lt; 5 || (state !== 'well' &amp;&amp; state !== 'confused'))) return 'go and heal'; // 3
+  return 'go on';
 }
 </pre></details></div>
-<div class="fact"><h3>“Train or go on”</h3><p>It should say when to train before a strong opponent. It came out backwards: a player that is already strong enough is told to train.</p>
-<p>Script Rules’ small AI wrote it, with our rule to read. It passed 2 of its 5 tests, so it is not used. A very plain stand-in answers instead: always “go on”.</p><details class="pw-code"><summary>Show the script</summary><pre id="script-train" tabindex="0">function piece(input) {
-  const ownLevel = input.ownLevel;
-  const otherLevel = input.otherLevel;
-  const doubleDamage = input.doubleDamage;
-  const timesLost = input.timesLost;
-
-  if (ownLevel &gt;= otherLevel || (ownLevel + 1 &lt;= otherLevel &amp;&amp; doubleDamage)) {
-    return 'train';
-  } else if (timesLost &gt; 0) {
-      return 'train'
-  }
-  else {
-    return 'go on';
-  }
-}
-</pre></details></div></div>
+<div class="fact"><h3>“Where next”</h3><p>This one picks the next place to go to. The script from the rules goes down a list in a fixed order. The script without them gives each place points, and the highest wins.</p><p>That can decide a lot: <a href="posts/2026-12-30-0300-the-first-gym-is-beaten.html">one stayed in the gym, one walked out</a>.</p></div></div>
 </div></section>
 <section class="sec" id="not-given"><div class="wrap"><h2>What we do not give them</h2>
 <p class="intro">Our program reads the game’s data. So it could see more than a player should. We say so openly, and we have a test for it.</p>
-<ul class="pw-no"><li><strong>The map of the world.</strong> Each player has only its own map, of what it has seen in this try.</li><li><strong>Things out of view</strong> that it has never seen.</li><li><strong>Hidden items,</strong> even when they lie in view.</li><li><strong>Where a door leads,</strong> before it has gone through.</li></ul>
+<ul class="pw-no"><li><strong>The map of the world.</strong> Each player has only its own map, of what it has seen in this try.</li><li><strong>Things out of view</strong> that it has never seen.</li><li><strong>Hidden items,</strong> even when they lie in view.</li><li><strong>Where a door leads,</strong> before it has gone through. It may guess from what people said.</li></ul>
+<p>One thing we do tell the players that ask the AI: in games like this, the computer in your own room usually holds a free item.</p>
 <p>The test uses a small made-up world, not the real game. It changes everything that is hidden there, 200 times, each time in another way. It fails if one word of what a player gets has changed.</p>
 </div></section>
 <section class="sec" id="who"><div class="wrap"><h2>Who does what</h2>
 <div class="pw-table" tabindex="0" role="region" aria-label="Who does what"><table><thead><tr><th scope="col">Who</th><th scope="col">What it does</th></tr></thead><tbody>
-<tr><th scope="row">The small AI, on our own computer</th><td>Plays, as Model Rules and Model Raw. Or writes and mends the scripts, for Script Rules and Script Raw.</td></tr>
-<tr><th scope="row">Claude, a larger AI</th><td>Builds the program. Writes the rules, which only the two Rules players get. It does not play.</td></tr>
-<tr><th scope="row">The plain program</th><td>Reads the screen from the game’s data. Walks to the place a player chose. Presses the buttons.</td></tr></tbody></table></div>
-<p>Since the evening of 29 December, all four players share the same walking tool. Script Raw could not write one that works, in 24 tries. Script Rules could. So walking no longer shows a difference between rules and no rules.</p>
+<tr><th scope="row">The small AI, on our own computer</th><td>Plays alone as Model Raw. Answers the questions of the three combo players. It writes no scripts any more.</td></tr>
+<tr><th scope="row">Claude, a larger AI</th><td>Builds the program. Writes the rules and all the scripts, and mends our faults. It does not play.</td></tr>
+<tr><th scope="row">The plain program</th><td>Reads the screen from the game’s data. Walks to the place a player chose. Presses the buttons. For all players with scripts, it also works out the best attack.</td></tr></tbody></table></div>
+<p>So walking and choosing an attack show no difference between rules and no rules. The other choices can.</p>
 </div></section>
 <section class="sec" id="the-model"><div class="wrap"><h2>The small AI</h2>
-<dl class="pairs"><div><dt>Its name</dt><dd>Qwen3.5, by Alibaba. It plays live since the evening of 29 December. Before it we used Gemma 3, with 4 billion parameters, and tried two bigger ones. <a href="posts/2026-12-29-2235-five-tokens-a-second.html">How quick they are</a>.</dd></div><div><dt>Its size</dt><dd>9 billion parameters. Those are the numbers it learned.</dd></div><div><dt>How it is packed</dt><dd>Q4_K_M: each number is pressed down to about 4 bits, so that it fits on a home computer.</dd></div><div><dt>How much it can take in</dt><dd>At most 8,192 tokens for question and answer. When two players ask at once, they share that room. A token is a piece of text, about three quarters of an English word.</dd></div></dl>
+<dl class="pairs"><div><dt>Its name</dt><dd>Qwen4, by Alibaba. Before it, Gemma 3 and Qwen3.5 played. <a href="posts/2026-12-29-2235-five-tokens-a-second.html">How quick those were</a>.</dd></div><div><dt>Its size</dt><dd>35 billion parameters. Those are the numbers it learned. We call it small because it runs on one home computer.</dd></div><div><dt>Where it runs</dt><dd>Partly on the graphics card, mostly in the computer’s memory: it is too big for the card. <a href="posts/2026-12-29-2336-fetching-from-a-slow-drive.html">How we made it quicker</a>.</dd></div><div><dt>How quick it is</dt><dd>In the fourth round the middle answer took about 3.5 seconds. It answers one question at a time, so the players wait in line. Their games stand still meanwhile.</dd></div></dl>
 </div></section>
 <section class="sec" id="may-be-wrong"><div class="wrap"><h2>What may still be wrong</h2>
-<p class="intro">Our own lists have had faults. One called a box a person: <a href="posts/2026-12-29-1745-the-box-we-called-a-person.html">read that post</a>. There may be more that we have not found.</p>
-<p>We change the program as we go. The words in the question above have already been changed since. So this page tells how it was as of 29 December 2026.</p>
+<p class="intro">Our own lists have had faults. One called a box a person: <a href="posts/2026-12-29-1745-the-box-we-called-a-person.html">read that post</a>. Another time <a href="posts/2026-12-30-0252-three-times-it-was-our-program.html">three faults of our program</a> looked like bad play. There may be more that we have not found.</p>
+<p>We change the program as we go. We also mend it while a round is running, and then we say so in the posts. So this page tells how it was on 30 December 2026.</p>
 <p class="note">This is practice, not proof.</p>
 </div></section>
 <section class="last night"><svg class="ghost" viewBox="0 0 100 100" aria-hidden="true"><use href="#wire"/></svg><div class="wrap">
@@ -142,7 +133,7 @@ DO: RIGHT</pre>
 </main>
 <footer class="foot"><div class="wrap cols">
 <section aria-labelledby="made"><h2 id="made">How this site is made</h2>
-<p>Early work by one person. This site is written by hand for now, with an AI’s help. 29 December 2026.</p>
+<p>Early work by one person. This site is written by hand for now, with an AI’s help. 30 December 2026.</p>
 <p>Other products are also called Specforge; this is not one of them.</p></section>
 <section aria-labelledby="game"><h2 id="game">About the game</h2>
 <p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>

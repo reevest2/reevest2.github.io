@@ -6,8 +6,10 @@ Scripts can help it: how to walk, fight, heal and shop. They are written before 
 
 We want to find out three things. Do clear rules make the scripts better? Does a small AI play better with scripts than alone? And how far can any of them get?
 
-- Scripts only: no AI is asked while the game runs.
-- Small AI only: it chooses every step itself.
-- Both together: scripts do the everyday things, and the small AI chooses where the road forks. This kind is new.
+There are six players. Three have our 25 short rules, three have not:
+
+- Script Rules (with rules) and Script Raw (without): scripts only. No AI is asked while the game runs.
+- Combo Light, Combo Middle (both with rules) and Combo Raw (without): scripts play, and ask the small AI now and then.
+- Model Raw (without rules): the small AI alone chooses every step.
 
 So far the best players have won the first badge. We post what works and what goes wrong. It is practice, not proof.
