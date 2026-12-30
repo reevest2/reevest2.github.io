@@ -1,0 +1,55 @@
+Title: The first third badge
+Time: about 10:55, Eastern time
+Tag: Milestone
+In one line: Script Rules is the first of our six players with three badges. It plays with small scripts written from our rules, and no AI while it plays.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: The badges of each player with the game times. Script Rules 68:37, 132:02 and 297:23. Combo Middle 70:10 and 115:47. Combo Light 66:59 and 122:42. Script Raw 58:51 and, with help from us, 122:54. Combo Raw 73:36 and 144:22. Model Raw has none.
+Second picture: A switch in the floor and two doors, before and after a step on the switch. Before, the left door is open and the right one is shut. After, the left one is shut and the right one is open.
+
+## Where each player stands
+- Script Rules | gym | Three badges, the third at 297:23.
+- Script Raw | gym | Two badges, the second with help from us. Still playing.
+- Combo Light | gym | Two badges. Still playing.
+- Combo Raw | gym | Two badges. Still playing.
+- Combo Middle | gym | Two badges. Still playing.
+- Model Raw | town | No badge. It is on its fifth game.
+
+## What happened
+Three badges is the goal of this round. Script Rules has reached it, the first of all six. The third badge came at 297:23 of game time.
+
+Script Rules has no AI while it plays. Small scripts decide, and a larger AI wrote them from our rules. In this round it has not lost a game.
+
+The last fight was close. Its strongest, at level 37, went in with 90 of 105 health. At the lowest point it had 17. It was healed three times on the way, and it won.
+
+It took long: the second badge was at 132:02. What held the players up in between? Five things, and each was our own fault. We found them all today:
+
+- The stairs. Somebody stopped a player at the entrance. Our program still noted the stairs as tried.
+- The corner. Our map ticked a corner off as seen. But the way went on there.
+- The people in the road. Somebody once stood in the way. Our program remembered them as standing there for ever.
+- The wrong order. Somebody spoke of a thing that was their own to do. Our rule took it for an order to the player.
+- The old errand. An errand was done, but it still stood on the list as open.
+
+Then came the gym. There are switches in its floor, and they change the doors:
+
+[second picture]
+
+Our walking program could not deal with that. It turned back and forth between the doors. Script Rules got through all the same, by trying again and again. The mend for the other players is not in yet.
+
+Now the part that a proud post might leave out:
+
+- Our program broke this game off once, at 210:13. That was an error of ours. The player went on from its last save.
+- We changed the rules and the program during the round, for this player and for the others.
+- It is one game. It does not prove that rules win. Four other players have two badges and still play.
+
+Model Raw, the AI alone, has the hardest time. It has no badge and is on its fifth game. Three of the four before were lost to poison: it fainted on the way to get well. The other one was broken off by an error of our program.
+
+## What changed
+- A walk that somebody broke off no longer counts as a try.
+- A corner is done only when nobody could go on there.
+- A road that was blocked by people is tried again, once something has changed.
+- An errand is over when the game says that the thing was handed over.
+
+## What we learned
+- “Tried” must mean “reached”. Setting out for a place is not the same as having been there.
+- Say who a sentence is about. “Somebody must do this” is not yet “you must do this”.
+- What was in the way once may be gone. Write down when you saw it, and look again.

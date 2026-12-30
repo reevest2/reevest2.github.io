@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="72" class="b">The first third badge</text>
+<text x="40" y="116" class="s soft">Badges, with the game time of each</text>
+<rect x="24" y="134" width="1152" height="78" rx="14" fill="#12233b" stroke="#ffb52e" stroke-width="3"/>
+<rect x="40" y="155" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="88" y="182" class="s">Script Rules</text>
+<path d="M390 142l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M379 171l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="182" class="s gold">68:37</text>
+<path d="M665 142l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M654 171l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="705" y="182" class="s gold">132:02</text>
+<path d="M940 142l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M929 171l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="980" y="182" class="s gold">297:23</text>
+<rect x="40" y="235" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="88" y="262" class="s">Combo Middle</text>
+<path d="M390 222l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M379 251l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="262" class="s gold">70:10</text>
+<path d="M665 222l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M654 251l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="705" y="262" class="s gold">115:47</text>
+<path d="M940 222l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<rect x="40" y="301" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="88" y="328" class="s">Combo Light</text>
+<path d="M390 288l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M379 317l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="328" class="s gold">66:59</text>
+<path d="M665 288l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M654 317l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="705" y="328" class="s gold">122:42</text>
+<path d="M940 288l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<rect x="40" y="367" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="88" y="394" class="s">Script Raw</text>
+<path d="M390 354l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M379 383l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="394" class="s gold">58:51</text>
+<path d="M665 354l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M654 383l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="705" y="394" class="s gold">122:54*</text>
+<path d="M940 354l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<rect x="40" y="433" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="88" y="460" class="s">Combo Raw</text>
+<path d="M390 420l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M379 449l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="460" class="s gold">73:36</text>
+<path d="M665 420l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M654 449l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="705" y="460" class="s gold">144:22</text>
+<path d="M940 420l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<rect x="40" y="499" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="88" y="526" class="s">Model Raw</text>
+<path d="M390 486l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<path d="M665 486l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<path d="M940 486l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="none" stroke="#3d5478" stroke-width="4"/>
+<rect x="40" y="572" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="84" y="599" class="s soft">with our rules</text><rect x="370" y="572" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="414" y="599" class="s soft">without</text><text x="620" y="599" class="s soft">* with help from us</text>
+</svg>
