@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="70" class="b">Seconds an answer</text><text x="40" y="112" class="s soft">short is good</text><text x="640" y="70" class="b">Tokens a second</text><text x="640" y="112" class="s soft">everything counted</text><path d="M600 40V590" stroke="#3a5478" stroke-width="3"/>
+<text x="40" y="172" class="s">Gemma 3</text><rect x="40" y="186" width="34" height="44" rx="9" fill="#ffb52e"/><text x="90" y="221">1.2</text>
+<text x="640" y="172" class="s">Gemma 3</text><rect x="640" y="186" width="179" height="44" rx="9" fill="#5fd0d6"/><text x="835" y="221">5.1</text>
+<text x="40" y="286" class="s">Qwen3.5</text><rect x="40" y="300" width="65" height="44" rx="9" fill="#ffb52e"/><text x="121" y="335">2.3</text>
+<text x="640" y="286" class="s">Qwen3.5</text><rect x="640" y="300" width="400" height="44" rx="9" fill="#5fd0d6"/><text x="1056" y="335">11.4</text>
+<text x="40" y="400" class="s">Qwen4</text><rect x="40" y="414" width="299" height="44" rx="9" fill="#ffb52e"/><text x="355" y="449">10.6</text>
+<text x="640" y="400" class="s">Qwen4</text><rect x="640" y="414" width="126" height="44" rx="9" fill="#5fd0d6"/><text x="782" y="449">3.6</text>
+<text x="40" y="514" class="s">Nemotron 3 Nano</text><rect x="40" y="528" width="400" height="44" rx="9" fill="#ffb52e"/><text x="456" y="563">14.2</text>
+<text x="640" y="514" class="s">Nemotron 3 Nano</text><rect x="640" y="528" width="88" height="44" rx="9" fill="#5fd0d6"/><text x="744" y="563">2.5</text>
+</svg>

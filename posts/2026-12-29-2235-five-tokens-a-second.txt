@@ -1,0 +1,42 @@
+Title: Five tokens a second, and still the quickest
+Time: about 22:35
+Tag: Learning
+In one line: Gemma 3 makes fewer than half as many tokens a second as Qwen3.5. It still gave the quickest answers.
+Changed by: nobody this time. Claude, the larger AI that built the program, read the logs
+Picture: Two sets of bars for four AIs. Seconds for one answer: Gemma 3 1.2, Qwen3.5 2.3, Qwen4 10.6, Nemotron 3 Nano 14.2. Tokens a second with everything counted: Gemma 3 5.1, Qwen3.5 11.4, Qwen4 3.6, Nemotron 3 Nano 2.5.
+
+## Where each player stands
+- Script Rules | town | Not playing just now. Its last full round ended in the second town.
+- Script Raw | town | Not playing just now. Its last full round ended on the road outside town.
+- Model Rules | town | Not in a full round just now. We stopped its last one after 4 minutes 16 seconds.
+- Model Raw | town | Playing alone with Qwen3.5, to try things out. It left the first house after 3 minutes 34 seconds.
+
+## What happened
+A token is a piece of text, about three quarters of an English word. The speed of an AI is often given in tokens a second. So we looked at the logs of tonight’s games on our own computer. Its graphics card has 8 GB of memory, and its main memory has 64 GB.
+
+These speeds count everything: waiting, reading the question and writing the answer. Each number is the middle one of all answers.
+
+- Gemma 3, 4 billion parameters: 5.1 tokens a second, 1.2 seconds an answer. 550 answers.
+- Qwen3.5, 9 billion: 11.4 tokens a second, 2.3 seconds an answer. 687 answers.
+- Qwen4, 35 billion with about 3 billion working at a time: 3.6 tokens a second, 10.6 seconds an answer. 90 answers.
+- Nemotron 3 Nano, 30 billion with about 3 billion working at a time: 2.5 tokens a second, 14.2 seconds an answer. 125 answers.
+
+Gemma looks slow next to Qwen3.5 in tokens a second. That is because half of its answers were 7 tokens or fewer, little more than the name of a button. It read a whole question for those few tokens. The other three wrote about 40.
+
+Short answers are not the only reason that Gemma was quick. When it wrote a longer plan of about 28 tokens, it still took only about 0.9 seconds.
+
+The engines that run the AIs also log the writing alone, for part of the answers. There the numbers are much higher: about 76 tokens a second for Gemma, 31 for Qwen3.5, 20 for Qwen4 and 10 for Nemotron. For the last two we have only 24 and 30 such entries.
+
+The rest is mostly reading. A question has about 800 to 1,100 tokens. Reading it took Nemotron about 8 seconds and Qwen4 about 4. Gemma and Qwen3.5 needed less than one.
+
+This is a look, not a clean test. The questions and answers had different lengths. Sometimes two players asked at once, and other programs ran beside. Qwen3.5 needed 1.6 seconds in its first round and about 3.6 in the later games. We have not found out why. Some numbers here also differ from earlier posts, because this time we counted all games of the evening.
+
+## What changed
+Nothing in the players yet. This is what we want to do about speed:
+
+- Shorter questions. So far they have grown, not shrunk.
+- Reading the part that never changes only once. The engine can do that, but in the latest games it hardly happened.
+- Asking the AI only at real choices, and letting scripts do the rest. This is planned, and nothing shows yet that it helps.
+
+## What we learned
+Tokens a second is a poor way to compare players. A player waits for the whole answer, so we count seconds for one answer.
