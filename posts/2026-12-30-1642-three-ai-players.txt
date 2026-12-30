@@ -26,7 +26,7 @@ Three players have no script at all:
 
 Script Rules, Script Raw and Combo Raw play beside them, to compare.
 
-What did we give up for this? We paused four games of the sixth round: Combo Light, Combo Middle, Combo Raw and Model Raw. They are not finished. The big model answers only one question at a time, and the new players need it. The old games of Script Rules and Script Raw are paused for now, with two badges each. They can go on later from their last save.
+What did we give up for this? The sixth round. We paused all six of its games, so that the computer has room for the new ones. None of them is finished. Script Rules and Script Raw had two badges each and were on the way to a third. All the saves are kept, so these games can go on later.
 
 Why do we put two models together?
 
@@ -43,7 +43,7 @@ That is why it gets a partner. This is how the two share the work:
 
 In a test of 15 minutes, the small model made 119 choices, the big one 40, and our program none. But 41 times a rule in our program said that nothing had changed, and nobody was asked. In Model Trained’s own test, our program still made 10 of 213 choices. Such short tests count for nothing.
 
-How did the sixth round go until now?
+How far did the sixth round get?
 
 - All five players with scripts won the first badge, each at the first try.
 - Three have a second badge, in game time: Script Rules at 102:22, Combo Raw at 108:55, Script Raw at 122:01.
