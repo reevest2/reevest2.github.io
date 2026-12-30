@@ -26,7 +26,7 @@ Three players have no script at all:
 
 Script Rules, Script Raw and Combo Raw play beside them, to compare.
 
-What did we give up for this? We paused four games of the sixth round: Combo Light, Combo Middle, Combo Raw and Model Raw. They are not finished. The big model answers only one question at a time, and the new players need it. The old games of Script Rules and Script Raw go on off our screen, towards a third badge, if the computer keeps up.
+What did we give up for this? We paused four games of the sixth round: Combo Light, Combo Middle, Combo Raw and Model Raw. They are not finished. The big model answers only one question at a time, and the new players need it. The old games of Script Rules and Script Raw are paused for now, with two badges each. They can go on later from their last save.
 
 Why do we put two models together?
 
