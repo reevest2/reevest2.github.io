@@ -32,7 +32,7 @@ Was the AI always right? No, it was wrong too. At the clock, one of its reasons 
 - Healing: our program now names the item that fits best. Tiny and Duo still hear the old sentence, because Tiny learned with it.
 - The clock: the new words say that a question came up. We asked the large AI about three such moments, two times with each text. It said yes in 5 of 6 with the new words, and in 4 of 6 with the old ones. That is one answer more, so it does not show that the new words help. But they are no longer false.
 - The hits: the program now also looks at the other side’s health. Big is paused, so we have not seen it in a long game yet.
-- The dice: each new game waits a different time at the start. We are still checking that this is enough.
+- The dice: each new game waits a different time at the start. At about 18:10 we had checked four games: they are different.
 
 ## What we learned
 - When an AI does something odd, first read what you told it.

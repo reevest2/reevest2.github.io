@@ -41,6 +41,8 @@ The fault was ours. Every game of this kind has dice inside: chance decides who 
 
 Now each new game waits a few seconds, each a different time, before the first button is pressed. At 17:28 four Tinys were playing: the first one and three new ones. Their games no longer matched to the second. But they were only a few minutes old, so we do not know yet if the mend is enough.
 
+Added at about 18:10: the four games are really different. Each one began with a Pokémon of other strength, and met other wild ones. Two more Tinys have the first badge too, after 70:17 and 72:43, also on their first try. The first Tiny lost its whole team to the leader of the second gym, went back to its save, and won the second badge after 125:57. The last one has no badge yet.
+
 What would it show if Tiny beats the game? That a very small AI can do it, once, with a lot of help. Our helper program reads the screen and walks. It also made 72 of the 1,189 choices up to the badge. And Tiny learned from scripts that had played this same game. So it would not show that Tiny can play a game it has never seen.
 
 The Tiny family we want to try next:
@@ -57,7 +59,7 @@ These are ideas of the owner. We are working on them. At 17:28 none had played a
 ## What changed
 - Six players have new names. The picture at the top shows them, with the old names below. The players are the same.
 - Five players are paused. Four games of Tiny were playing at 17:28.
-- Each new game waits a different time at the start, to get its own dice. We are still checking that it works.
+- Each new game waits a different time at the start, to get its own dice. At about 18:10 we had checked four games: they are different.
 
 ## What we learned
 - Two equal games are one result, not two. Look at the choices before you count.
