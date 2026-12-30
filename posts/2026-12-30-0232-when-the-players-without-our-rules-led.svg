@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="70" class="b">Do our rules help?</text>
+<rect x="40" y="98" width="28" height="22" fill="#5fd0d6"/><text x="80" y="121" class="s">with our rules</text><rect x="370" y="98" width="28" height="22" fill="#ff8a5c"/><text x="410" y="121" class="s">without</text>
+<text x="270" y="180" class="s gold">No AI</text><text x="735" y="180" class="s gold">A little AI</text>
+<text x="40" y="252" class="s">Next town</text>
+<rect x="270" y="204" width="34" height="32" fill="#5fd0d6"/><text x="314" y="232" class="s">5:25</text>
+<rect x="270" y="240" width="44" height="32" fill="#ff8a5c"/><text x="324" y="268" class="s">7:00</text>
+<rect x="735" y="204" width="32" height="32" fill="#5fd0d6"/><text x="777" y="232" class="s">5:12</text>
+<rect x="735" y="240" width="40" height="32" fill="#ff8a5c"/><text x="785" y="268" class="s">6:30</text>
+<text x="40" y="344" class="s">First rival</text>
+<rect x="270" y="296" width="225" height="32" fill="#5fd0d6"/><text x="505" y="324" class="s">36:07</text>
+<rect x="270" y="332" width="72" height="32" fill="#ff8a5c"/><text x="352" y="360" class="s">11:34</text>
+<rect x="735" y="296" width="69" height="32" fill="#5fd0d6"/><text x="814" y="324" class="s">11:02</text>
+<rect x="735" y="332" width="74" height="32" fill="#ff8a5c"/><text x="819" y="360" class="s">11:50</text>
+<text x="40" y="436" class="s">Pokédex</text>
+<rect x="270" y="388" width="235" height="32" fill="#5fd0d6"/><text x="515" y="416" class="s">37:47</text>
+<rect x="270" y="424" width="95" height="32" fill="#ff8a5c"/><text x="375" y="452" class="s">15:16</text>
+<rect x="735" y="388" width="119" height="32" fill="#5fd0d6"/><text x="864" y="416" class="s">19:04</text>
+<rect x="735" y="424" width="104" height="32" fill="#ff8a5c"/><text x="849" y="452" class="s">16:37</text>
+<text x="40" y="528" class="s">Third town</text>
+<rect x="270" y="480" width="300" height="32" fill="#5fd0d6"/><text x="580" y="508" class="s">48:09</text>
+<rect x="270" y="516" width="146" height="32" fill="#ff8a5c"/><text x="426" y="544" class="s">23:24</text>
+<rect x="735" y="480" width="176" height="32" fill="#5fd0d6"/><text x="921" y="508" class="s">28:15</text>
+<rect x="735" y="516" width="152" height="32" fill="#ff8a5c"/><text x="897" y="544" class="s">24:27</text>
+<text x="40" y="608" class="s soft">Minutes of game time. Shorter is better. One game each.</text>
+</svg>

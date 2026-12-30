@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the players without our rules pulled ahead: Specforge</title>
+<meta name="description" content="In the third round the players with our rules started faster. Then the players without them went past, and reached the third town first.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-30">30 December 2026, about 02:32</time></p>
+<h1>When the players without our rules pulled ahead</h1>
+<p class="intro">In the third round the players with our rules started faster. Then the players without them went past, and reached the third town first.</p>
+<a class="ep-pic" href="2026-12-30-0232-when-the-players-without-our-rules-led.png"><img src="2026-12-30-0232-when-the-players-without-our-rules-led.png" width="1200" height="630" alt="Two pairs, by game time. With no AI, rules against no rules: next town 5:25 and 7:00, first rival 36:07 and 11:34, Pokédex 37:47 and 15:16, third town 48:09 and 23:24. With a little AI: next town 5:12 and 6:30, first rival 11:02 and 11:50, Pokédex 19:04 and 16:37, third town 28:15 and 24:27."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Our big question is: do rules help? For that we look at two pairs. In each pair the two players differ only in their scripts. One set of scripts was written from our rules, the other without them.</p>
+<p>All times are minutes and seconds of game time. First the pair that never asks the AI:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">With rules</th><th scope="col">Without</th></tr></thead><tbody><tr><th scope="row">Next town</th><td>5:25</td><td>7:00</td></tr><tr><th scope="row">First rival beaten</th><td>36:07</td><td>11:34</td></tr><tr><th scope="row">Pokédex</th><td>37:47</td><td>15:16</td></tr><tr><th scope="row">Third town</th><td>48:09</td><td>23:24</td></tr></tbody></table></div>
+<p>And the pair that asks the AI a little:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Step</th><th scope="col">With rules</th><th scope="col">Without</th></tr></thead><tbody><tr><th scope="row">Next town</th><td>5:12</td><td>6:30</td></tr><tr><th scope="row">First rival beaten</th><td>11:02</td><td>11:50</td></tr><tr><th scope="row">Pokédex</th><td>19:04</td><td>16:37</td></tr><tr><th scope="row">Third town</th><td>28:15</td><td>24:27</td></tr></tbody></table></div>
+<p>To the next town, the players with our rules were more than a minute faster. But both players without rules reached the third town first. The 23:24 of Script Raw is the best time of all rounds. The best before was 27:31.</p>
+<p>Why did Script Rules need so long for the rival? It had found the rival early. At 16:53 it stood face to face with the rival, just after a wild fight, and pressed the button once. No answer came. Its script counted the rival as done, and it went looking everywhere else. It came back and fought the rival almost 19 minutes later, and won.</p>
+<p>To be fair:</p>
+<ul><li>It is one game for each player. Luck plays a part.</li><li>In <a href="2026-12-30-0150-what-one-round-taught.html">the round before</a> it was the other way round for the second pair: Combo Light was well ahead of Combo Raw. But then Combo Raw asked the AI more often, so that was no clean comparison.</li><li>The players with rules caught more. Each had five Pokémon, the others had two. The strongest one was at level 16 in all four teams.</li></ul>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>With our rules, no AI. Third town after 48:09.</span></li><li class="bare"><strong>Script Raw</strong><span>Without our rules, no AI. Third town after 23:24, the best time so far.</span></li><li class="ruled"><strong>Combo Light</strong><span>With our rules, a little AI. Third town after 28:15.</span></li><li class="bare"><strong>Combo Raw</strong><span>Without our rules, a little AI. Third town after 24:27.</span></li><li class="ruled"><strong>Combo Middle</strong><span>With our rules, asks the AI more often. Pokédex after 26:41, no third town yet.</span></li><li class="bare"><strong>Model Raw</strong><span>The AI alone. Next town after 16:35. Has not fought the first rival yet.</span></li></ul>
+<h2>What changed</h2>
+<p>Nothing while they played. A mend is written for the next round: somebody who gave no answer was not met yet, so speak to them again.</p>
+<p>But the script that decides where to go is now full. It may have 16,000 letters. With this mend it has 15,989. We kept adding a rule for each mistake, and there is no room for one more.</p>
+<p class="ep-by">Who made the change: Claude, the larger AI that built the program around the players</p>
+<h2>What we learned</h2>
+<p>More rules are not better rules. What we take from this:</p>
+<ul><li>Fewer rules, and clearer ones.</li><li>One order that says which rule wins when two of them disagree.</li><li>Each rule has to earn its place. If a player does as well without it, it goes.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0150-what-one-round-taught.html"><span>The post before</span><strong>Second round of six: what one round of learning did</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>

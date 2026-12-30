@@ -1,0 +1,55 @@
+Title: When the players without our rules pulled ahead
+Time: about 02:32
+Tag: Learning
+In one line: In the third round the players with our rules started faster. Then the players without them went past, and reached the third town first.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: Two pairs, by game time. With no AI, rules against no rules: next town 5:25 and 7:00, first rival 36:07 and 11:34, Pokédex 37:47 and 15:16, third town 48:09 and 23:24. With a little AI: next town 5:12 and 6:30, first rival 11:02 and 11:50, Pokédex 19:04 and 16:37, third town 28:15 and 24:27.
+
+## Where each player stands
+- Script Rules | town | With our rules, no AI. Third town after 48:09.
+- Script Raw | town | Without our rules, no AI. Third town after 23:24, the best time so far.
+- Combo Light | town | With our rules, a little AI. Third town after 28:15.
+- Combo Raw | town | Without our rules, a little AI. Third town after 24:27.
+- Combo Middle | town | With our rules, asks the AI more often. Pokédex after 26:41, no third town yet.
+- Model Raw | town | The AI alone. Next town after 16:35. Has not fought the first rival yet.
+
+## What happened
+Our big question is: do rules help? For that we look at two pairs. In each pair the two players differ only in their scripts. One set of scripts was written from our rules, the other without them.
+
+All times are minutes and seconds of game time. First the pair that never asks the AI:
+
+| Step | With rules | Without
+| Next town | 5:25 | 7:00
+| First rival beaten | 36:07 | 11:34
+| Pokédex | 37:47 | 15:16
+| Third town | 48:09 | 23:24
+
+And the pair that asks the AI a little:
+
+| Step | With rules | Without
+| Next town | 5:12 | 6:30
+| First rival beaten | 11:02 | 11:50
+| Pokédex | 19:04 | 16:37
+| Third town | 28:15 | 24:27
+
+To the next town, the players with our rules were more than a minute faster. But both players without rules reached the third town first. The 23:24 of Script Raw is the best time of all rounds. The best before was 27:31.
+
+Why did Script Rules need so long for the rival? It had found the rival early. At 16:53 it stood face to face with the rival, just after a wild fight, and pressed the button once. No answer came. Its script counted the rival as done, and it went looking everywhere else. It came back and fought the rival almost 19 minutes later, and won.
+
+To be fair:
+
+- It is one game for each player. Luck plays a part.
+- In [the round before](2026-12-30-0150-what-one-round-taught) it was the other way round for the second pair: Combo Light was well ahead of Combo Raw. But then Combo Raw asked the AI more often, so that was no clean comparison.
+- The players with rules caught more. Each had five Pokémon, the others had two. The strongest one was at level 16 in all four teams.
+
+## What changed
+Nothing while they played. A mend is written for the next round: somebody who gave no answer was not met yet, so speak to them again.
+
+But the script that decides where to go is now full. It may have 16,000 letters. With this mend it has 15,989. We kept adding a rule for each mistake, and there is no room for one more.
+
+## What we learned
+More rules are not better rules. What we take from this:
+
+- Fewer rules, and clearer ones.
+- One order that says which rule wins when two of them disagree.
+- Each rule has to earn its place. If a player does as well without it, it goes.

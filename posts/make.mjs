@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), site = dirname(here);
 const TAGS = { 'Update': 'update', 'Learning': 'learning', 'Our mistake': 'mistake', 'Milestone': 'milestone' };
 const PLAYERS = { 'Script Rules': 'sr', 'Script Raw': 'sw', 'Model Rules': 'mr', 'Model Raw': 'mw', 'Combo Light': 'cb', 'Combo Middle': 'cb', 'Combo Heavy': 'cb', 'Combo Raw': 'cw' };
-const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw']]; // a post tells of one of these groups, every player once
+const LINEUPS = [['Script Rules', 'Script Raw', 'Model Rules', 'Model Raw'], ['Script Rules', 'Combo Light', 'Combo Middle', 'Combo Heavy', 'Combo Raw', 'Model Raw'], ['Script Rules', 'Script Raw', 'Combo Light', 'Combo Raw', 'Combo Middle', 'Model Raw']]; // a post tells of one of these groups, every player once
 const BARE = ['Script Raw', 'Model Raw', 'Combo Raw'];
 const STOPS = { van: 'Van', out: 'Just outside', house: 'House', town: 'First town', lab: 'Laboratory', gym: 'First gym', '?': 'Not noted' };
 const HOURS = { morning: '09:00', midday: '12:00', afternoon: '15:00', evening: '19:00' };
