@@ -1,0 +1,31 @@
+Title: Two goals in ten minutes
+Time: about 20:05
+Tag: Milestone
+In one line: Script Rules got its first Pokémon after 6 minutes of game time and reached the next town after 8 minutes 28 seconds.
+Changed by: Claude, the larger AI that built the program around the players
+Picture: A time line of 10 minutes of game time. Script Rules: out of the house at 2:25, first Pokémon and first fight won at 6:00, next town at 8:28. Script Raw: out of the van at 5:51, and no further.
+
+## Where each player stands
+- Script Rules | town | In the second town, further than any player before. The picture has no place for that town yet.
+- Script Raw | town | Out of the van after 5 minutes 51 seconds. It did not get through the first house.
+- Model Rules | house | Still playing its 10 minutes, on the upper floor of the first house.
+- Model Raw | house | Still playing too, in the same house.
+
+## What happened
+All four players started a new game together, with the bigger AI from the last post: Nemotron 3 Nano. It had written new scripts for both script players. Nothing from the smaller AI was left in.
+
+Script Rules was out of the house after 2 minutes 25 seconds. Its best before was 3 minutes 18 seconds. It had its first Pokémon and its first win after 6 minutes, instead of 9 minutes 43 seconds. Then it walked on and reached the next town after 8 minutes 28 seconds. No player had been there before.
+
+Script Raw had a bad round. Nemotron tried four times to write the script that chooses where to go next. Without our rules, every version sometimes named a place that was not there. So a very plain script of ours played in its place. It takes the first place in the list, and it walked the same trip 46 times.
+
+The two model players ask the AI before each plan. They are slower to watch, and were still playing when we wrote this.
+
+## What changed
+- Nemotron wrote the scripts, from the same kind of tests as before.
+- Our program told all players more about places: what is new there since the last visit.
+- One rule was reworded, because the small AI had read it backwards: when to train and when to go on.
+
+## What we learned
+With our rules Nemotron passed 27 of 31 tests for choosing where to go next. Without them its best was 4 of 14. The two sides have different tests, so the numbers cannot be compared exactly.
+
+This is one practice round, and three things changed at once. So it does not prove that the rules did it. Two more AIs get the same test next.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="74" class="b">10 minutes of game time</text>
+<use href="#sr" transform="translate(84 184) scale(1.9)"/><text x="126" y="168">Script Rules</text><path d="M60 230H1140" stroke="#5fd0d6" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+<use href="#sw" transform="translate(84 420) scale(1.9)"/><text x="126" y="404">Script Raw</text><path d="M60 460H1140" stroke="#ff8a5c" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+<circle cx="321" cy="230" r="17" fill="#5fd0d6" stroke="#0a1526" stroke-width="5"/><text x="321" y="288" class="s gold m">2:25</text><text x="321" y="328" class="s m">out of the house</text>
+<circle cx="708" cy="230" r="28" fill="#ffb52e"/><path d="M695 231l10 11 18-22" fill="none" stroke="#10243e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="700" y="288" class="s gold m">6:00</text><text x="700" y="328" class="s m">first Pokémon, first win</text>
+<circle cx="974" cy="230" r="28" fill="#ffb52e"/><path d="M961 231l10 11 18-22" fill="none" stroke="#10243e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="985" y="288" class="s gold m">8:28</text><text x="985" y="328" class="s m">next town</text>
+<circle cx="692" cy="460" r="17" fill="#ff8a5c" stroke="#0a1526" stroke-width="5"/><text x="692" y="514" class="s gold m">5:51</text><text x="692" y="552" class="s m">out of the van</text>
+</svg>
