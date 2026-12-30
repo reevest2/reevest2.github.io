@@ -1,0 +1,62 @@
+Title: Short rules, new record
+Time: about 04:45
+Tag: Milestone
+In one line: Script Rules has 25 short rules now and asks no AI. It beat the first gym after 57:58. Two more players beat the old best time, 99:39.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: Bars with the game time of the first badge. Best of the third round: Script Raw 99:39. Fourth round: Script Rules 57:58, Script Raw 81:21, Combo Light 85:36.
+
+## Where each player stands
+- Script Rules | gym | First badge at 57:58, the new record.
+- Script Raw | gym | First badge at 81:21.
+- Combo Light | gym | First badge at 85:36.
+- Combo Raw | town | In the town of the first gym since 97:15. No badge yet.
+- Combo Middle | town | Past the third town, at 90 minutes. No badge yet.
+- Model Raw | town | In the next town since 31:56. Has not fought the first rival yet.
+
+## What happened
+The third round ended well. After [the first badge](2026-12-30-0300-the-first-gym-is-beaten) four more players won theirs, each at its first try. The best time was 99:39, by Script Raw. Only Model Raw, the AI alone, had none.
+
+Then all six began a new game, at 03:52. Three have the badge already, and all three beat the old best time:
+
+| | Now | Third round
+| Script Rules | 57:58 | 106:13
+| Script Raw | 81:21 | 99:39
+| Combo Light | 85:36 | 104:43
+
+Each won at its first try, and none of their Pokémon fainted.
+
+Do the rules help, then? The fairest look is at Script Rules and Script Raw. Both have our mends, both began with the same Pokémon, and neither asks an AI. Script Rules was 23:23 faster. Two things explain a large part of that:
+
+- In the gym. Script Raw walked in at 60:10, spoke to the man at the door and left, as in the round before. It looked at the town and the land behind it first, and came back about 16 minutes later. Script Rules stayed and fought.
+- On the way to the lab. Here Script Raw needed 5:44 longer, and a fault of ours played a part.
+
+The fault: which house is the lab? After the first rival, the players are asked to go back to the lab. All of them had been inside. But our program did not tell anybody which building it was. This is how long each needed from the rival to the Pokédex:
+
+| | Time
+| Script Rules | 1:45
+| Combo Light | 2:52
+| Combo Middle | 3:19
+| Script Raw | 7:29
+| Combo Raw | 30:35
+
+The players with rules have a rule about going back. Their script makes this of it: if you do not know the place, go back the way you came. The players without rules searched much longer. Part of Combo Raw's long search was its own choice. In a hidden test, one game, the scripts without rules were told which building it is. Then they needed about 2 minutes.
+
+So this is a strong hint that the rules help. It is no proof: it is one game for each player. And from the third round to this one several things changed at once. The rules are shorter, and our mends were in from the start.
+
+And one more story, about a clock that would not close. Model Raw stood in front of a clock on the wall for almost 11 minutes. It had to set the clock, but it wanted to walk away. So it chose "close", 60 times. That did nothing, and still our program offered it each time.
+
+Once it did turn a hand of the clock. The hand moved a little, but our program told it that nothing had changed. So it went back to "close". Much later it tried again, set the clock and walked on.
+
+The AI chose badly here, but we had told it something wrong.
+
+## What changed
+- We cut the rules from 121 lines to 25 short rules in one order. When two rules disagree, the one with the lower number wins.
+- All mends from the third round are in from the start.
+- Players with rules and players without can now put another Pokémon first, and change it in a fight.
+- New since 04:16, for all six: a place that was seen before is named when somebody asks for it.
+- The clock is mended for the next game.
+
+## What we learned
+- Fewer rules did not make this player worse. If they made it better, more games must show.
+- Finish what is in front of you. Walking out of the gym put off Script Raw's badge by about 16 minutes.
+- Before we blame a player, we check what our program told it.

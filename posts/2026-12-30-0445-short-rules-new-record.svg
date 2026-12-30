@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. -->
+<text x="40" y="78" class="b">Short rules, new record</text>
+<text x="40" y="126" class="s soft">Game time until the first badge</text>
+<text x="40" y="186" class="s soft">Best of the third round</text>
+<text x="40" y="242" class="s">Script Raw</text><rect x="320" y="204" width="558" height="54" rx="9" fill="#ff8a5c"/><text x="900" y="242" class="s gold">99:39</text>
+<path d="M40 284h1120" stroke="#2a3b58" stroke-width="4"/><text x="40" y="330" class="s soft">Fourth round</text>
+<text x="40" y="386" class="s">Script Rules</text><rect x="320" y="348" width="325" height="54" rx="9" fill="#5fd0d6"/><text x="667" y="386" class="s gold">57:58</text>
+<path d="M810 346l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M799 375l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="454" class="s">Script Raw</text><rect x="320" y="416" width="456" height="54" rx="9" fill="#ff8a5c"/><text x="798" y="454" class="s gold">81:21</text>
+<path d="M941 414l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M930 443l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="522" class="s">Combo Light</text><rect x="320" y="484" width="479" height="54" rx="9" fill="#5fd0d6"/><text x="821" y="522" class="s gold">85:36</text>
+<path d="M964 482l24 8v21c0 16 -11 25 -24 31c-13 -6 -24 -15 -24 -31v-21z" fill="#ffb52e"/><path d="M953 511l8 9l15 -18" fill="none" stroke="#0a1626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="570" width="30" height="30" rx="6" fill="#5fd0d6"/><text x="84" y="597" class="s soft">with our rules</text><rect x="380" y="570" width="30" height="30" rx="6" fill="#ff8a5c"/><text x="424" y="597" class="s soft">without</text><text x="1160" y="597" class="s soft" style="text-anchor:end">one game each</text>
+</svg>

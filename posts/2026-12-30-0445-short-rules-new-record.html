@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short rules, new record: Specforge</title>
+<meta name="description" content="Script Rules has 25 short rules now and asks no AI. It beat the first gym after 57:58. Two more players beat the old best time, 99:39.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag milestone">Milestone</span> <time datetime="2026-12-30">30 December 2026, about 04:45</time></p>
+<h1>Short rules, new record</h1>
+<p class="intro">Script Rules has 25 short rules now and asks no AI. It beat the first gym after 57:58. Two more players beat the old best time, 99:39.</p>
+<a class="ep-pic" href="2026-12-30-0445-short-rules-new-record.png"><img src="2026-12-30-0445-short-rules-new-record.png" width="1200" height="630" alt="Bars with the game time of the first badge. Best of the third round: Script Raw 99:39. Fourth round: Script Rules 57:58, Script Raw 81:21, Combo Light 85:36."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>The third round ended well. After <a href="2026-12-30-0300-the-first-gym-is-beaten.html">the first badge</a> four more players won theirs, each at its first try. The best time was 99:39, by Script Raw. Only Model Raw, the AI alone, had none.</p>
+<p>Then all six began a new game, at 03:52. Three have the badge already, and all three beat the old best time:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Now</th><th scope="col">Third round</th></tr></thead><tbody><tr><th scope="row">Script Rules</th><td>57:58</td><td>106:13</td></tr><tr><th scope="row">Script Raw</th><td>81:21</td><td>99:39</td></tr><tr><th scope="row">Combo Light</th><td>85:36</td><td>104:43</td></tr></tbody></table></div>
+<p>Each won at its first try, and none of their Pokémon fainted.</p>
+<p>Do the rules help, then? The fairest look is at Script Rules and Script Raw. Both have our mends, both began with the same Pokémon, and neither asks an AI. Script Rules was 23:23 faster. Two things explain a large part of that:</p>
+<ul><li>In the gym. Script Raw walked in at 60:10, spoke to the man at the door and left, as in the round before. It looked at the town and the land behind it first, and came back about 16 minutes later. Script Rules stayed and fought.</li><li>On the way to the lab. Here Script Raw needed 5:44 longer, and a fault of ours played a part.</li></ul>
+<p>The fault: which house is the lab? After the first rival, the players are asked to go back to the lab. All of them had been inside. But our program did not tell anybody which building it was. This is how long each needed from the rival to the Pokédex:</p>
+<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><td></td><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">Script Rules</th><td>1:45</td></tr><tr><th scope="row">Combo Light</th><td>2:52</td></tr><tr><th scope="row">Combo Middle</th><td>3:19</td></tr><tr><th scope="row">Script Raw</th><td>7:29</td></tr><tr><th scope="row">Combo Raw</th><td>30:35</td></tr></tbody></table></div>
+<p>The players with rules have a rule about going back. Their script makes this of it: if you do not know the place, go back the way you came. The players without rules searched much longer. Part of Combo Raw's long search was its own choice. In a hidden test, one game, the scripts without rules were told which building it is. Then they needed about 2 minutes.</p>
+<p>So this is a strong hint that the rules help. It is no proof: it is one game for each player. And from the third round to this one several things changed at once. The rules are shorter, and our mends were in from the start.</p>
+<p>And one more story, about a clock that would not close. Model Raw stood in front of a clock on the wall for almost 11 minutes. It had to set the clock, but it wanted to walk away. So it chose &quot;close&quot;, 60 times. That did nothing, and still our program offered it each time.</p>
+<p>Once it did turn a hand of the clock. The hand moved a little, but our program told it that nothing had changed. So it went back to &quot;close&quot;. Much later it tried again, set the clock and walked on.</p>
+<p>The AI chose badly here, but we had told it something wrong.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="ruled"><strong>Script Rules</strong><span>First badge at 57:58, the new record.</span></li><li class="bare"><strong>Script Raw</strong><span>First badge at 81:21.</span></li><li class="ruled"><strong>Combo Light</strong><span>First badge at 85:36.</span></li><li class="bare"><strong>Combo Raw</strong><span>In the town of the first gym since 97:15. No badge yet.</span></li><li class="ruled"><strong>Combo Middle</strong><span>Past the third town, at 90 minutes. No badge yet.</span></li><li class="bare"><strong>Model Raw</strong><span>In the next town since 31:56. Has not fought the first rival yet.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>We cut the rules from 121 lines to 25 short rules in one order. When two rules disagree, the one with the lower number wins.</li><li>All mends from the third round are in from the start.</li><li>Players with rules and players without can now put another Pokémon first, and change it in a fight.</li><li>New since 04:16, for all six: a place that was seen before is named when somebody asks for it.</li><li>The clock is mended for the next game.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the program</p>
+<h2>What we learned</h2>
+<ul><li>Fewer rules did not make this player worse. If they made it better, more games must show.</li><li>Finish what is in front of you. Walking out of the gym put off Script Raw's badge by about 16 minutes.</li><li>Before we blame a player, we check what our program told it.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-30-0300-the-first-gym-is-beaten.html"><span>The post before</span><strong>The first gym is beaten</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
