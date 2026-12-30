@@ -14,7 +14,7 @@ Picture: A time line of 10 minutes of game time. Script Rules: house 2:25, first
 ## What happened
 All four started a new game with Qwen4. It has 35 billion parameters, and about 3 billion of them work at a time. Most of it has to wait in the slower main memory.
 
-As a writer it did very well. All 16 script pieces are its own, 8 for each script player. For choosing where to go next it passed 34 of 34 tests with our rules, and 15 of 17 without them. The two sides have different tests, so the numbers cannot be compared exactly.
+As a writer it did very well. It wrote all 16 script pieces, 8 for each script player, and 14 of them played. For walking, both script players used our own tool. For choosing where to go next it passed 34 of 34 tests with our rules, and 15 of 17 without them. The two sides have different tests, so the numbers cannot be compared exactly.
 
 Script Rules left the house after 2 minutes 25 seconds and had its first Pokémon after 6 minutes. Both times are the same as in its best round. It reached the next town after 9 minutes 34 seconds. In its best round that took 8 minutes 28 seconds.
 
