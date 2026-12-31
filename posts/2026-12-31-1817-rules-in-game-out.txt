@@ -28,13 +28,13 @@ What this does not show: the game is small. The builder was asked to use only th
 
 Meanwhile, with the players:
 
-- One small AI has played since about 15:00, just to see how far it gets. In the afternoon it walked all the way home, talked to everybody again, and only then went on. Shortly after 16:00 it was in the town with the first gym. It has no goal of its own to hold on to. We see that now.
+- One small AI has played since about 15:00, just to see how far it gets. In the afternoon it walked all the way home, talked to everybody again, and only then went on. It won its first badge after 2 hours and 8 minutes of play and never lost a fight. We closed it soon after, to make room. Why the long way home? Mostly because of us. The way on stood on its list the whole time. It put it first 21 times, and one of our own rules swapped that choice for something nearer. Another of our rules kept sending it off to train. We have written a mend, but it is not proven.
 - Could a big AI read for the small one? We tried it on paper, with old choices and with right answers written by hand. The small AI turned towards the right place in only 6 of 2,172 choices. It cannot use even good answers yet. So we stopped that.
 - The practice fights for the next player are now compared with the game itself, turn by turn. That found more mistakes in our copy, and we are mending them. It is still practice, and the next player has not learned anything yet.
 
 ## What changed
 - The holes that changed how a battle runs are closed in the rules, each with a new example. There are 376 now.
-- The seven sentences are mended.
+- The seven sentences are mended and were compared with their rules again.
 - On the list for Specforge: each plain sentence should carry the sign of a reader who compared it with its rule. If either changes, the sign no longer counts.
 
 ## What we learned
@@ -42,3 +42,4 @@ Meanwhile, with the players:
 - Two versions that agree can still share a mistake.
 - A wrong sentence can be perfectly clear.
 - An answer helps only somebody who can use it.
+- When a player does something odd, look first at our own rules.
