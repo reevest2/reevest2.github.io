@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background and the text styles. The bars begin at 0: 44 units for each win in 100. -->
+<style>.h{font-size:54px;font-weight:700}.w{font-size:52px;font-weight:700}.v{font-size:42px}</style>
+<text x="40" y="64" class="h">What to do between two fights?</text><text x="40" y="118" class="v soft">Last fights won in practice, of 100</text>
+<text x="58" y="176" class="v">Do nothing</text><rect x="40" y="190" width="792" height="44" rx="4" fill="#7f97b8"/><text x="852" y="230" class="w">18.0</text>
+<text x="58" y="288" class="v">Tiny, asked one way</text><rect x="40" y="302" width="832" height="44" rx="4" fill="#5fd0d6"/><text x="892" y="342" class="w">18.9</text>
+<text x="58" y="400" class="v">Tiny, asked another way</text><rect x="40" y="414" width="836" height="44" rx="4" fill="#5fd0d6"/><text x="896" y="454" class="w">19.0</text>
+<text x="58" y="512" class="v">Plain rules</text><rect x="40" y="526" width="933" height="44" rx="4" fill="#ffb52e"/><text x="993" y="566" class="w">21.2</text>
+<path d="M38 144V590" stroke="#eaf1fb" stroke-width="5"/><text x="29" y="624" style="font-size:32px" class="soft">0</text>
+</svg>
