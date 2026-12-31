@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<!-- Only the drawing. make.mjs adds the background, the players and the text styles. Letters 46 or more, for a phone. -->
+<style>.h{font-size:58px;font-weight:700}.w{font-size:48px;font-weight:700}.v{font-size:47px}.z{font-size:92px;font-weight:700}</style>
+<text x="24" y="66" class="h" fill="#eaf1fb">Do you want to heal?</text>
+<rect x="16" y="92" width="1168" height="222" rx="18" fill="#12233b" stroke="#5fd0d6" stroke-width="5"/><text x="44" y="158" class="w" style="fill:#5fd0d6">What we told the AI</text>
+<text x="44" y="240" class="v" fill="#eaf1fb">Health</text><rect x="370" y="198" width="540" height="56" rx="12" fill="#0a1526" stroke="#7f97b8" stroke-width="4"/><rect x="376" y="204" width="528" height="44" rx="8" fill="#5fd0d6"/><text x="936" y="243" class="w" fill="#eaf1fb">full</text>
+<rect x="16" y="330" width="1168" height="284" rx="18" fill="#12233b" stroke="#ff8a5c" stroke-width="5"/><text x="44" y="396" class="w" style="fill:#ff8a5c">What we left out</text>
+<text x="44" y="478" class="v" fill="#eaf1fb">Best attack</text><rect x="370" y="436" width="540" height="56" rx="12" fill="#0a1526" stroke="#7f97b8" stroke-width="4"/><rect x="376" y="442" width="35" height="44" rx="8" fill="#ff8a5c"/><text x="936" y="481" class="w" fill="#eaf1fb">2 of 30</text>
+<text x="44" y="564" class="v" fill="#eaf1fb">Second best</text><rect x="370" y="522" width="540" height="56" rx="12" fill="#0a1526" stroke="#7f97b8" stroke-width="4"/><text x="936" y="567" class="w" fill="#eaf1fb">empty</text>
+</svg>

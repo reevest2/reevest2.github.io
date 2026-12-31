@@ -1,0 +1,53 @@
+Title: Tell them everything, every time
+Time: about 00:20, Eastern time
+Tag: Our mistake
+In one line: Three players did odd things on 30 December. Each time we found the same cause: our program had not told them something it knew.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: The same house twice. Without a name, the chance that Dash chooses it was about 1 in 100. After Dash had read the name on the sign, it was 85 in 100.
+Second picture: The question was: do you want to heal? We told the AI that health was full. We left out that the best attack had 2 of 30 uses left, and that the second best was empty.
+Third picture: Tricks found in our practice arena, all shut now: strike with an empty attack, use an attack you do not own, change when you are held fast, throw balls without end.
+
+## Where each player stands
+- Dash | ? | [TO FILL: badges and game time at midnight.] Second badge at 128:30.
+- Tank | ? | [TO FILL: badges and game time at midnight.] First badge at 106:32.
+- Collector | ? | [TO FILL: badges and game time at midnight.] Second badge at 139:14.
+- Rookie | ? | [TO FILL: state at midnight.] It began with no knowledge.
+- Duo 1 | ? | [TO FILL: badges and game time at midnight.]
+- Duo 2 | ? | [TO FILL: badges and game time at midnight.]
+
+## What happened
+Six new players began in the evening. Dash wants to be quick, Tank strong, and Collector wants to see it all. All three use the choices of [Tiny](2026-12-30-1715-meet-tiny), our small AI, each with another aim. Rookie began blank. In the two Duos, Tiny and a large AI play together.
+
+Dash went round in circles for more than ten minutes of game time. It talked to the same people again and picked berries. It needed one certain house. A woman beside that house had told it who lives there. But our program names a house only by its sign, and we had set Dash not to stop for signs. So in its list stood only “a building without a name yet”.
+
+The chance that Dash would choose it was about 1 in 100. Then it did read the sign. Two seconds later the chance was 85 in 100, and it went straight there.
+
+After that, Dash won its second badge at 128:30, at the first try, with two healings in the fight. Collector lost there first. It went back to its save, with the same team at the same levels, and won at 139:14. As far as we can see, that was luck.
+
+And the old weak spot is still there. Each of them has one star that starts every fight, and a bench that hardly ever plays.
+
+Duo 1 stood in front of the healer, was asked if it wanted to heal, and said no. About four minutes later it came back and said no again. That looks silly. But our question said: health full. It did not say that its best attacks were empty, or nearly. It cost about seven minutes until it said yes.
+
+[second picture]
+
+Duo 2 was weak and decided to go home and heal. Three seconds later we asked for its next job, and it went to train instead. Our program had not reminded it of what it had just decided.
+
+Then a disappointment. We gave the small AI more to learn from: about 42,000 examples instead of 32,000. It had to pass a test before it may play. The test asks if it now avoids choices that went wrong before. It hardly did, so it does not play. Our guess: in the old games each moment was played in only one way. So nobody can see what another choice would have brought.
+
+That is why we are building a practice arena, where a fight can be played many times. Before anybody learns there, somebody has to try to cheat in it. A learner takes any trick that pays. The first look found several. One trick needed no broken rule at all: running from every wild fight cost nothing, so it would have looked clever.
+
+[third picture]
+
+[TO FILL: what happened from 20:45 until midnight.]
+
+## What changed
+- A house now gets its name from a person beside it too. Checked on kept moments: the right house 42 times, no house 6 times, a wrong one never. That was only one house. [TO FILL: is a player using it?]
+- The question at the healer now tells about used-up attacks too. [TO FILL: is a player using it?]
+- A need that is not met yet should stay in every question. [TO FILL: is this built?]
+- In the arena, the tricks from the first look are shut. We are still hunting for more, and nobody has learned there yet. [TO FILL: still true?]
+
+## What we learned
+- Tell the player everything that matters, every time. It cannot ask for what it does not know is missing.
+- A “no” that looks silly can be a good answer to a bad question.
+- More examples are not always better examples.
+- Before you build a school, try to cheat in it.
