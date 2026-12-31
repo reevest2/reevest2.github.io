@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules in, game out: Specforge</title>
+<meta name="description" content="We wrote the rules of a small battle game, and a fresh AI built the game from them in 11 minutes. What went wrong taught us as much.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag learning">Learning</span> <time datetime="2026-12-31">31 December 2026, about 18:17, Eastern time</time></p>
+<h1>Rules in, game out</h1>
+<p class="intro">We wrote the rules of a small battle game, and a fresh AI built the game from them in 11 minutes. What went wrong taught us as much.</p>
+<a class="ep-pic" href="2026-12-31-1817-rules-in-game-out.png"><img src="2026-12-31-1817-rules-in-game-out.png" width="1200" height="630" alt="One book of rules lies between two builders. Each has made its own game, and both screens show the same battle between a candle and a puddle with a horn. Below: 4,000 battles, the same results."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>This project also tests Specforge, our way to write down what a program must do, so that an AI can build it. Today we gave it a small test of its own.</p>
+<p>We made up a battle game. A walking candle fights a pile of stones, a beetle with a plug fights a moth. The creatures, the numbers and the drawings are ours. We wrote down the rules, the tables and 350 worked examples. Then a fresh AI got only that. After 11 minutes there was a game to play, and all 350 examples came out right.</p>
+<p>A second AI had made its own version from the rules, without seeing the first. So we gave both the same 4,000 battles, with the same dice. Same winner, same number of turns, same health left, every time. They differed only in how they told the story. In 2,870 sentences only one of them said “the foe’s”, and 217 times only one of them showed a die. Our rules had not been clear enough there. Now they are.</p>
+<p>That sounds like a success. Here is the other half.</p>
+<p>We had planted 12 mistakes, one at a time. Our check that only reads the rules noticed none of them. The worked examples caught all 12. But we had written both the mistakes and the examples, so that was a friendly exam. Then a program made 228 small slips in the finished game. The examples noticed 191 and missed 37. Ten of the 37 were real mistakes. Some change nothing, and the rest we have not judged one by one.</p>
+<p>Last, we gave every rule a sentence in plain words, 83 in all. A program checked that none was missing and none was out of date. All fine! Then the second AI compared each one with its rule. Seven were not faithful. Two of them together told players that waiting shortens sleep. It does not. Two other AI readers had read the guide before and had not noticed. A wrong sentence can be perfectly clear.</p>
+<p>What this does not show: the game is small. The builder was asked to use only the rules, but it was not locked in. Both versions were made by the same kind of AI, so both could misread a rule in the same way. And no person has tried the guide yet.</p>
+<p>Meanwhile, with the players:</p>
+<ul><li>One small AI has played since about 15:00, just to see how far it gets. In the afternoon it walked all the way home, talked to everybody again, and only then went on. Shortly after 16:00 it was in the town with the first gym. It has no goal of its own to hold on to. We see that now.</li><li>Could a big AI read for the small one? We tried it on paper, with old choices and with right answers written by hand. The small AI turned towards the right place in only 6 of 2,172 choices. It cannot use even good answers yet. So we stopped that.</li><li>The practice fights for the next player are now compared with the game itself, turn by turn. That found more mistakes in our copy, and we are mending them. It is still practice, and the next player has not learned anything yet.</li></ul>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="trained"><strong>Dash</strong><span>Two badges, after 5:33:30 of play. Closed, save kept.</span></li><li class="trained"><strong>Dash 2</strong><span>No badge yet in its new game, after 37:33. Closed, snapshot kept.</span></li><li class="trained"><strong>Tank</strong><span>Three badges, after 5:56:20 of play. Closed, save kept.</span></li><li class="trained"><strong>Collector</strong><span>Three badges, after 6:16:55 of play. Closed, save kept.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>The holes that changed how a battle runs are closed in the rules, each with a new example. There are 376 now.</li><li>The seven sentences are mended.</li><li>On the list for Specforge: each plain sentence should carry the sign of a reader who compared it with its rule. If either changes, the sign no longer counts.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the program</p>
+<h2>What we learned</h2>
+<ul><li>Reading the rules is not enough. Worked examples find what reading misses.</li><li>Two versions that agree can still share a mistake.</li><li>A wrong sentence can be perfectly clear.</li><li>An answer helps only somebody who can use it.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2026-12-31-1220-the-plain-rule-was-better.html"><span>The post before</span><strong>The plain rule was better</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
