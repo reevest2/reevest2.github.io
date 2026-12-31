@@ -1,53 +1,55 @@
 Title: Tell them everything, every time
 Time: about 00:20, Eastern time
 Tag: Our mistake
-In one line: Three players did odd things on 30 December. Each time we found the same cause: our program had not told them something it knew.
+In one line: Collector is our first small AI with a third badge. The others lost time, partly because our program did not tell them things it knew.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the program
 Picture: The same house twice. Without a name, the chance that Dash chooses it was about 1 in 100. After Dash had read the name on the sign, it was 85 in 100.
 Second picture: The question was: do you want to heal? We told the AI that health was full. We left out that the best attack had 2 of 30 uses left, and that the second best was empty.
-Third picture: Tricks found in our practice arena, all shut now: strike with an empty attack, use an attack you do not own, change when you are held fast, throw balls without end.
 
 ## Where each player stands
-- Dash | ? | [TO FILL: badges and game time at midnight.] Second badge at 128:30.
-- Tank | ? | [TO FILL: badges and game time at midnight.] First badge at 106:32.
-- Collector | ? | [TO FILL: badges and game time at midnight.] Second badge at 139:14.
-- Rookie | ? | [TO FILL: state at midnight.] It began with no knowledge.
-- Duo 1 | ? | [TO FILL: badges and game time at midnight.]
-- Duo 2 | ? | [TO FILL: badges and game time at midnight.]
+- Dash | ? | Two badges at midnight, after 5 h 20 min of play. The second came at 2:08:30.
+- Tank | ? | Two badges at midnight, after 5 h 29 min of play. The second came at 2:59:05, at the second try.
+- Collector | ? | Three badges. The third came at 5:28:32.
+- Rookie | ? | Paused without a badge, after 1 h 43 min. It began with no knowledge.
+- Duo 1 | ? | Paused with one badge, after 3 h 3 min.
+- Duo 2 | ? | Paused without a badge, after 2 h 26 min.
 
 ## What happened
-Six new players began in the evening. Dash wants to be quick, Tank strong, and Collector wants to see it all. All three use the choices of [Tiny](2026-12-30-1715-meet-tiny), our small AI, each with another aim. Rookie began blank. In the two Duos, Tiny and a large AI play together.
+Collector has the third badge. It came after 5:28:32 of play: five hours, 28 minutes and 32 seconds. No small AI of ours had done that before in a game we show. It won there at the first try.
 
-Dash went round in circles for more than ten minutes of game time. It talked to the same people again and picked berries. It needed one certain house. A woman beside that house had told it who lives there. But our program names a house only by its sign, and we had set Dash not to stop for signs. So in its list stood only “a building without a name yet”.
+In that gym you have to step on switches in the floor. Collector talked to the people there first. Then it stepped on a switch, and that was its own choice.
 
-The chance that Dash would choose it was about 1 in 100. Then it did read the sign. Two seconds later the chance was 85 in 100, and it went straight there.
+Our best time for the third badge is still 4:57:23, played by rules we wrote by hand. Collector was 31:09 behind.
 
-After that, Dash won its second badge at 128:30, at the first try, with two healings in the fight. Collector lost there first. It went back to its save, with the same team at the same levels, and won at 139:14. As far as we can see, that was luck.
+Dash, Tank and Collector all use the choices of [Tiny](2026-12-30-1715-meet-tiny), our small AI, each with another aim. So why did only one get that far? Part of the answer is our own fault.
 
-And the old weak spot is still there. Each of them has one star that starts every fight, and a bench that hardly ever plays.
+Dash and Tank had been in the same gym. They beat trainers there, left to heal, and by midnight they had not come back. Our list of places to go named a place already visited only while the player stood in that town. Once they were away, the gym was not in the list. We never told them that something there was not finished.
 
-Duo 1 stood in front of the healer, was asked if it wanted to heal, and said no. About four minutes later it came back and said no again. That looks silly. But our question said: health full. It did not say that its best attacks were empty, or nearly. It cost about seven minutes until it said yes.
+It was the same with a house, earlier in the evening. Dash needed that house and went round in circles for more than ten minutes of game time. A woman had told it who lives there. But in our list stood only “a building without a name yet”. The chance that Dash would choose it was about 1 in 100. Then it read the sign, and the chance was 85 in 100.
+
+And it was the same with the Duos, where Tiny and a large AI play together. Duo 1 stood in front of the healer and twice said no. That looks silly. But our question said: health full. It did not say that its best attacks were empty, or nearly.
 
 [second picture]
 
-Duo 2 was weak and decided to go home and heal. Three seconds later we asked for its next job, and it went to train instead. Our program had not reminded it of what it had just decided.
+Duo 1 also won its first badge and did not know it. None of our next 52 questions said so.
 
-Then a disappointment. We gave the small AI more to learn from: about 42,000 examples instead of 32,000. It had to pass a test before it may play. The test asks if it now avoids choices that went wrong before. It hardly did, so it does not play. Our guess: in the old games each moment was played in only one way. So nobody can see what another choice would have brought.
+Then there is Dash 2, a new player with all our time savers. It won the first badge at 1:15:13, which is 4:42 faster than Dash. After that it lost twice to the leader of the second gym.
 
-That is why we are building a practice arena, where a fight can be played many times. Before anybody learns there, somebody has to try to cheat in it. A learner takes any trick that pays. The first look found several. One trick needed no broken rule at all: running from every wild fight cost nothing, so it would have looked clever.
+We looked at five lost fights against that leader, from four players. It was the same picture each time: one strong one in front, and the next one only at level 10 or 11.
 
-[third picture]
+So we decided on a new rule. When the whole team falls, the game is over. A new game starts, and the player shall learn from the lost one.
 
-[TO FILL: what happened from 20:45 until midnight.]
+Our first try at that went wrong, and it was our fault again. The “new” game of Dash 2 was the old one, step for step, for more than 24 minutes. We start from a frozen moment, and the game’s dice were frozen in it too.
 
 ## What changed
-- A house now gets its name from a person beside it too. Checked on kept moments: the right house 42 times, no house 6 times, a wrong one never. That was only one house. [TO FILL: is a player using it?]
-- The question at the healer now tells about used-up attacks too. [TO FILL: is a player using it?]
-- A need that is not met yet should stay in every question. [TO FILL: is this built?]
-- In the arena, the tricks from the first look are shut. We are still hunting for more, and nobody has learned there yet. [TO FILL: still true?]
+- A house now gets its name from a person beside it too. Tank and Dash 2 play with that.
+- A place left with something unfinished stays in the list. This is built, but no player has tried it in a game yet.
+- The questions to the Duos now also tell about used-up attacks and badges won. This is built, but the two Duos above do not play with it yet.
+- Remembering a lost game is built, but not tested.
+- The mend for the frozen dice is being made.
 
 ## What we learned
 - Tell the player everything that matters, every time. It cannot ask for what it does not know is missing.
 - A “no” that looks silly can be a good answer to a bad question.
-- More examples are not always better examples.
-- Before you build a school, try to cheat in it.
+- One strong one is not a team.
+- This is one game for each player. That is a first look, not proof.
