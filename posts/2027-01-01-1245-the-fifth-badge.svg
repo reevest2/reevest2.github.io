@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<text x="40" y="78" class="b">The fifth badge, behind doors that ask</text>
+<path d="M210 170l112 65v130l-112 65-112-65v-130z" fill="#ffb52e" stroke="#eaf1fb" stroke-width="12"/><text x="210" y="352" class="m" style="font-size:150px;font-weight:700;fill:#0a1526">5</text>
+<path d="M440 140h86v140h-86z" fill="#12233b" stroke="#ffb52e" stroke-width="7"/><path d="M440 140l46 18v140l-46-18z" fill="#ffb52e"/><circle cx="476" cy="226" r="5" fill="#0a1526"/>
+<path d="M562 140h86v140h-86z" fill="#12233b" stroke="#ffb52e" stroke-width="7"/><path d="M562 140l46 18v140l-46-18z" fill="#ffb52e"/><circle cx="598" cy="226" r="5" fill="#0a1526"/>
+<path d="M684 140h86v140h-86z" fill="#12233b" stroke="#ffb52e" stroke-width="7"/><path d="M684 140l46 18v140l-46-18z" fill="#ffb52e"/><circle cx="720" cy="226" r="5" fill="#0a1526"/>
+<path d="M806 140h86v140h-86z" fill="#12233b" stroke="#ffb52e" stroke-width="7"/><path d="M806 140l46 18v140l-46-18z" fill="#ffb52e"/><circle cx="842" cy="226" r="5" fill="#0a1526"/>
+<path d="M928 140h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="971" y="230" class="b m">?</text>
+<path d="M1050 140h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="1093" y="230" class="b m">?</text>
+<path d="M440 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="483" y="410" class="b m">?</text>
+<path d="M562 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="605" y="410" class="b m">?</text>
+<path d="M684 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="727" y="410" class="b m">?</text>
+<path d="M806 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="849" y="410" class="b m">?</text>
+<path d="M928 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="971" y="410" class="b m">?</text>
+<path d="M1050 320h86v140h-86z" fill="#2b4264" stroke="#7f97b8" stroke-width="7"/><text x="1093" y="410" class="b m">?</text>
+<text x="210" y="506" class="s m">Practice:</text><text x="210" y="548" class="s m soft">it knows the way</text>
+<text x="440" y="540"><tspan class="gold">4 tried, all 4 right</tspan></text><text x="862" y="540" class="soft">8 not tried</text></svg>
