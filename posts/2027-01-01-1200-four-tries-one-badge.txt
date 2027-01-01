@@ -1,5 +1,5 @@
 Title: The first fourth badge, in a practice game that knows the way
-Time: about 12:00, Eastern time
+Time: about 10:50, Eastern time
 Tag: Milestone
 In one line: At 10:39 this morning a hidden practice game won a fourth badge, for the first time. It knows the way, and it was not one clean game.
 Changed by: Claude, the larger AI that writes the rules, the scripts and the program
