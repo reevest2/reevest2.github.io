@@ -14,7 +14,7 @@ Picture: A stack of pages called 216 rules. An arrow leads to an open book, the 
 ## What happened
 Beside the players we have a second job. We wrote down how such a game works: fighting, growing, things and money, and catching. Not the real game, but a small one of our own, with our own creatures and numbers. We know well how such a game should work. That makes it a good test for Specforge.
 
-The rules stand in a spec. That is a text that says exactly what a game must do, so that somebody else could build it. Ours has 216 rules and 736 examples. Beside each rule stands one plain sentence for a player.
+The rules stand in a spec. That is a text that says exactly what a game must do, so that somebody else could build it. Ours has 216 rules and 738 examples. Beside each rule stands one plain sentence for a player.
 
 Out of that, a program made a guide. You can read it here: [The guide to our own creature game](../our-own-creature-game-guide). At the top is the game in one minute. Below it come 13 chapters with tables and examples. The program did not think up the sentences. It took them from the spec and put them in order. Only the ten at the top were written for the guide itself. If a number in the rules changes, we run it again, and the guide changes with it.
 
