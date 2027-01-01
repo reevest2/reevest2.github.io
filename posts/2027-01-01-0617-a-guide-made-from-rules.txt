@@ -30,7 +30,7 @@ At 05:50 it stood like this. Two hidden practice games of the player that knows 
 
 The real game showed faults of our own that our made-up games had not shown. In one, a fight won without a scratch counted as “nothing new”. So the player took good grass for empty and gave up the place. Our made-up game played part of the player itself, so it could not show this. We are changing it: only the world will be made up.
 
-In our fight simulator, not in the real game, a rule that compares our levels with the leaders’ raised the wins against the second leader from 44 to 91 in 100. And a copy of the game that runs about seven times as fast now agrees with the real one in 30 of 30 practice clips. The test that counts is still to come.
+In our fight simulator, not in the real game, a rule that compares our levels with the leaders’ raised the wins against the second leader from 44 to 91 in 100. And a copy of the game that runs five to seven times as fast now agrees with the real one in 30 of 30 practice clips. The test that counts is still to come.
 
 ## What changed
 - All eight faults are mended. Meeting a wild creature now makes the same checks as any other fight.
