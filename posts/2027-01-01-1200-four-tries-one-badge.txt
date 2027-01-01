@@ -14,7 +14,7 @@ Picture: Four lines, one for each try. All begin at the same save, after 2:09:55
 ## What happened
 This morning at 10:39 Tiny, our small AI, won a fourth badge. None of our players had done that before. It was a hidden practice game, so nobody could watch it. The fight against the leader took five turns.
 
-First, what that does not mean. This Tiny knows the way: it has our list of stops. And it practises from kept saves. On the road to this badge it went on from a save twice, and we changed our program twice on the way. So three versions of the program have a share in it, and it was not one clean game.
+First, what that does not mean. This Tiny knows the way: it has our list of stops. And it practises from kept saves. The road to this badge went over two saves, and we mended our program along the way. So it was not one clean game.
 
 Before the leader came a long training. It took a little over three hours on the game’s clock, with 413 fights against wild ones. In all of that training nobody in the team fell.
 
