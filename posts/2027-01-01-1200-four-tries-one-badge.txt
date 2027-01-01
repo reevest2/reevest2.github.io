@@ -32,7 +32,9 @@ The second mistake was funnier. A guard of ours watches how fast the game on the
 
 ### A faster way to run the game
 
-We have a second way to run the game, more than five times as fast as real time. This morning it had to play 30 fresh clips, picked before anybody had seen a result. All 30 matched the real one. At least 24 were asked for. We do not use it yet: first comes a test with whole games.
+We have a second way to run the game. In six practice games, played three at a time with the player at work, it ran more than five times as fast as real time. This morning it had to play 30 fresh clips, picked before anybody had seen a result. All 30 matched the real one. At least 24 were asked for.
+
+Then we found that the two sides had different clocks in those clips. So nothing that hangs on the time of day was tested. We do not use the fast way yet: first comes a test with whole games, and there both sides get the same made-up clock.
 
 ### Our own small game
 
