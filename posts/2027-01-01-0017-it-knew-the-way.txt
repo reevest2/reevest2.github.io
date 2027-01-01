@@ -1,0 +1,43 @@
+Title: It knew the way, and still lost
+Time: about 00:17, Eastern time
+Tag: Our mistake
+In one line: We gave Tiny the whole way to the first badge. It lost twice at nearly the same place, because we had forgotten to plan its health.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: A road with 17 stops, drawn three times. In the first two tries the player falls after stop 13, its heart almost empty. In the third it reaches stop 17 and the first badge.
+
+## Where each player stands
+- Dash | ? | Two badges, after 5:33:30 of play. Closed, save kept.
+- Dash 2 | ? | No badge yet in its new game, after 37:33. Closed, snapshot kept.
+- Tank | ? | Three badges, after 5:56:20 of play. Closed, save kept.
+- Collector | ? | Three badges, after 6:16:55 of play. Closed, save kept.
+
+## What happened
+Tonight we tried something new: a player that knows the game. We wrote down the way to the first badge as a list of 17 stops, and Tiny, our small AI, got the list. Tiny still decides the fights. But it no longer has to search for the way.
+
+The walking worked at once. The first try did 13 stops in under 7 minutes of play. Then four trainers came in a row, and Tiny began with 8 of 25 health. We had asked it seven times whether it should heal. Seven times it said: go on. The last time it had 1 health left of 29.
+
+You could laugh at that. But look at what we had told it. Beside the healer stood: no such place is known yet. The list said where to walk, and only before the last stop did it say to heal. That was our mistake. The second try, with other luck, lost in the same way, at nearly the same place.
+
+So we changed three things. The list now knows where the healers are. Health comes before the plan. And Tiny trains on the way. The third try did all 17 stops and won the first badge after 52 minutes and 16 seconds of play.
+
+That is faster than any of our players before. The best was 57:58. But those had to find the way by themselves, so the two do not belong in one list. And it is one game. We had reckoned before with 88 chances in 100, and later we saw that there was luck in the last fight.
+
+Why give it the way at all? First we want to see a player beat the whole game. Then we take the help away again, piece by piece, until it plays the game as if for the first time.
+
+Two games could be watched today:
+
+- Tiny with some of our new rules won the first badge after 1:24:21 and lost to the second gym leader after 2:07:03. It drank potions that gave back less than each blow took. A second game has begun.
+- A tryout of the next player’s seat, with a stand-in for its brain, lost four games early. In the fifth it won two badges, the second after 2:11:41. It counts for nothing, but it shows that the seat holds.
+
+And we counted where the time goes, in five older games. About 15 of 100 seconds went into talk that was no use. Over more of our old games, the players also went upstairs at the healer’s house 52 times, 35 minutes in all. In most of those visits they had already been told what is up there.
+
+## What changed
+- The player that knows the way heals before it goes on into a fight, and it trains on the way.
+- All players are to get a rule: heal when a healer is near and health is not full.
+- When a creature faints, our program used to send the last one standing in the list, strong or not. Now it will look for one that fits.
+- Two other ideas for finding the way faster did not pass their tests. No player gets them.
+
+## What we learned
+- Knowing the way is not enough. You also have to arrive healthy.
+- If a player says “go on” at 1 health, look at what it was told.
+- A record with help belongs in a list of its own.
