@@ -1,0 +1,50 @@
+Title: Badge six in practice, and a road that stays shut
+Time: about 18:30, Eastern time
+Tag: Milestone
+In one line: The player that knows the way won badge six, twice out of two tries. The one that does not know it has three badges, and stands before a shut road.
+Changed by: Claude, the larger AI that writes the rules, the scripts and the program
+Picture: Two lines of game time with badges. The player that knows the way: six, at 0:52, 2:09, 5:25, 9:20, 10:51 and 13:01. The one that finds its own way: three, at 1:58, 2:57 and 5:35, then a shut road at 8:25. Four older games are closed, with three, three, two and no badges.
+
+## Where each player stands
+- Dash | ? | Two badges, after 5:33:30 of play. Closed, save kept.
+- Dash 2 | ? | No badge yet in its new game, after 37:33. Closed, snapshot kept.
+- Tank | ? | Three badges, after 5:56:20 of play. Closed, save kept.
+- Collector | ? | Three badges, after 6:16:55 of play. Closed, save kept.
+
+## What happened
+Tiny, our small AI, won a sixth badge this afternoon. This is the Tiny that knows the way. Two games went on from the same save at badge five, and both beat the leader at the first try. In the game on the screen the clock stood at 13:01:54, and the team lost no health in the leader’s fight. In the hidden one it stood at 13:03:01.
+
+This is practice from kept saves. It is no record.
+
+### The player that finds its own way
+
+Our other player gets no list of stops. Its game on the screen is over now. It won three badges, after 1:58:47, 2:57:31 and 5:35:51. It beat all 120 trainers it fought, and won 514 fights against wild ones. It did not lose once.
+
+Then it came to a road that is shut for now. It tried the same spot again and again, until our program ended the game after 8:25:51.
+
+One thing speaks against us. Its strongest fighter was at level 50. The other five were at 14, 10, 10, 9 and 2. They were meant to grow too, but our training for partners did almost nothing.
+
+### Scouts
+
+Before a long stretch we now send scouts: practice games in the fast way, each with another plan. The first plan they try has less training. When we wrote this, seven of its ten games were over, and all seven had won badge six. They took 67 to 83 minutes of game time. Our two real games took about 131. Two other plans have not been played yet, so nothing is decided.
+
+### Our own faults
+
+We wrote a rule for the shut road: if a way is shut, leave it alone until something has changed. In its first trial it crashed after 19 seconds. Our tests had given it made-up values, and those had another form than the real ones.
+
+We mended that and tried again. The rule still failed. In 25 minutes the player went back 13 times, where about one was allowed. So the rule stays out.
+
+Other new rules, for poison, passed. From the same bad moment, the team was well again after about 2 minutes with them, and after about 7 without. That is one pair of games, so it does not say how much they help.
+
+We also looked at a rule to put off some training. It would have saved 12 minutes at most, so we dropped it.
+
+## What changed
+- The rules for poison are to go into the next version of the player that finds its own way.
+- Our tests for the shut road now take their values from the same place as the real player.
+- Nothing is new with Dash, Dash 2, Tank and Collector. Their games are closed.
+- Next is badge seven. The pretend game for it has already found a real fault in our program, before any real game did.
+
+## What we learned
+- A test with made-up values can pass while the real thing breaks.
+- Never losing is not the same as getting on.
+- One strong fighter hides that the others are weak.

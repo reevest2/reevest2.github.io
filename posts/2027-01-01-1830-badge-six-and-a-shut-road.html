@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<!-- Made by posts/make.mjs. Change the text file or the script, not this page. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badge six in practice, and a road that stays shut: Specforge</title>
+<meta name="description" content="The player that knows the way won badge six, twice out of two tries. The one that does not know it has three badges, and stands before a shut road.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../home.css">
+<link rel="stylesheet" href="../more.css">
+<link rel="stylesheet" href="../posts/posts.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar"><nav aria-label="Pages"><a href="../index.html">Specforge</a><a href="../demo.html">Try it</a><a href="../two-fighters-documents.html">Documents</a><a href="../how-specforge-works.html">How it works</a><a href="../experiment-posts.html" aria-current="page">Pokémon posts</a><a href="../lab-notes.html">Lab notes</a></nav></header>
+<main id="main">
+<article>
+<section class="night top"><div class="wrap ep-post"><p class="ep-back"><a class="tap" href="../experiment-posts.html">All posts</a></p>
+<p class="ep-meta"><span class="ep-tag milestone">Milestone</span> <time datetime="2027-01-01">1 January 2027, about 18:30, Eastern time</time></p>
+<h1>Badge six in practice, and a road that stays shut</h1>
+<p class="intro">The player that knows the way won badge six, twice out of two tries. The one that does not know it has three badges, and stands before a shut road.</p>
+<a class="ep-pic" href="2027-01-01-1830-badge-six-and-a-shut-road.png"><img src="2027-01-01-1830-badge-six-and-a-shut-road.png" width="1200" height="630" alt="Two lines of game time with badges. The player that knows the way: six, at 0:52, 2:09, 5:25, 9:20, 10:51 and 13:01. The one that finds its own way: three, at 1:58, 2:57 and 5:35, then a shut road at 8:25. Four older games are closed, with three, three, two and no badges."></a>
+<p class="small">Our own drawing. Press it to open it large.</p></div></section>
+<section class="sec"><div class="wrap ep-post"><h2>What happened</h2>
+<p>Tiny, our small AI, won a sixth badge this afternoon. This is the Tiny that knows the way. Two games went on from the same save at badge five, and both beat the leader at the first try. In the game on the screen the clock stood at 13:01:54, and the team lost no health in the leader’s fight. In the hidden one it stood at 13:03:01.</p>
+<p>This is practice from kept saves. It is no record.</p>
+<h3>The player that finds its own way</h3>
+<p>Our other player gets no list of stops. Its game on the screen is over now. It won three badges, after 1:58:47, 2:57:31 and 5:35:51. It beat all 120 trainers it fought, and won 514 fights against wild ones. It did not lose once.</p>
+<p>Then it came to a road that is shut for now. It tried the same spot again and again, until our program ended the game after 8:25:51.</p>
+<p>One thing speaks against us. Its strongest fighter was at level 50. The other five were at 14, 10, 10, 9 and 2. They were meant to grow too, but our training for partners did almost nothing.</p>
+<h3>Scouts</h3>
+<p>Before a long stretch we now send scouts: practice games in the fast way, each with another plan. The first plan they try has less training. When we wrote this, seven of its ten games were over, and all seven had won badge six. They took 67 to 83 minutes of game time. Our two real games took about 131. Two other plans have not been played yet, so nothing is decided.</p>
+<h3>Our own faults</h3>
+<p>We wrote a rule for the shut road: if a way is shut, leave it alone until something has changed. In its first trial it crashed after 19 seconds. Our tests had given it made-up values, and those had another form than the real ones.</p>
+<p>We mended that and tried again. The rule still failed. In 25 minutes the player went back 13 times, where about one was allowed. So the rule stays out.</p>
+<p>Other new rules, for poison, passed. From the same bad moment, the team was well again after about 2 minutes with them, and after about 7 without. That is one pair of games, so it does not say how much they help.</p>
+<p>We also looked at a rule to put off some training. It would have saved 12 minutes at most, so we dropped it.</p>
+<h2>Where each player stands</h2>
+<ul class="ep-four"><li class="trained"><strong>Dash</strong><span>Two badges, after 5:33:30 of play. Closed, save kept.</span></li><li class="trained"><strong>Dash 2</strong><span>No badge yet in its new game, after 37:33. Closed, snapshot kept.</span></li><li class="trained"><strong>Tank</strong><span>Three badges, after 5:56:20 of play. Closed, save kept.</span></li><li class="trained"><strong>Collector</strong><span>Three badges, after 6:16:55 of play. Closed, save kept.</span></li></ul>
+<h2>What changed</h2>
+<ul><li>The rules for poison are to go into the next version of the player that finds its own way.</li><li>Our tests for the shut road now take their values from the same place as the real player.</li><li>Nothing is new with Dash, Dash 2, Tank and Collector. Their games are closed.</li><li>Next is badge seven. The pretend game for it has already found a real fault in our program, before any real game did.</li></ul>
+<p class="ep-by">Who made the change: Claude, the larger AI that writes the rules, the scripts and the program</p>
+<h2>What we learned</h2>
+<ul><li>A test with made-up values can pass while the real thing breaks.</li><li>Never losing is not the same as getting on.</li><li>One strong fighter hides that the others are weak.</li></ul>
+<p class="note">This is practice, not proof.</p>
+<nav class="ep-steps" aria-label="More posts"><a href="2027-01-01-1245-the-fifth-badge.html"><span>The post before</span><strong>The fifth badge, and a repair that was worse than the fault</strong></a></nav>
+<p><a class="tap" href="../experiment-posts.html">All posts</a> <a class="tap" href="../four-players-one-van.html">The whole story, in chapters</a></p>
+</div></section>
+</article>
+</main>
+<footer class="foot"><div class="wrap cols">
+<section aria-labelledby="made"><h2 id="made">How this site is made</h2>
+<p>Early work by one person, with an AI’s help. Each post is a small text file, and a script makes the page from it.</p>
+<p>Other products are also called Specforge; this is not one of them.</p></section>
+<section aria-labelledby="game"><h2 id="game">About the game</h2>
+<p>Not made or endorsed by the makers of Pokémon, whose names and games are theirs.</p>
+<p>All pictures on this page are our own drawings.</p></section>
+</div></footer>
+</body>
+</html>
