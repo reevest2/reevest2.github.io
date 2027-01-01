@@ -22,7 +22,7 @@
 /* one post */
 .ep-post{max-width:900px}
 .ep-post h1{font-size:clamp(2.2rem,8.5vw,3.9rem);line-height:1}
-.sec .ep-post h2{font-size:1.9rem;margin-top:38px}.sec .ep-post h2:first-child{margin-top:0}
+.sec .ep-post h2{font-size:1.9rem;margin-top:38px}.sec .ep-post h2:first-child{margin-top:0}.sec .ep-post h3{font-size:1.45rem;margin:30px 0 8px}
 .sec .ep-post>p,.sec .ep-post>ul:not(.ep-four){max-width:42em;font-size:1.08rem}
 .ep-back{margin:0 0 8px}.ep-back a{color:var(--snow)}
 .tap{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}

@@ -121,7 +121,7 @@ function takePicture(svg, png) {
 const cells = (l) => l.replace(/^\| ?/, '').split('|').map((c) => esc(c.trim()));
 const table = (b) => { const [head, ...rows] = b.split('\n').map(cells); return `<div class="ep-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map((c, i) => (i || c ? `<th scope="col">${c}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`; }; // a block whose lines begin with "|"; the first line is the head
 const LINK = /\[([^\]\n]+)\]\(((?:\.\.\/)?[a-z0-9-]+)\)/g; // [words](name of a post): a link to that post. [words](../name): a page of the site
-const paras = (t) => (t.split(/\n\s*\n/).map((b) => (/^\|/.test(b) ? table(b) : /^- /.test(b) ? `<ul>${b.split(/\n(?=- )/).map((l) => `<li>${esc(l.slice(2).replace(/\n/g, ' '))}</li>`).join('')}</ul>` : `<p>${esc(b.replace(/\n/g, ' '))}</p>`)).join('\n')).replace(LINK, '<a href="$2.html">$1</a>');
+const paras = (t) => (t.split(/\n\s*\n/).map((b) => (/^### /.test(b) ? `<h3>${esc(b.slice(4))}</h3>` : /^\|/.test(b) ? table(b) : /^- /.test(b) ? `<ul>${b.split(/\n(?=- )/).map((l) => `<li>${esc(l.slice(2).replace(/\n/g, ' '))}</li>`).join('')}</ul>` : `<p>${esc(b.replace(/\n/g, ' '))}</p>`)).join('\n')).replace(LINK, '<a href="$2.html">$1</a>');
 const tag = (p) => `<span class="ep-tag ${TAGS[p.Tag]}">${p.Tag}</span>`;
 function page(up, title, about, main, scripts = '') {
   return `<!doctype html>
