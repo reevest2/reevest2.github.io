@@ -26,9 +26,9 @@ What is not done yet: no program has worked out the new examples, those on growi
 
 ### Meanwhile, in the big experiment
 
-At 05:50 it stood like this. Two hidden practice games of the player that knows the route reached the third leader, and both won at the first go, with nobody fainted. They count for no record, because they began from a save after the second badge and we mended the program on the way.
+At 05:50 it stood like this. Two hidden practice games of the player that knows the route reached the third leader, and both won at the first go, and nobody fainted. They count for no record, because they began from a save after the second badge and we mended the program on the way.
 
-The real game showed four faults of our own that 30 made-up games had not shown. In one, a small fighter that knew no attack that hurts was taken for tired and sent to the healer twelve times in one second. Our made-up game was too kind and played part of the player itself, so we are changing it: only the world will be made up.
+The real game showed faults of our own that our made-up games had not shown. In one, a fight won without a scratch counted as “nothing new”. So the player took good grass for empty and gave up the place. Our made-up game played part of the player itself, so it could not show this. We are changing it: only the world will be made up.
 
 In our fight simulator, not in the real game, a rule that compares our levels with the leaders’ raised the wins against the second leader from 44 to 91 in 100. And a copy of the game that runs about seven times as fast now agrees with the real one in 30 of 30 practice clips. The test that counts is still to come.
 

@@ -37,4 +37,4 @@ So one spec can already give four things:
 ## What we learned
 - Drawing shows gaps. Nowhere did the spec say in one place what can happen to a creature, from the first meeting to the day you set it free. We put that picture together from ten rules.
 - Some things are not written yet: where your first creature comes from, where wild ones live, and what the Old Key opens.
-- Nobody has tested yet whether the game is fair.
+- The game is not fair yet. An AI let the kinds fight each other by the rules, many times. The fastest kinds won about 40 of 100 fights, the slowest about 72.
